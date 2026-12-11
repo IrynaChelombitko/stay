@@ -467,7 +467,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 #drawer.is-empty .total,#drawer.is-empty #toCheckout{display:none}
 /* builder: bright band */
 .build-band{background:#111112;border-top:1px solid #2E2E31;border-bottom:1px solid #2E2E31}
-.build-band .section-head p{color:#5D6066}
+.build-band .section-head p{color:var(--muted)}
 .build-band .passport{background:#FFFFFF}
 .build-band .stepper{counter-reset:st;gap:0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .build-band .stepper li{position:relative}
