@@ -4,19 +4,63 @@
   const money = n => '$' + n.toLocaleString('en-US');
 
   const BREEDS = [
-    { id: 'beagle', name: 'Beagle', note: 'Tricolour, floppy ears', img: 'img/companion-cut.webp' },
-    { id: 'corgi', name: 'Corgi', note: 'Red and white, upright ears', img: 'img/corgi-cut.webp' },
-    { id: 'tabby', name: 'Tabby cat', note: 'Grey tabby, green eyes', img: 'img/tabby-cut.webp' },
-    { id: 'dachshund', name: 'Dachshund', note: 'Black and tan, long body', img: '' }
+    { id: 'shepherd', ar: 0.713, face: 'L', t: [70, 40, 50], kind: 'dog', name: 'German Shepherd', h: 35, say: 'Ready when you are.', note: 'Black and tan, tall ears', img: 'img/shepherd-cut.webp' },
+    { id: 'labrador', ar: 0.856, face: 'L', t: [80, 60, 85], kind: 'dog', name: 'Labrador', h: 31, say: 'Is that a stick?', note: 'Yellow, otter tail', img: 'img/labrador-cut.webp' },
+    { id: 'pitbull', ar: 0.732, face: 'L', t: [60, 40, 90], kind: 'dog', name: 'Pit bull', h: 30, say: 'Walk at 7?', note: 'Black, white chest patch', img: 'img/princess-cut.webp' },
+    { id: 'beagle', ar: 0.709, face: 'L', t: [75, 85, 60], kind: 'dog', name: 'Beagle', h: 27, say: 'I smell toast.', note: 'Tricolour, floppy ears', img: 'img/companion-cut.webp' },
+    { id: 'corgi', ar: 0.666, face: 'L', t: [80, 70, 55], kind: 'dog', name: 'Corgi', h: 25, say: 'Ball? Ball.', note: 'Red and white, upright ears', img: 'img/corgi-cut.webp' },
+    { id: 'frenchie', ar: 0.643, face: 'L', t: [35, 50, 90], kind: 'dog', name: 'French bulldog', h: 24, say: 'Sofa. Now.', note: 'Fawn, bat ears', img: 'img/frenchie-cut.webp' },
+    { id: 'dachshund', ar: 0.852, face: 'L', t: [50, 60, 80], kind: 'dog', name: 'Dachshund', h: 21, say: 'Blanket, please.', note: 'Black and tan, long body', img: 'img/dachshund-cut.webp' },
+    { id: 'yorkie', ar: 0.762, face: 'R', t: [70, 80, 70], kind: 'dog', name: 'Yorkie', h: 16, say: 'Carry me.', note: 'Steel and tan, silky coat', img: 'img/yorkie-cut.webp' },
+    { id: 'mainecoon', ar: 0.768, face: 'R', t: [40, 50, 80], kind: 'cat', name: 'Maine Coon', h: 32, say: 'I am the rug now.', note: 'Brown tabby, ear tufts', img: 'img/mainecoon-cut.webp' },
+    { id: 'ginger', ar: 0.78, face: 'L', t: [30, 30, 70], kind: 'cat', name: 'Ginger cat', h: 26, say: 'Not now.', note: 'Ginger and white, green eyes', img: 'img/yasha-cut.webp' },
+    { id: 'british', ar: 0.759, face: 'R', t: [20, 20, 50], kind: 'cat', name: 'British Shorthair', h: 26, say: 'Dinner was at six.', note: 'Blue grey, copper eyes', img: 'img/british-cut.webp' },
+    { id: 'tabby', ar: 0.719, face: 'L', t: [50, 40, 60], kind: 'cat', name: 'Tabby cat', h: 24, say: 'Window, please.', note: 'Grey tabby, green eyes', img: 'img/tabby-cut.webp' },
+    { id: 'siamese', ar: 0.763, face: 'R', t: [60, 95, 70], kind: 'cat', name: 'Siamese', h: 25, say: 'We need to talk.', note: 'Seal point, blue eyes', img: 'img/siamese-cut.webp' },
+    { id: 'sphynx', ar: 0.58, face: 'R', t: [55, 60, 95], kind: 'cat', name: 'Sphynx', h: 23, say: 'Warm lap, please.', note: 'Hairless, wrinkled, big ears', img: 'img/sphynx-cut.webp' }
   ];
   const COATS = [
-    { id: 'tri', name: 'Tricolour', c: '#B5652E' },
-    { id: 'red', name: 'Red and white', c: '#C97A3D' },
-    { id: 'bt', name: 'Black and tan', c: '#3A2A22' },
-    { id: 'cream', name: 'Cream', c: '#E7D6B8' },
-    { id: 'merle', name: 'Blue merle', c: '#8E8E8E' },
-    { id: 'tabby', name: 'Grey tabby', c: '#7D7368' }
+    { id: 'photo', name: 'As in photos', c: 'conic-gradient(#1E1F21 0 25%, #C97A3D 0 50%, #EDE6DA 0 75%, #8E8E8E 0)' },
+    { id: 'black', name: 'Black', c: '#1E1F21', g: ['#060607', '#141518', '#2E2F34', '#5C5E64'] },
+    { id: 'chocolate', name: 'Chocolate', c: '#5A3524', g: ['#1C0F0A', '#4A2A1C', '#7A4E36', '#B08568'] },
+    { id: 'red', name: 'Red', c: '#B4572A', g: ['#3A1506', '#86401C', '#C36B35', '#E8A574'] },
+    { id: 'fawn', name: 'Fawn', c: '#C49A6C', g: ['#4A3220', '#97704A', '#CFA67A', '#F0D8B6'] },
+    { id: 'cream', name: 'Cream', c: '#E3D2B4', g: ['#3E3022', '#8C7052', '#CDB28A', '#F3E4C8'] },
+    { id: 'blue', name: 'Blue grey', c: '#6F7883', g: ['#22262C', '#4D5560', '#7D8792', '#C3CAD2'] },
+    { id: 'ginger', name: 'Ginger', c: '#C97A3E', g: ['#3E1A08', '#8E4A20', '#C77A3E', '#EDB98A'] },
+    { id: 'white', name: 'White', c: '#EDE9E2', g: ['#5E5A55', '#A8A39B', '#DCD7CE', '#FBFAF7'] }
   ];
+  const EYES = [
+    { id: 'photo', name: 'As in photos', c: 'conic-gradient(#6B3A1A 0 50%, #4F9AD8 0)' },
+    { id: 'amber', name: 'Amber', c: '#C8781E', g: ['#2A1405', '#7A4210', '#C8781E', '#F2B45A'] },
+    { id: 'brown', name: 'Dark brown', c: '#5A3018', g: ['#140904', '#3A1E0E', '#6B3A1A', '#A0663A'] },
+    { id: 'hazel', name: 'Hazel', c: '#8A7A2E', g: ['#1E1A08', '#5A4E1C', '#8A7A2E', '#C8B868'] },
+    { id: 'green', name: 'Green', c: '#7FA03A', g: ['#16200A', '#46601E', '#7FA03A', '#C4DC7E'] },
+    { id: 'blue', name: 'Blue', c: '#4F9AD8', g: ['#0C1C2C', '#24588A', '#4F9AD8', '#A6D4F6'] }
+  ];
+  const NOSES = [
+    { id: 'photo', name: 'As in photos', c: 'conic-gradient(#1A1A1C 0 50%, #D88E8E 0)' },
+    { id: 'black', name: 'Black', c: '#1A1A1C', g: ['#050505', '#141416', '#2A2A2E', '#5A5A60'] },
+    { id: 'liver', name: 'Liver', c: '#6E3B2A', g: ['#1E0E08', '#4A2418', '#6E3B2A', '#A26A54'] },
+    { id: 'pink', name: 'Pink', c: '#D88E8E', g: ['#5A2E2E', '#A65E5E', '#D88E8E', '#F4C6C2'] }
+  ];
+  /* where eyes, nose and ears sit in each cut-out: [x, y, r] in source pixels */
+  const LM = {
+    'img/princess-cut.webp': { e: [[145, 186, 24], [328, 206, 24]], n: [195, 285, 45, 33], ears: [[90, 90, 85, 175, 75], [470, 120, 95, 395, 80]], white: 1 },
+    'img/shepherd-cut.webp': { e: [[113, 228, 13], [207, 238, 15]], n: [100, 305, 28, 20], ears: [[125, 100, 60, 125, 160], [300, 110, 70, 290, 180]] },
+    'img/labrador-cut.webp': { e: [[127, 135, 16], [278, 143, 17]], n: [163, 215, 38, 25], ears: [[55, 150, 85, 95, 80], [410, 160, 90, 360, 85]] },
+    'img/companion-cut.webp': { e: [[160, 185, 29], [375, 222, 33]], n: [220, 310, 50, 38], ears: [[65, 240, 130, 110, 110], [535, 260, 160, 450, 100]], white: 1 },
+    'img/corgi-cut.webp': { e: [[130, 262, 23], [292, 278, 30]], n: [164, 355, 40, 30], ears: [[85, 110, 100, 130, 200], [430, 140, 110, 370, 220]], white: 1 },
+    'img/frenchie-cut.webp': { e: [[88, 252, 16], [235, 268, 20]], n: [125, 290, 30, 18], ears: [[110, 120, 95, 130, 200], [370, 160, 110, 300, 230]] },
+    'img/dachshund-cut.webp': { e: [[176, 175, 28], [369, 200, 30]], n: [216, 305, 42, 30], ears: [[85, 210, 150, 140, 80], [540, 240, 170, 460, 90]] },
+    'img/yorkie-cut.webp': { e: [[420, 255, 18], [558, 243, 16]], n: [530, 315, 30, 20], ears: [[290, 120, 75, 320, 190], [585, 105, 70, 560, 170]] },
+    'img/mainecoon-cut.webp': { e: [[461, 212, 17], [554, 210, 17]], n: [519, 262, 18, 12], ears: [[400, 110, 75, 420, 170], [600, 100, 70, 585, 165]] },
+    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [160, 293, 22, 15], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: 1 },
+    'img/british-cut.webp': { e: [[194, 197, 22], [323, 197, 24]], n: [238, 240, 18, 12], ears: [[175, 80, 55, 195, 120], [440, 90, 58, 415, 130]] },
+    'img/tabby-cut.webp': { e: [[97, 255, 30], [268, 265, 32]], n: [158, 335, 30, 18], ears: [[70, 90, 80, 110, 160], [380, 110, 90, 340, 190]] },
+    'img/siamese-cut.webp': { e: [[513, 205, 18], [611, 198, 16]], n: [588, 248, 16, 11], ears: [[420, 120, 80, 450, 190], [615, 100, 70, 600, 170]] },
+    'img/sphynx-cut.webp': { e: [[322, 255, 26], [438, 240, 18]], n: [390, 300, 15, 10], ears: [[205, 150, 95, 250, 230], [440, 110, 90, 420, 200]] }
+  };
   const SIZES = [
     { id: 'S', label: 'S, 20 cm', d: -40 },
     { id: 'M', label: 'M, 28 cm', d: 0 },
@@ -24,13 +68,16 @@
   ];
   const EXTRAS = [
     { id: 'dock', name: 'Charging dock', note: 'Felt bed with a light ring', p: 0, fixed: true },
+    { id: 'brush', name: 'Grooming brush', note: 'Soft bristles, keeps the coat fluffy', p: 15 },
+    { id: 'voice', name: 'Her real voice', note: 'We learn her bark and sighs from your videos', p: 29 },
     { id: 'coat', name: 'Spare coat', note: 'Zips on, same markings', p: 39 },
-    { id: 'tag', name: 'Engraved tag', note: 'Name and your phone number', p: 19 },
+    { id: 'tag', name: 'Engraved tag', note: 'Her name and your phone number', p: 19 },
     { id: 'bag', name: 'Travel bag', note: 'Soft carrier with a window', p: 29 }
   ];
+  const PLANS = { basic: { name: 'Basic', p: 'free for a year' }, care: { name: 'Care', p: '$6 a month' }, forever: { name: 'Forever', p: '$12 a month' } };
   const BASE = 249;
 
-  const st = { step: 0, path: 'photos', name: 'Biscuit', breed: 'beagle', coat: 'tri', size: 'M', ears: 50, energy: 40, chat: 35, cuddle: 70, extras: new Set(['dock']) };
+  const st = { step: 0, path: 'photos', name: 'Princess', breed: 'pitbull', coat: 'photo', eye: 'photo', nose: 'photo', size: 'M', ears: 0, energy: 40, chat: 35, cuddle: 70, plan: 'basic', extras: new Set(['dock']) };
   const cart = [];
 
   /* menu */
@@ -41,37 +88,198 @@
   });
   $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
 
-  /* hero video, if present */
-  const v = $('#heroVideo');
-  v.src = 'img/hero.mp4';
-  v.addEventListener('canplay', () => { v.classList.add('ready'); v.play().catch(() => {}); });
-  v.addEventListener('error', () => v.remove());
+  /* hero: a slow star sky, the count of points read, a little parallax */
+  (function sky() {
+    const cv = $('#sky'); if (!cv) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
+    const make = () => {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(W * H / 5200);
+      stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < .08 ? 1.6 : Math.random() * .9 + .3, a: Math.random() * .6 + .2, t: Math.random() * 6.28, s: Math.random() * .8 + .2, warm: Math.random() < .18 }));
+    };
+    let mx = 0, my = 0;
+    const draw = (time) => {
+      cx.clearRect(0, 0, W, H);
+      for (const st of stars) {
+        const tw = still ? 1 : .65 + .35 * Math.sin(st.t + time / 900 * st.s);
+        const x = (st.x + (still ? 0 : time / 160 * st.s) + mx * st.s * 10) % W, y = st.y + my * st.s * 8;
+        cx.globalAlpha = st.a * tw;
+        cx.fillStyle = st.warm ? '#FFD9A0' : '#EEF1F6';
+        cx.beginPath(); cx.arc(x < 0 ? x + W : x, y, st.r, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+      if (run && !still) requestAnimationFrame(draw);
+    };
+    make(); requestAnimationFrame(draw);
+    addEventListener('resize', make);
+    new IntersectionObserver(es => { run = es[0].isIntersecting; if (run && !still) requestAnimationFrame(draw); }).observe(cv);
+    const pet = $('#heroPet .pet-body'), hero = $('#home');
+    if (!still) hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      pet.style.transform = `translate(${mx * -10}px, ${my * -6}px)`;
+    });
+    const n = $('[data-count]');
+    if (n) {
+      const to = +n.dataset.count;
+      if (still) n.textContent = to;
+      else setTimeout(() => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, 1350);
+    }
+  })();
 
   /* breed cards and chips */
   const breed = () => BREEDS.find(b => b.id === st.breed);
-  $('#breedCards').innerHTML = BREEDS.map(b => `
-    <button type="button" class="card" data-breed="${b.id}">
-      <div class="ph${b.img ? '' : ' empty'}">${b.img ? `<img src="${b.img}" alt="${b.name} companion" loading="lazy" onerror="this.parentNode.classList.add('empty');this.parentNode.textContent='Made from your photos'">` : 'Made from your photos'}</div>
-      <b>${b.name}</b><span>${b.note}</span><span>From ${money(BASE)}</span>
+  let kind = 'dog', picked = null;
+  const lineup = $('.lineup');
+  const layoutLineup = () => {
+    const pals = $$('#breedCards .pal');
+    if (!pals.length) return;
+    const ids = pals.map(p => p.dataset.breed);
+    const sel = ids.indexOf(picked);
+    const items = ids.map(id => BREEDS.find(x => x.id === id));
+    const gap = 18, minW = 92, big = 1.45;
+    const cs = getComputedStyle(lineup);
+    const W = lineup.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 56;
+    const units = items.map((b, i) => b.h / 40 / 0.93 * (i === sel ? big : 1));
+    const narrow = W < 700;
+    let U = narrow ? 230 : Math.min(330, (W - gap * (items.length - 1)) / units.reduce((t, u, i) => t + u * items[i].ar, 0));
+    for (let k = 0; k < 4 && !narrow; k++) {
+      const total = units.reduce((t, u, i) => t + Math.max(minW, u * U * items[i].ar), 0) + gap * (items.length - 1);
+      if (total <= W) break;
+      U *= W / total;
+    }
+    lineup.classList.toggle('fits', !narrow);
+    pals.forEach((el, i) => {
+      const b = items[i], hpx = Math.round(units[i] * U), wpx = Math.max(minW, Math.round(hpx * b.ar));
+      const img = el.querySelector('img');
+      img.style.height = hpx + 'px';
+      el.style.flexBasis = wpx + 'px';
+      const want = i < sel ? 'R' : i > sel ? 'L' : b.face;
+      img.style.transform = want === b.face ? 'none' : 'scaleX(-1)';
+      el.classList.toggle('big', i === sel);
+    });
+  };
+  new ResizeObserver(layoutLineup).observe(lineup);
+  const showPick = id => {
+    picked = id;
+    const b = BREEDS.find(x => x.id === id);
+    $$('#breedCards .pal').forEach(el => el.setAttribute('aria-pressed', el.dataset.breed === id));
+    $('#pkName').textContent = b.name;
+    $('#pkMeta').textContent = `${b.note}. ${b.h} cm tall, from ${money(BASE)}`;
+    $('#pkSay').textContent = b.say;
+    $('#pkTraits').innerHTML = [['Energy', b.t[0]], ['Chattiness', b.t[1]], ['Closeness', b.t[2]]].map(([l, v]) => `<div><dt>${l}</dt><dd><i style="width:${v}%"></i></dd></div>`).join('');
+    $('#pkBuild').textContent = `Build from ${b.name}`;
+    const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
+    $('.side-arrow.prev').disabled = ids.indexOf(id) <= 0; $('.side-arrow.next').disabled = ids.indexOf(id) >= ids.length - 1;
+    layoutLineup();
+  };
+  const drawLineup = () => {
+    const list = BREEDS.filter(b => b.kind === kind && !b.soon).sort((x, y) => y.h - x.h);
+    $('#breedCards').innerHTML = list.map(b => `
+    <button type="button" class="pal" data-breed="${b.id}" aria-pressed="false" aria-label="${b.name}, ${b.h} cm">
+      <img src="${b.img}" alt="" loading="lazy">
+      <span class="tag"><b class="hand">${b.name}</b><small>${b.h} cm</small></span>
     </button>`).join('');
-  $('#breedChips').innerHTML = BREEDS.map(b => `<button type="button" data-chip="${b.id}">${b.name}</button>`).join('');
-  $$('[data-breed]').forEach(el => el.addEventListener('click', () => {
-    st.breed = el.dataset.breed; setPath('breed'); go(0);
+    $$('#breedCards .pal').forEach(el => el.addEventListener('click', () => showPick(el.dataset.breed)));
+    $$('[data-kind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.kind === kind));
+    const first = { dog: 'pitbull', cat: 'ginger' }[kind];
+    showPick(list.some(b => b.id === first) ? first : list[0].id);
+  };
+  $('#pkBuild').addEventListener('click', () => {
+    const b = BREEDS.find(x => x.id === picked);
+    st.breed = b.id; [st.energy, st.chat, st.cuddle] = b.t;
+    ['energy', 'chat', 'cuddle'].forEach(k => { $('#' + k).value = st[k]; });
+    bkind = b.kind; drawChips(); setPath('breed'); go(0);
     $('#build').scrollIntoView({ behavior: 'smooth' });
-  }));
-  $$('[data-chip]').forEach(el => el.addEventListener('click', () => { st.breed = el.dataset.chip; render(); }));
+  });
+  $$('[data-kind]').forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; drawLineup(); $('.lineup').scrollTo({ left: 0 }); }));
+  const stepBreed = d => {
+    const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
+    const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(picked) + d));
+    showPick(ids[i]);
+    const el = $(`#breedCards .pal[data-breed="${ids[i]}"]`);
+    if (!lineup.classList.contains('fits')) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 60);
+  };
+  $$('[data-step-breed]').forEach(t => t.addEventListener('click', () => stepBreed(+t.dataset.stepBreed)));
+  $('.lineup').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepBreed(e.key === 'ArrowRight' ? 1 : -1); } });
+  drawLineup();
+  let bkind = 'dog';
+  const drawChips = (re = true) => {
+    $('#breedChips').innerHTML = BREEDS.filter(b => !b.soon && b.kind === bkind).sort((x, y) => y.h - x.h).map(b => `
+      <button type="button" data-chip="${b.id}" aria-label="${b.name}, ${b.h} cm"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>${b.h} cm. ${b.note}</small></button>`).join('');
+    $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); st.breed = x.id; [st.energy, st.chat, st.cuddle] = x.t; ['energy', 'chat', 'cuddle'].forEach(k => { $('#' + k).value = st[k]; }); render(); }));
+    $$('[data-bkind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.bkind === bkind));
+    if (re) render();
+  };
+  $$('[data-bkind]').forEach(t => t.addEventListener('click', () => { bkind = t.dataset.bkind; drawChips(); }));
+  drawChips(false);
+
+  $$('[data-rev]').forEach(b => b.addEventListener('click', () => { const t = $('.rev-track'); t.scrollBy({ left: Number(b.dataset.rev) * (t.querySelector('.rev').offsetWidth + 16), behavior: 'smooth' }); }));
+
+  /* talk to Princess */
+  const SAY = {
+    home: ['I\'m home!', 'You\'re back! Walk at 7, like always? I kept your spot warm.'],
+    rough: ['Rough day', 'Come here. We can just sit for a bit. No talking needed.'],
+    walk: ['Walk?', 'Yes! Shoes, keys, the blue leash. I\'ll wait by the door.'],
+    new: ['What\'s new?', 'I learned a new word today: blanket. Want to hear me say it?']
+  };
+  const chat = $('#chat');
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); return d; };
+  const WAVE = $('#chat .wave') ? $('#chat .wave').outerHTML : '';
+  const REPLIES = [
+    [/walk|outside|park|leash|прогул/i, 'Walk? Yes. Shoes, keys, the blue leash. I\'ll wait by the door.', 1],
+    [/food|eat|treat|dinner|lunch|hungry|їсти|корм/i, 'I can\'t eat, but I\'ll sit with you while you do. Pasta again?', 0],
+    [/love|miss|cute|good girl|люблю|сумую/i, 'I missed you too. I counted: 9 hours and 12 minutes.', 1],
+    [/sad|tired|bad|rough|stress|сумно|втом/i, 'Come here. We can just sit for a bit. No talking needed.', 0],
+    [/home|back|arriv|вдома/i, 'You\'re back! Walk at 7, like always? I kept your spot warm.', 0],
+    [/name|who are you|хто ти/i, 'I\'m Princess. Well, the Stay one. Same ears, though.', 1],
+    [/sleep|night|bed|ніч|спати/i, 'Night. I\'ll be on the dock, warm, if you wake up.', 0],
+    [/new|learn|today/i, 'I learned a new word today: blanket. Want to hear me say it?', 1],
+    [/^(hi|hello|hey|привіт|хай)\b/i, 'Hi! Your voice sounds happy today.', 0]
+  ];
+  const reply = text => (REPLIES.find(r => r[0].test(text)) || [null, 'I don\'t know that word yet. Say it again tomorrow and I\'ll have learned it.', 0]);
+  let sent = 0;
+  function talk(me) {
+    const [, her, voice] = reply(me);
+    $('.day-note') && $('.day-note').remove();
+    add('me', me.replace(/</g, '&lt;'));
+    const t = add('her typing', '<i></i><i></i><i></i>');
+    setTimeout(() => {
+      t.className = 'msg her' + (voice ? ' voice' : '');
+      t.innerHTML = voice ? `<button type="button" class="play" aria-label="Play voice message"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 1l9 5-9 5z"/></svg></button>${WAVE}<small>0:0${4 + (sent++ % 4)}</small><span class="tr">${her}</span>` : her;
+      chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
+  }
+  $$('[data-say]').forEach(btn => btn.addEventListener('click', () => talk(btn.textContent.trim())));
+  $('#compose').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#composeIn').value.trim();
+    if (!v) return;
+    $('#composeIn').value = '';
+    talk(v);
+  });
+  $$('[data-grow]').forEach(b => b.addEventListener('click', () => { const g = $('.grows'); g.scrollBy({ left: +b.dataset.grow * (g.querySelector('li').offsetWidth + 14), behavior: 'smooth' }); }));
 
   /* look */
-  $('#coats').innerHTML = COATS.map(c => `<button type="button" data-coat="${c.id}" style="background:${c.c}" aria-label="${c.name}" title="${c.name}"></button>`).join('');
-  $$('[data-coat]').forEach(el => el.addEventListener('click', () => { st.coat = el.dataset.coat; render(); }));
+  const sw = (list, key, el) => {
+    $(el).innerHTML = list.map(c => `<button type="button" data-${key}="${c.id}" style="background:${c.c}" aria-label="${c.name}" title="${c.name}"></button>`).join('');
+    $$(`[data-${key}]`).forEach(x => x.addEventListener('click', () => { st[key] = x.dataset[key]; render(); flash(key); }));
+  };
+  sw(COATS, 'coat', '#coats'); sw(EYES, 'eye', '#eyes'); sw(NOSES, 'nose', '#noses');
   $('#sizes').innerHTML = SIZES.map(s => `<button type="button" data-size="${s.id}">${s.label}</button>`).join('');
-  $$('[data-size]').forEach(el => el.addEventListener('click', () => { st.size = el.dataset.size; render(); }));
+  $$('[data-size]').forEach(el => el.addEventListener('click', () => { st.size = el.dataset.size; render(); flash('size'); }));
 
   /* extras */
   $('#extras').innerHTML = EXTRAS.map(x => `
     <label class="extra"><input type="checkbox" data-extra="${x.id}" ${st.extras.has(x.id) ? 'checked' : ''} ${x.fixed ? 'disabled' : ''}>
     <span>${x.name}<small>${x.note}</small></span><b>${x.p ? '+' + money(x.p) : 'Included'}</b></label>`).join('');
   $$('[data-extra]').forEach(el => el.addEventListener('change', () => { el.checked ? st.extras.add(el.dataset.extra) : st.extras.delete(el.dataset.extra); render(); }));
+
+  /* care plan: the same choice in the builder and in the plans section */
+  function setPlan(id) { st.plan = id; render(); }
+  $$('[data-plan]').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.plan)));
+  $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => setPlan(r.value)));
 
   /* path tabs */
   function setPath(p) {
@@ -84,7 +292,7 @@
 
   /* name and sliders */
   $('#nameInput').addEventListener('input', e => { st.name = e.target.value.trim() || 'Your pet'; render(); });
-  ['ears', 'energy', 'chat', 'cuddle'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; render(); }));
+  ['ears', 'energy', 'chat', 'cuddle'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; render(); if (id === 'ears') flash('ears'); }));
 
   /* the companion's voice */
   function line() {
@@ -111,6 +319,153 @@
   $('#prevStep').addEventListener('click', () => go(st.step - 1));
   $('#nextStep').addEventListener('click', () => go(st.step + 1));
 
+  /* preview: recolours the cut-out itself, not the background */
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lutCache = {};
+  function lut(stops) {
+    const key = stops.join();
+    if (lutCache[key]) return lutCache[key];
+    const c = stops.map(hex), out = new Uint8ClampedArray(256 * 3);
+    for (let i = 0; i < 256; i++) {
+      const t = i / 255 * (c.length - 1), k = Math.min(c.length - 2, Math.floor(t)), f = t - k;
+      for (let j = 0; j < 3; j++) out[i * 3 + j] = c[k][j] + (c[k + 1][j] - c[k][j]) * f;
+    }
+    return (lutCache[key] = out);
+  }
+  function disc(arr, W, H, x, y, rx, ry, fe) {
+    for (let j = Math.max(0, Math.floor(y - ry)); j < Math.min(H, Math.ceil(y + ry)); j++)
+      for (let i = Math.max(0, Math.floor(x - rx)); i < Math.min(W, Math.ceil(x + rx)); i++) {
+        const q = Math.hypot((i - x) / rx, (j - y) / ry);
+        if (q < 1) arr[j * W + i] = Math.max(arr[j * W + i], (q < 1 - fe ? 1 : (1 - q) / fe) * 255);
+      }
+  }
+  function range(L, W8, n, from, to) {
+    const h = new Uint32Array(256); let tot = 0;
+    for (let i = 0; i < n; i++) if (W8[i] > 200 && L[i] >= from && L[i] <= to) { h[L[i]]++; tot++; }
+    let acc = 0, lo = from, hi = to;
+    for (let i = 0; i < 256; i++) { acc += h[i]; if (acc < tot * 0.05) lo = i; if (acc < tot * 0.95) hi = i; }
+    return [lo, Math.max(lo + 8, hi)];
+  }
+  const P = {};
+  function prep(src, im) {
+    const W = im.naturalWidth, H = im.naturalHeight, n = W * H;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(im, 0, 0);
+    const d = cx.getImageData(0, 0, W, H).data, L = new Uint8Array(n), keep = new Uint8Array(n), hist = new Uint32Array(256);
+    const lm = LM[src] || { e: [], n: null };
+    const eyeW = new Uint8Array(n), noseW = new Uint8Array(n);
+    lm.e.forEach(([x, y, r]) => disc(eyeW, W, H, x, y, r * 1.1, r * 1.1, 0.3));
+    if (lm.n) disc(noseW, W, H, lm.n[0], lm.n[1], lm.n[2], lm.n[3], 0.35);
+    for (let i = 0; i < n; i++) {
+      const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) | 0; L[i] = l;
+      if (lm.white) {
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+        keep[i] = 255 * Math.max(0, Math.min(1, (l - 140) / 45)) * Math.max(0, Math.min(1, (0.3 - sat) / 0.12));
+      }
+      if (d[i * 4 + 3] > 200 && keep[i] < 40 && !eyeW[i] && !noseW[i]) hist[l]++;
+    }
+    let tot = 0; hist.forEach(v => tot += v);
+    let acc = 0, lo = 0, hi = 255;
+    for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc < tot * 0.02) lo = i; if (acc < tot * 0.985) hi = i; }
+    const T = new Uint8Array(n), span = Math.max(10, hi - lo);
+    for (let i = 0; i < n; i++) T[i] = Math.max(0, Math.min(255, (L[i] - lo) / span * 255));
+    const eR = range(L, eyeW, n, 38, 200), nR = range(L, noseW, n, 0, 200);
+    const view = document.createElement('canvas'); view.width = W; view.height = H;
+    return { W, H, d, L, T, keep, eyeW, noseW, cv, cx, lm, eR, nR, out: cx.createImageData(W, H), view };
+  }
+  function recolour(p, coat, eye, nose) {
+    const { W, H, d, T, L, keep, eyeW, noseW, out, eR, nR } = p, o = out.data, n = W * H;
+    const cl = coat.g && lut(coat.g), el = eye.g && lut(eye.g), nl = nose.g && lut(nose.g);
+    for (let i = 0; i < n; i++) {
+      const q = i * 4, a = d[q + 3];
+      o[q + 3] = a;
+      let r = d[q], g = d[q + 1], b = d[q + 2];
+      if (a) {
+        if (cl) {
+          const t = T[i] * 3, w = Math.max(keep[i], eyeW[i], noseW[i]) / 255;
+          r = cl[t] + (r - cl[t]) * w; g = cl[t + 1] + (g - cl[t + 1]) * w; b = cl[t + 2] + (b - cl[t + 2]) * w;
+        }
+        if (el && eyeW[i]) {
+          const l = L[i], mx = Math.max(d[q], d[q + 1], d[q + 2]), mn = Math.min(d[q], d[q + 1], d[q + 2]);
+          const pupil = Math.max(0, Math.min(1, (eR[0] + 6 - l) / 14));
+          const shine = Math.max(0, Math.min(1, (l - 175) / 35)) * (mx - mn < 70 ? 1 : 0);
+          const w = eyeW[i] / 255 * (1 - pupil) * (1 - shine);
+          const k = Math.max(0, Math.min(255, 50 + (l - eR[0]) / (eR[1] - eR[0]) * 190)) | 0;
+          r += (el[k * 3] - r) * w; g += (el[k * 3 + 1] - g) * w; b += (el[k * 3 + 2] - b) * w;
+        }
+        if (nl && noseW[i]) {
+          const l = L[i], shine = Math.max(0, Math.min(1, (l - 150) / 50));
+          const w = noseW[i] / 255 * (1 - shine * 0.6);
+          const k = Math.max(0, Math.min(255, 20 + (l - nR[0]) / (nR[1] - nR[0]) * 225)) | 0;
+          r += (nl[k * 3] - r) * w; g += (nl[k * 3 + 1] - g) * w; b += (nl[k * 3 + 2] - b) * w;
+        }
+      }
+      o[q] = r; o[q + 1] = g; o[q + 2] = b;
+    }
+    p.cx.putImageData(out, 0, 0);
+  }
+  function faceCircle(lm) {
+    const pts = [...lm.e.map(e => [e[0], e[1]]), [lm.n[0], lm.n[1]]];
+    const cx = pts.reduce((a, x) => a + x[0], 0) / pts.length, cy = pts.reduce((a, x) => a + x[1], 0) / pts.length;
+    return [cx, cy, Math.max(...pts.map(x => Math.hypot(x[0] - cx, x[1] - cy))) + Math.max(...lm.e.map(e => e[2])) * 1.7];
+  }
+  function compose(p, scale, ctx) {
+    ctx.clearRect(0, 0, p.W, p.H);
+    ctx.drawImage(p.cv, 0, 0);
+    if (scale < 1.01 || !p.lm.ears) return;
+    const f = faceCircle(p.lm);
+    p.lm.ears.forEach(([cx, cy, r, px, py]) => {
+      const c = p.view.getContext('2d');
+      c.clearRect(0, 0, p.W, p.H);
+      c.save(); c.translate(px, py); c.scale(scale, scale); c.translate(-px, -py); c.drawImage(p.cv, 0, 0); c.restore();
+      const ex = px + (cx - px) * scale, ey = py + (cy - py) * scale, er = r * scale * 1.06;
+      c.globalCompositeOperation = 'destination-in';
+      let gr = c.createRadialGradient(ex, ey, er * 0.72, ex, ey, er); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = gr; c.fillRect(0, 0, p.W, p.H);
+      c.globalCompositeOperation = 'destination-out';
+      gr = c.createRadialGradient(f[0], f[1], f[2] * 0.82, f[0], f[1], f[2]); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = gr; c.fillRect(0, 0, p.W, p.H);
+      c.globalCompositeOperation = 'source-over';
+      ctx.drawImage(p.view, 0, 0);
+    });
+  }
+  const canvas = $('#petCanvas'), cctx = canvas.getContext('2d');
+  let painted = '';
+  function paint() {
+    const b = breed(), src = st.path === 'photos' ? 'img/princess-cut.webp' : (b.img || 'img/princess-cut.webp');
+    const coat = COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
+    const key = [src, st.coat, st.eye, st.nose, st.ears].join('|');
+    if (key === painted) return;
+    const go = () => {
+      const p = P[src];
+      if (canvas.width !== p.W) { canvas.width = p.W; canvas.height = p.H; }
+      const ck = [st.coat, st.eye, st.nose].join('|');
+      if (p.last !== ck) { recolour(p, coat, eye, nose); p.last = ck; }
+      compose(p, 1 + st.ears / 100 * 0.33, cctx);
+      painted = key; canvas.dataset.src = src;
+    };
+    if (P[src]) return go();
+    const im = new Image();
+    im.onload = () => { P[src] = prep(src, im); go(); };
+    im.src = src;
+  }
+  /* points at the part that just changed */
+  let lensT;
+  function flash(what) {
+    const lens = $('#lens'), p = P[canvas.dataset.src], stage = $('#stage');
+    if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches && what === 'size') return;
+    const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = cr.width / p.W;
+    let spots = [];
+    if (what === 'eye') spots = p.lm.e.map(([x, y, r]) => [x, y, r * 1.9]);
+    else if (what === 'nose' && p.lm.n) spots = [[p.lm.n[0], p.lm.n[1], Math.max(p.lm.n[2], p.lm.n[3]) * 1.6]];
+    else if (what === 'ears' && p.lm.ears) { const s = 1 + st.ears / 100 * 0.33; spots = p.lm.ears.map(([cx, cy, r, px, py]) => [px + (cx - px) * s, py + (cy - py) * s, r * s * 1.05]); }
+    lens.innerHTML = spots.map(([x, y, r]) => `<i style="left:${cr.left - sr.left + x * k}px;top:${cr.top - sr.top + y * k}px;width:${r * 2 * k}px;height:${r * 2 * k}px"></i>`).join('');
+    lens.classList.remove('on'); void lens.offsetWidth; lens.classList.add('on');
+    clearTimeout(lensT); lensT = setTimeout(() => lens.classList.remove('on'), 1400);
+  }
+  const word = (v, a, b, c) => v < 34 ? a : v < 67 ? b : c;
+
   function price() {
     const s = SIZES.find(x => x.id === st.size).d;
     const ex = EXTRAS.filter(x => st.extras.has(x.id)).reduce((a, x) => a + x.p, 0);
@@ -122,13 +477,24 @@
     $$('[data-chip]').forEach(x => x.classList.toggle('on', x.dataset.chip === st.breed));
     $$('[data-coat]').forEach(x => x.classList.toggle('on', x.dataset.coat === st.coat));
     $$('[data-size]').forEach(x => x.classList.toggle('on', x.dataset.size === st.size));
-    $('#earsOut').textContent = st.ears < 34 ? 'Folded' : st.ears < 67 ? 'Semi-folded' : 'Upright';
-    ['energy', 'chat', 'cuddle'].forEach(k => { $('#' + k + 'Out').textContent = (st[k] / 100).toFixed(2); });
-    const img = $('#previewImg');
-    const src = b.img || 'img/companion-cut.webp';
-    if (img.getAttribute('src') !== src) img.src = src;
-    img.style.transform = `scale(${st.size === 'S' ? 0.84 : st.size === 'L' ? 1.08 : 1})`;
-    $('#stage').style.background = `color-mix(in srgb, ${coat.c} 14%, #2F3236)`;
+    $$('[data-eye]').forEach(x => x.classList.toggle('on', x.dataset.eye === st.eye));
+    $$('[data-nose]').forEach(x => x.classList.toggle('on', x.dataset.nose === st.nose));
+    const eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
+    $('#coatOut').textContent = coat.name; $('#eyeOut').textContent = eye.name; $('#noseOut').textContent = nose.name;
+    $('#earsOut').textContent = st.ears < 3 ? 'As in photos' : `+${Math.round(st.ears / 100 * 33)}%`;
+    $('#sizeOut').textContent = size.label;
+    $('#energyOut').textContent = word(st.energy, 'Sofa', 'Playful', 'Zoomies');
+    $('#chatOut').textContent = word(st.chat, 'Quiet', 'Chatty', 'Talks back');
+    $('#cuddleOut').textContent = word(st.cuddle, 'Independent', 'Nearby', 'Lap dog');
+    const sc = st.size === 'S' ? 0.8 : st.size === 'L' ? 1.1 : 0.95;
+    $('#petWrap').style.transform = `scale(${sc})`;
+    $('#ruler').style.height = `calc(84% * ${sc})`;
+    $('#rulerLabel').textContent = size.label.split(', ')[1];
+    const stage = $('#stage');
+    stage.style.setProperty('--breath', (4.6 - st.energy / 100 * 3.4).toFixed(2) + 's');
+    stage.style.setProperty('--lift', (st.energy / 100 * 10).toFixed(1) + 'px');
+    stage.classList.toggle('hop', st.energy > 70);
+    paint();
     $('#previewLine').textContent = line();
     $('#pName').textContent = st.name;
     $('#pBreed').textContent = st.path === 'photos' ? 'From photos' : b.name;
@@ -142,10 +508,14 @@
     $('#total').textContent = money(p);
     const rows = [
       ['Starting point', st.path === 'photos' ? 'Your photos' : b.name],
-      ['Coat', coat.name], ['Ears', $('#earsOut').textContent], ['Size', size.label],
-      ['Character', `energy ${(st.energy / 100).toFixed(2)}, chat ${(st.chat / 100).toFixed(2)}, closeness ${(st.cuddle / 100).toFixed(2)}`],
-      ...EXTRAS.filter(x => st.extras.has(x.id)).map(x => [x.name, x.p ? money(x.p) : 'Included'])
+      ['Coat', coat.name], ['Eyes', eye.name], ['Nose', nose.name], ['Ear size', $('#earsOut').textContent], ['Size', size.label],
+      ['Character', [$('#energyOut').textContent, $('#chatOut').textContent, $('#cuddleOut').textContent].join(', ')],
+      ...EXTRAS.filter(x => st.extras.has(x.id)).map(x => [x.name, x.p ? money(x.p) : 'Included']),
+      ['Care plan', `${PLANS[st.plan].name}, ${PLANS[st.plan].p}`]
     ];
+    $$('[data-plan]').forEach(x => x.classList.toggle('on', x.dataset.plan === st.plan));
+    $$('input[name="plan"]').forEach(r => { r.checked = r.value === st.plan; r.closest('.plan').classList.toggle('on', r.checked); });
+    $('#planNote').innerHTML = `${st.name} will come with <b>${PLANS[st.plan].name}</b>, ${PLANS[st.plan].p}. <a href="#build">Back to the builder</a>`;
     $('#summary').innerHTML = rows.map(r => `<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
   }
 
@@ -155,10 +525,31 @@
   const closeCart = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', true); };
   function renderCart() {
     $('#cartCount').textContent = cart.length;
+    $('#cartCount').hidden = cart.length === 0;
+    $('#cartBtn').setAttribute('aria-label', `Cart, ${cart.length} item${cart.length === 1 ? '' : 's'}`);
     $('#cartItems').innerHTML = cart.length ? cart.map((it, i) => `
       <li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small><button type="button" class="rm" data-rm="${i}">Remove</button></div><b>${money(it.price)}</b></li>`).join('')
-      : '<li class="empty-cart">Your cart is empty. Build a companion first.</li>';
+      : `<li class="empty-cart">
+          <svg class="dock-ill" viewBox="0 0 240 120" aria-hidden="true">
+            <ellipse class="glow" cx="120" cy="82" rx="96" ry="22"/>
+            <ellipse cx="120" cy="70" rx="86" ry="20" fill="#3A3D42"/>
+            <path d="M34 70v10c0 11 38 20 86 20s86-9 86-20V70" fill="#2C2F33"/>
+            <ellipse class="ring" cx="120" cy="84" rx="84" ry="18" fill="none" stroke="#FFC56B" stroke-width="2.5"/>
+            <ellipse cx="120" cy="68" rx="70" ry="14" fill="#45484E"/>
+          </svg>
+          <p class="hand">no one on the dock yet</p>
+          <b>Your Stay starts with a few photos</b>
+          <span>Front, side and any patches. It takes about five minutes, and you see a preview before anything is made.</span>
+          <button type="button" class="btn" data-go="photos">Start with photos</button>
+          <button type="button" class="btn ghost" data-go="breeds">Pick a breed instead</button>
+        </li>`;
     $$('[data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); renderCart(); }));
+    $$('[data-go]').forEach(b => b.addEventListener('click', () => {
+      closeCart();
+      if (b.dataset.go === 'photos') { setPath('photos'); go(0); $('#build').scrollIntoView({ behavior: 'smooth' }); }
+      else $('#companions').scrollIntoView({ behavior: 'smooth' });
+    }));
+    $('#drawer').classList.toggle('is-empty', !cart.length);
     const t = cart.reduce((a, x) => a + x.price, 0);
     $('#cartTotal').textContent = money(t);
     $('#payTotal').textContent = money(t);
@@ -166,7 +557,7 @@
   }
   $('#addToCart').addEventListener('click', () => {
     const b = breed(), coat = COATS.find(c => c.id === st.coat);
-    cart.push({ name: st.name, img: b.img || 'img/companion-cut.webp', desc: `${st.path === 'photos' ? 'From your photos' : b.name}, ${coat.name}, ${st.size}`, price: price() });
+    cart.push({ name: st.name, img: canvas.toDataURL('image/webp', 0.8), desc: `${st.path === 'photos' ? 'From your photos' : b.name}, ${coat.name.toLowerCase()}, size ${st.size}`, plan: `${PLANS[st.plan].name}, ${PLANS[st.plan].p}`, price: price() });
     openCart();
   });
   $('#cartBtn').addEventListener('click', openCart);
@@ -174,18 +565,124 @@
   drawer.addEventListener('click', e => { if (e.target === drawer) closeCart(); });
 
   /* checkout */
-  const co = n => $$('[data-co]').forEach(s => s.classList.toggle('on', +s.dataset.co === n));
-  $('#toCheckout').addEventListener('click', () => { if (!cart.length) return; closeCart(); co(0); modal.classList.add('open'); modal.setAttribute('aria-hidden', false); });
+  const co = n => $$('[data-co]').forEach(x => x.classList.toggle('on', +x.dataset.co === n));
+  function fillCheckout() {
+    const t = cart.reduce((a, x) => a + x.price, 0);
+    $('#coItems').innerHTML = cart.map(it => `<li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small></div><span>${money(it.price)}</span></li>`).join('');
+    ['#coBig', '#coSub', '#coTotal', '#payTotal'].forEach(id => { $(id).textContent = money(t); });
+    $('#splitAmt').textContent = '$' + (t / 4).toFixed(2);
+    $('#coPlan').textContent = (cart[0] && cart[0].plan) || 'Basic, free for a year';
+  }
+  $('#toCheckout').addEventListener('click', () => {
+    if (!cart.length) return;
+    closeCart(); fillCheckout(); co(0);
+    $('#coErr').textContent = '';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', false);
+    setTimeout(() => $('#coEmail').focus(), 50);
+  });
   const closeCo = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', true); };
   $('#closeCheckout').addEventListener('click', closeCo);
-  $$('form.co-step').forEach(f => f.addEventListener('submit', e => {
+  modal.addEventListener('click', e => { if (e.target === modal) closeCo(); });
+  const SAVED = { coEmail: 'olivia.reed@example.com', coName: 'Olivia Reed', coAddr: '12 Linden Street, apt 4', coCity: 'Brooklyn, NY', coZip: '11201' };
+  $$('#coForm input').forEach(f => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
+  $('#useSaved').addEventListener('click', () => {
+    $$('#coForm input').forEach(f => f.removeAttribute('aria-invalid')); $('#coErr').textContent = '';
+    Object.entries(SAVED).forEach(([id, v], i) => setTimeout(() => { const f = $('#' + id); f.value = v; f.classList.add('filled'); }, i * 70));
+    $('#saved').classList.add('used');
+    $('#saved').innerHTML = '<div><b>Filled from this device</b><span>Check the address, then pay.</span></div>';
+  });
+  $$('input[name="pay"]').forEach(r => r.addEventListener('change', () => $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === r.value))));
+  $('#coForm').addEventListener('submit', e => {
     e.preventDefault();
-    const n = +f.dataset.co + 1;
-    if (n === 2) { $('#doneName').textContent = cart[0] ? cart[0].name : st.name; cart.length = 0; renderCart(); }
-    co(n);
-  }));
+    const miss = ['coEmail', 'coName', 'coAddr', 'coCity', 'coZip'].map(id => $('#' + id)).filter(f => !f.value.trim() || (f.type === 'email' && !/.+@.+\..+/.test(f.value)));
+    $$('#coForm input').forEach(f => f.removeAttribute('aria-invalid'));
+    if (miss.length) {
+      miss.forEach(f => f.setAttribute('aria-invalid', 'true'));
+      $('#coErr').textContent = 'Add your email, name and full address to pay, or use the saved details above.';
+      miss[0].focus();
+      return;
+    }
+    $('#coErr').textContent = '';
+    const btn = $('#coForm .pay'); btn.disabled = true; btn.classList.add('busy');
+    setTimeout(() => {
+      btn.disabled = false; btn.classList.remove('busy');
+      $('#doneName').textContent = cart[0] ? cart[0].name : st.name;
+      $('#doneEmail').textContent = $('#coEmail').value;
+      cart.length = 0; renderCart(); co(1);
+    }, 900);
+  });
   $('#doneBtn').addEventListener('click', closeCo);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeCo(); } });
 
   setPath('photos'); go(0); renderCart();
+})();
+
+/* inside view: layers */
+(function(){
+  const box=document.querySelector('.inside'); if(!box) return;
+  const btns=[...box.querySelectorAll('[data-stage-btn]')];
+  let auto=null, touched=false;
+  function set(n){
+    box.dataset.stage=n;
+    btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.stageBtn==n ? 'true':'false'));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{touched=true; clearInterval(auto); set(b.dataset.stageBtn);}));
+  const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting && !touched && !auto){
+        let n=1; set(1);
+        auto=setInterval(()=>{ n++; if(n>4){ clearInterval(auto); return; } set(n); },2600);
+      }
+    });
+  },{threshold:.45});
+  io.observe(box);
+})();
+(function(){
+  const svg=document.querySelector('.xr'); if(!svg) return;
+  const mq=window.matchMedia('(max-width:960px)');
+  const fit=()=>svg.setAttribute('viewBox', mq.matches ? '280 0 700 900' : '0 0 1240 900');
+  fit(); mq.addEventListener('change',fit);
+})();
+
+/* how she's made: chapters drive the layers */
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const stage = $('#mkStage'); if (!stage) return;
+  const layers = $$('.mk-l'), steps = $$('.mk-step'), names = ['FRAME', 'BODY', 'SENSES', 'COAT'], box = stage.querySelector('.mk-layers');
+  let cur = -1;
+  function set(n) {
+    if (n === cur) return;
+    cur = n; stage.dataset.layer = n;
+    layers.forEach((l, i) => { l.classList.toggle('on', i <= n); l.classList.toggle('under', i < n); l.classList.toggle('top', i === n); });
+    steps.forEach((x, i) => x.classList.toggle('on', i === n));
+    $('#mkRead').textContent = `LAYER 0${n + 1} / ${names[n]}`;
+    $$('[data-goto]').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    const sc = $('.mk-scan'); sc.classList.remove('run'); void sc.offsetWidth; sc.classList.add('run');
+    if (n < 1) stage.classList.remove('xray');
+  }
+  set(0);
+  const narrow = matchMedia('(max-width:900px)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.layer); }), { rootMargin: narrow ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
+  steps.forEach(x => io.observe(x));
+  $$('[data-goto]').forEach(b => b.addEventListener('click', () => steps[+b.dataset.goto].scrollIntoView({ behavior: 'smooth', block: narrow ? 'end' : 'center' })));
+  const move = e => {
+    if (cur < 1) return;
+    const r = box.getBoundingClientRect();
+    stage.style.setProperty('--x', (e.clientX - r.left) + 'px'); stage.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    stage.classList.add('xray');
+  };
+  stage.addEventListener('pointermove', move);
+  stage.addEventListener('pointerdown', move);
+  stage.addEventListener('pointerleave', e => { const r = stage.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) stage.classList.remove('xray'); });
+})();
+
+/* film: plays while on screen */
+(function(){
+  const v = document.getElementById('howFilm'); if (!v) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .4 }).observe(v);
+  const b = document.getElementById('filmSound');
+  b.addEventListener('click', () => { v.currentTime = 0; v.play().catch(() => {}); });
 })();
