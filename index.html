@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay: an AI companion made from your pet's photos</title>
+<meta name="description" content="A lap-size AI companion with your pet's coat, ears and temper. Made from your photos, it learns your voice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Stay home">stay</a>
+  <nav class="nav" id="nav">
+    <a href="#companions">Companions</a>
+    <a href="#how">How it's made</a>
+    <a href="#plans">Care plans</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="top-actions">
+    <button class="cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <h1>Made from your photos.<br>Learns your voice.</h1>
+    <p>A lap-size AI companion with your pet's coat, ears and temper. It knows its name by day three.</p>
+    <div class="row">
+      <a class="btn" href="#build">Build your companion</a>
+      <a class="btn ghost" href="#companions">See companions</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <video id="heroVideo" autoplay muted loop playsinline poster="img/hero-poster.webp" aria-hidden="true"></video>
+    <img src="img/hero-poster.webp" alt="" class="hero-img" id="heroImg">
+    <p class="giant" aria-hidden="true">stay</p>
+    <div class="bubble hero-bubble" aria-label="Biscuit says"><i class="dot"></i>You're home. Walk at 7, like always?</div>
+    <p class="note hero-note">it's Biscuit!</p>
+  </div>
+</section>
+
+<section class="likeness section" id="likeness">
+  <div class="section-head">
+    <h2>Checked against your photos</h2>
+    <p>Before anything is sewn, you see a preview next to your pet and mark what's off. We fix it, then make it.</p>
+  </div>
+  <div class="pair">
+    <figure class="pair-card">
+      <img src="img/real-beagle.webp" alt="A real tricolour beagle" loading="lazy">
+      <svg class="circle c1" viewBox="0 0 90 140" aria-hidden="true"><path d="M44 6 C 12 8, 4 60, 10 96 C 16 130, 66 128, 78 94 C 88 60, 76 10, 40 12"/></svg>
+      <span class="note n1">same ear flop</span>
+      <figcaption>Your dog</figcaption>
+    </figure>
+    <figure class="pair-card">
+      <img src="img/companion-front.webp" alt="The Stay companion made from the same beagle" loading="lazy">
+      <svg class="circle c2" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 6 C 8 10, 6 64, 14 88 C 22 106, 48 102, 52 76 C 56 46, 50 4, 26 8"/></svg>
+      <span class="note n2">same white blaze</span>
+      <figcaption>Your Stay</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how section" id="how">
+  <div class="section-head">
+    <h2>How it's made</h2>
+    <p>Six weeks from photos to the first walk.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Send 5 to 8 photos</b><span>Front, side and every patch. Daylight, no flash.</span></li>
+    <li><b>Approve the preview</b><span>A 3D preview next to your photos. Mark anything that's off.</span></li>
+    <li><b>Handmade in our studio</b><span>Faux fur cut to your pet's markings, glass eyes matched by hand.</span></li>
+    <li><b>It learns you</b><span>Your voice, its name, your evenings. Everything stays on the companion.</span></li>
+  </ol>
+</section>
+
+<section class="day section" id="day">
+  <div class="day-media"><img src="img/home-lap.webp" alt="The Stay companion asleep on its owner's lap next to a laptop" loading="lazy"></div>
+  <div class="day-log">
+    <h2>Biscuit's Tuesday</h2>
+    <ul class="log">
+      <li><time>07:10</time><span>Woke you with two soft barks, not five. Learned that last week.</span></li>
+      <li><time>13:30</time><span>Napped on the dock. Battery 82%.</span></li>
+      <li><time>18:42</time><span>Heard your keys and ran to the door.</span></li>
+      <li><time>21:05</time><span>Learned a new word: <em>blanket</em>.</span></li>
+    </ul>
+    <p class="fine">The diary lives in the Stay app. Voice and memories never leave the companion unless you back them up.</p>
+  </div>
+</section>
+
+<section class="companions section" id="companions">
+  <div class="section-head">
+    <h2>Start from a breed</h2>
+    <p>No photos yet? Pick a breed and tune it to your pet later.</p>
+  </div>
+  <div class="cards" id="breedCards"></div>
+</section>
+
+<section class="build section" id="build">
+  <div class="section-head">
+    <h2>Build your companion</h2>
+    <p>Five steps. The price updates as you go.</p>
+  </div>
+  <div class="builder">
+    <div class="preview" id="preview">
+      <div class="preview-stage" id="stage">
+        <img src="img/companion-cut.webp" alt="Preview of your companion" id="previewImg">
+        <div class="bubble preview-bubble" id="previewBubble"><i class="dot"></i><span id="previewLine">Hi. What's my name?</span></div>
+      </div>
+      <div class="passport">
+        <div><span>Name</span><b id="pName">Biscuit</b></div>
+        <div><span>Breed</span><b id="pBreed">Beagle</b></div>
+        <div><span>Coat</span><b id="pCoat">Tricolour</b></div>
+        <div><span>Size</span><b id="pSize">M, 28 cm</b></div>
+        <div class="mrz" id="pMrz">STAY&lt;&lt;BISCUIT&lt;&lt;BEAGLE&lt;&lt;&lt;&lt;&lt;&lt;</div>
+      </div>
+    </div>
+    <div class="panel">
+      <ol class="stepper" id="stepper">
+        <li><button type="button" data-step="0" class="on">Start</button></li>
+        <li><button type="button" data-step="1">Look</button></li>
+        <li><button type="button" data-step="2">Character</button></li>
+        <li><button type="button" data-step="3">Extras</button></li>
+        <li><button type="button" data-step="4">Review</button></li>
+      </ol>
+
+      <div class="step on" data-panel="0">
+        <div class="seg" role="tablist">
+          <button type="button" class="on" data-path="photos" role="tab" aria-selected="true">From my pet's photos</button>
+          <button type="button" data-path="breed" role="tab" aria-selected="false">From a breed</button>
+        </div>
+        <div class="path on" data-pathpanel="photos">
+          <label class="field">Pet's name<input id="nameInput" value="Biscuit" maxlength="16" autocomplete="off"></label>
+          <div class="uploads">
+            <label class="up done"><img src="img/real-beagle.webp" alt=""><span>Front, added</span></label>
+            <label class="up"><input type="file" accept="image/*" hidden><span>Side</span></label>
+            <label class="up"><input type="file" accept="image/*" hidden><span>Patches</span></label>
+          </div>
+          <ul class="tips"><li>Daylight, no flash</li><li>Whole pet in frame, at its eye level</li><li>A close-up of every patch and mark</li></ul>
+          <p class="note inline">we check the ears twice</p>
+        </div>
+        <div class="path" data-pathpanel="breed">
+          <div class="chips" id="breedChips"></div>
+        </div>
+      </div>
+
+      <div class="step" data-panel="1">
+        <p class="label">Coat</p>
+        <div class="swatches" id="coats"></div>
+        <div class="range"><div class="range-top"><label for="ears">Ears</label><output id="earsOut">Semi-folded</output></div><input type="range" id="ears" min="0" max="100" value="50"><div class="range-ends"><span>Folded</span><span>Upright</span></div></div>
+        <p class="label">Size</p>
+        <div class="seg" id="sizes"></div>
+      </div>
+
+      <div class="step" data-panel="2">
+        <p class="hint">Move a slider and listen to how it answers.</p>
+        <div class="range"><div class="range-top"><label for="energy">Energy</label><output id="energyOut">50</output></div><input type="range" id="energy" min="0" max="100" value="40"><div class="range-ends"><span>Sofa</span><span>Zoomies</span></div></div>
+        <div class="range"><div class="range-top"><label for="chat">Chattiness</label><output id="chatOut">50</output></div><input type="range" id="chat" min="0" max="100" value="35"><div class="range-ends"><span>Quiet</span><span>Talks back</span></div></div>
+        <div class="range"><div class="range-top"><label for="cuddle">Closeness</label><output id="cuddleOut">50</output></div><input type="range" id="cuddle" min="0" max="100" value="70"><div class="range-ends"><span>Independent</span><span>Lap dog</span></div></div>
+      </div>
+
+      <div class="step" data-panel="3">
+        <div class="extras" id="extras"></div>
+      </div>
+
+      <div class="step" data-panel="4">
+        <ul class="summary" id="summary"></ul>
+        <div class="total"><span>Total</span><b id="total">$249</b></div>
+        <button type="button" class="btn wide" id="addToCart">Adopt <span id="adoptName">Biscuit</span></button>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn ghost" id="prevStep">Back</button>
+        <span class="price">From <b id="livePrice">$249</b></span>
+        <button type="button" class="btn" id="nextStep">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans section" id="plans">
+  <div class="section-head">
+    <h2>Care plans</h2>
+    <p>Every companion comes with a year of Basic. Upgrade any time.</p>
+  </div>
+  <div class="plan-table">
+    <div class="plan"><h3>Basic</h3><p class="cost">Free<span> first year</span></p><ul><li>Software updates</li><li>Repairs for defects</li><li>Diary in the app</li></ul></div>
+    <div class="plan mid"><h3>Care</h3><p class="cost">$6<span> / month</span></p><ul><li>Everything in Basic</li><li>Fur cleaning twice a year</li><li>New words every month</li><li>Spare coat at half price</li></ul></div>
+    <div class="plan"><h3>Forever</h3><p class="cost">$12<span> / month</span></p><ul><li>Everything in Care</li><li>Accident repairs, any cause</li><li>Encrypted backup of memories</li><li>A replacement body if needed</li></ul></div>
+  </div>
+</section>
+
+<section class="reviews section" id="reviews">
+  <div class="section-head">
+    <h2>From owners</h2>
+    <p>4.8 out of 5 from 1,240 adoptions. [ДАНІ ДЛЯ КЕЙСУ]</p>
+  </div>
+  <div class="review-grid">
+    <article class="review">
+      <img src="img/home-lap.webp" alt="A Stay companion asleep on a lap" loading="lazy">
+      <p>"It sleeps on my knees while I work, like Biscuit did. My mum cried, then asked for one."</p>
+      <footer><b>Olivia R.</b><span>Beagle mix, calm 0.35</span></footer>
+    </article>
+    <article class="review">
+      <img src="img/peek.webp" alt="A Stay companion peeking over a table" loading="lazy">
+      <p>"The ears were wrong in the first preview. I circled them, they fixed it in two days."</p>
+      <footer><b>Daniel K.</b><span>Beagle, chatty 0.80</span></footer>
+    </article>
+    <article class="review text">
+      <p class="note big">he tilts his head at "walk"</p>
+      <p>"My son is allergic, so a real dog was never an option. Now he reads to Pepper every night."</p>
+      <footer><b>Maria S.</b><span>Corgi, lap dog 0.90</span></footer>
+    </article>
+  </div>
+</section>
+
+<section class="faq section" id="faq">
+  <div class="section-head"><h2>Questions</h2></div>
+  <div class="faq-list">
+    <details><summary>Does it listen all the time?</summary><p>It listens for its name and your voice only. Speech is processed on the companion; nothing is sent to a server unless you turn on backup.</p></details>
+    <details><summary>Can you make one of a pet that's gone?</summary><p>Yes. Many owners do. Send any photos you have; we'll ask a few questions about how they behaved and take extra care with the preview.</p></details>
+    <details><summary>How long does the battery last?</summary><p>About nine hours of being awake. It walks back to its dock when it's tired, if it can reach it.</p></details>
+    <details><summary>Can I wash it?</summary><p>The coat zips off and goes in a gentle cold wash. The body inside wipes clean.</p></details>
+    <details><summary>What if I don't like the result?</summary><p>You approve the preview before we start. If the finished companion still feels wrong, send it back within 30 days for a full refund.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="logo">stay</span>
+  <span>A concept by Iryna Chelombitko. Product, brand and photos are fictional.</span>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-box" role="dialog" aria-label="Cart">
+    <div class="drawer-head"><h2>Cart</h2><button type="button" class="x" id="closeCart" aria-label="Close cart">×</button></div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="total"><span>Subtotal</span><b id="cartTotal">$0</b></div>
+    <button type="button" class="btn wide" id="toCheckout">Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkout" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-label="Checkout">
+    <button type="button" class="x" id="closeCheckout" aria-label="Close checkout">×</button>
+    <form class="co-step on" data-co="0">
+      <h2>Where should we send it?</h2>
+      <label class="field">Email<input type="email" required placeholder="you@example.com"></label>
+      <label class="field">Full name<input required placeholder="Olivia Reed"></label>
+      <label class="field">Address<input required placeholder="12 Linden Street, Brooklyn, NY"></label>
+      <button class="btn wide" type="submit">Continue to payment</button>
+    </form>
+    <form class="co-step" data-co="1">
+      <h2>Payment</h2>
+      <p class="fine">Prototype: no real payment is taken.</p>
+      <label class="field">Card number<input inputmode="numeric" placeholder="4242 4242 4242 4242" required></label>
+      <div class="two"><label class="field">Expiry<input placeholder="08/29" required></label><label class="field">CVC<input placeholder="123" required></label></div>
+      <button class="btn wide" type="submit">Pay <span id="payTotal">$0</span></button>
+    </form>
+    <div class="co-step" data-co="2">
+      <h2><span id="doneName">Biscuit</span> is on the way</h2>
+      <p>You'll get the 3D preview to approve in about 5 days. We'll email you when it's ready.</p>
+      <p class="note big">see you in six weeks</p>
+      <button type="button" class="btn wide" id="doneBtn">Back to the site</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
