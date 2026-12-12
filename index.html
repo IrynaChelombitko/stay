@@ -215,7 +215,7 @@
       <p class="pbig" aria-live="polite"><span id="pPrice">$649</span></p>
       <p class="psplit">or 4 payments of <b id="pSplit">$162.25</b>, no interest</p>
       <ul class="pinc"><li>3D preview</li><li>Charging dock</li><li>Free delivery</li><li>Basic care for a year</li></ul>
-      <a class="btn" href="#build" id="pBuild">Build at size M</a>
+      <div class="p-cta"><a class="btn" href="#build" id="pBuild">Build at size M</a><button type="button" class="btn ghost ask-open" data-ask="call">Talk to us first</button></div>
     </div>
     <figure class="pstage" aria-hidden="true">
       <div class="pruler"><i style="--t:0"></i><i style="--t:5"></i><i style="--t:10"></i><i style="--t:15"></i><i style="--t:20"></i><i style="--t:25"></i><i style="--t:30"></i><i style="--t:35"></i><i style="--t:40"></i></div>
@@ -345,7 +345,11 @@
 </section>
 
 <section class="faq section" id="faq">
-  <div class="section-head"><h2>Questions</h2></div>
+  <div class="section-head"><h2>Questions</h2>
+    <div class="faq-ask">
+      <p><b>Didn't find your answer?</b> Talk to a person from the workshop before you order.</p>
+      <div class="faq-ask-btns"><button type="button" class="btn ghost ask-open" data-ask="call">Call me back</button><button type="button" class="linkish ask-open" data-ask="email">Email me my build</button></div>
+    </div></div>
   <div class="faq-list">
     <details><summary>Does it listen all the time?</summary><p>It listens for its name and your voice only. Speech is processed on the companion; nothing is sent to a server unless you turn on backup.</p></details>
     <details><summary>Can it live with my real pet?</summary><p>Yes, many owners have both. It doesn't bark at other animals and goes quiet when it hears a real bark, so it never starts a fight.</p></details>
@@ -362,6 +366,7 @@
       <h2 id="ctaH">She stays.<br><span>Build yours.</span></h2>
       <p>Three photos today. On her dock in six weeks.</p>
       <div class="row"><a class="btn" href="#build">Build your companion</a><a class="btn ghost" href="#likeness">How photos work</a></div>
+      <p class="cta-ask">Want to talk first? <button type="button" class="linkish ask-open" data-ask="call">Ask for a call back</button> or <button type="button" class="linkish ask-open" data-ask="email">get your build by email</button>.</p>
     </div>
     <figure class="cta-film" aria-hidden="true">
       <video id="ctaFilm" muted loop playsinline preload="none" poster="img/workshop-film-poster.webp"><source src="img/workshop-film.mp4" type="video/mp4"></video>
@@ -427,7 +432,7 @@
     <button type="button" class="x" id="closeCheckout" aria-label="Close checkout">×</button>
     <aside class="co-sum">
       <p class="co-brand">stay</p>
-      <p class="fine">Pay today</p>
+      <p class="fine" id="coWhen">Pay today</p>
       <p class="co-big" id="coBig">$649</p>
       <ul class="co-items" id="coItems"></ul>
       <dl class="co-lines">

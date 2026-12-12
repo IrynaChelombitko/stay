@@ -1176,3 +1176,16 @@ html{overflow-x:clip}
 .done-steps li:last-child{padding-bottom:0}
 @media (max-width:420px){.paywhen{grid-template-columns:1fr}}
 #coPlan{font-variant-numeric:normal}
+
+/* after payment the summary stops selling */
+.co.is-paid .co-help,.co.is-paid .co-next{display:none}
+/* visible ways to talk to a person */
+.faq-ask{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);display:flex;flex-direction:column;gap:14px;max-width:360px}
+.faq-ask p{margin:0;color:var(--muted);font-size:16px}
+.faq-ask p b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.faq-ask-btns{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.faq-ask .linkish{color:var(--ink);align-self:center}
+.p-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.cta-in .cta-ask{margin:22px 0 0;font-size:16px;color:var(--muted);max-width:none}
+.cta-ask .linkish{display:inline;padding:0;font-size:16px;color:var(--ink)}

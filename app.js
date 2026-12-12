@@ -786,7 +786,7 @@
   drawer.addEventListener('click', e => { if (e.target === drawer) closeCart(); });
 
   /* checkout */
-  const co = n => $$('[data-co]').forEach(x => x.classList.toggle('on', +x.dataset.co === n));
+  const co = n => { $$('[data-co]').forEach(x => x.classList.toggle('on', +x.dataset.co === n)); $('.co').classList.toggle('is-paid', n === 1); $('#coWhen').textContent = n === 1 ? 'Paid today' : 'Pay today'; };
   function fillCheckout() {
     const t = cart.reduce((a, x) => a + x.price, 0);
     $('#coItems').innerHTML = cart.map(it => `<li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small></div><span>${money(it.price)}</span></li>`).join('');
