@@ -348,7 +348,7 @@
   <div class="section-head"><h2>Questions</h2>
     <div class="faq-ask">
       <p><b>Didn't find your answer?</b> Talk to a person from the workshop before you order.</p>
-      <div class="faq-ask-btns"><button type="button" class="btn ghost ask-open" data-ask="call">Call me back</button><button type="button" class="linkish ask-open" data-ask="email">Email me my build</button></div>
+      <div class="faq-ask-btns"><button type="button" class="btn ghost ask-open" data-ask="call">Call me back</button><button type="button" class="linkish ask-open" data-ask="email">Write to us</button></div>
     </div></div>
   <div class="faq-list">
     <details><summary>Does it listen all the time?</summary><p>It listens for its name and your voice only. Speech is processed on the companion; nothing is sent to a server unless you turn on backup.</p></details>
@@ -363,10 +363,10 @@
 <section class="cta-band" aria-labelledby="ctaH">
   <div class="cta-in">
     <div>
-      <h2 id="ctaH">She stays.<br><span>Build yours.</span></h2>
-      <p>Three photos today. On her dock in six weeks.</p>
-      <div class="row"><a class="btn" href="#build">Build your companion</a><a class="btn ghost" href="#likeness">How photos work</a></div>
-      <p class="cta-ask">Want to talk first? <button type="button" class="linkish ask-open" data-ask="call">Ask for a call back</button> or <button type="button" class="linkish ask-open" data-ask="email">get your build by email</button>.</p>
+      <h2 id="ctaH">Still deciding?<br><span>Talk to us.</span></h2>
+      <p>A person from the workshop answers about photos, sizes and delivery. Every day from 9:00 to 20:00.</p>
+      <div class="row"><button type="button" class="btn ask-open" data-ask="call">Call me back</button><button type="button" class="btn ghost ask-open" data-ask="email">Write to us</button></div>
+      <p class="cta-ask">Already sure? <a href="#build">Build your companion</a>.</p>
     </div>
     <figure class="cta-film" aria-hidden="true">
       <video id="ctaFilm" muted loop playsinline preload="none" poster="img/workshop-film-poster.webp"><source src="img/workshop-film.mp4" type="video/mp4"></video>
@@ -399,7 +399,7 @@
       <p class="ask-lead">A person from the workshop answers, about photos, sizes or anything else. Your build is kept as it is.</p>
       <div class="paytabs ask-tabs" role="radiogroup" aria-label="How to reach you">
         <label><input type="radio" name="askKind" value="call" checked><span>Call me back</span></label>
-        <label><input type="radio" name="askKind" value="email"><span>Email me my build</span></label>
+        <label><input type="radio" name="askKind" value="email"><span>Write to us</span></label>
       </div>
       <form id="askForm" novalidate>
         <div class="ask-panel on" data-askpanel="call">
@@ -413,7 +413,8 @@
         </div>
         <div class="ask-panel" data-askpanel="email">
           <label class="field">Email<input type="email" id="askEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="eAskEmail"><small class="ferr" id="eAskEmail"></small></label>
-          <p class="fine">We send <b id="askBuild">your build</b> with its price and a link back to it. No newsletter.</p>
+          <label class="field">Your question (optional)<textarea id="askMsg" rows="3" maxlength="500" placeholder="For example: can you make her from old photos?"></textarea></label>
+          <p class="fine">We reply by email within a day and attach <b id="askBuild">your build</b> with its price. No newsletter.</p>
         </div>
         <button class="btn wide" type="submit" id="askSubmit">Request a call</button>
         <p class="demo">Demo for a concept. Nobody is called or emailed, and nothing you type leaves this page.</p>

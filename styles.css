@@ -1189,3 +1189,5 @@ html{overflow-x:clip}
 
 .cta-in .cta-ask{margin:22px 0 0;font-size:16px;color:var(--muted);max-width:none}
 .cta-ask .linkish{display:inline;padding:0;font-size:16px;color:var(--ink)}
+
+.cta-ask a{color:var(--ink);text-underline-offset:3px}

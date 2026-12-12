@@ -942,7 +942,7 @@
     const box = $('#ask'); let opener = null;
     const step = n => $$('[data-ask-step]').forEach(x => x.classList.toggle('on', +x.dataset.askStep === n));
     const kind = () => $('input[name="askKind"]:checked').value;
-    const sync = () => { $$('[data-askpanel]').forEach(x => x.classList.toggle('on', x.dataset.askpanel === kind())); $('#askSubmit').textContent = kind() === 'call' ? 'Request a call' : 'Send my build'; };
+    const sync = () => { $$('[data-askpanel]').forEach(x => x.classList.toggle('on', x.dataset.askpanel === kind())); $('#askSubmit').textContent = kind() === 'call' ? 'Request a call' : 'Send'; };
     const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', true); if (opener) opener.focus(); };
     $$('.ask-open').forEach(b => b.addEventListener('click', () => {
       opener = b; closeCart();
@@ -973,8 +973,8 @@
         $('#askDoneTitle').textContent = `We'll call you, ${v('askName').split(/\s+/)[0]}`;
         $('#askDoneText').textContent = `Expect a call on ${$('#askCode').value} ${v('askPhone')} ${$('.ask-when [aria-checked="true"]').dataset.when}. Your build is saved, so you can pick it up where you left it.`;
       } else {
-        $('#askDoneTitle').textContent = 'Your build is on its way';
-        $('#askDoneText').textContent = `Sent to ${v('askEmail')}: ${$('#askBuild').textContent}. The link in the email brings you back to this build.`;
+        $('#askDoneTitle').textContent = v('askMsg') ? 'Message sent' : 'Your build is on its way';
+        $('#askDoneText').textContent = v('askMsg') ? `We'll reply to ${v('askEmail')} within a day. Your build is attached: ${$('#askBuild').textContent}.` : `Sent to ${v('askEmail')}: ${$('#askBuild').textContent}. The link in the email brings you back to this build.`;
       }
       step(1); $('#askDone').focus();
     });
