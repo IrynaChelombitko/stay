@@ -197,9 +197,8 @@
   };
   $('#pkBuild').addEventListener('click', () => {
     const b = BREEDS.find(x => x.id === picked);
-    st.breed = b.id; [st.energy, st.chat, st.cuddle, st.appetite] = b.t;
-    ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
-    bkind = b.kind; drawChips(); setPath('breed'); go(0);
+    startFrom(b);
+    bkind = b.kind; drawChips(); setPath('breed', true); go(0);
     $('#build').scrollIntoView({ behavior: 'smooth' });
   });
   $$('[data-kind]').forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; drawLineup(); $('.lineup').scrollTo({ left: 0 }); }));
@@ -217,7 +216,7 @@
   const drawChips = (re = true) => {
     $('#breedChips').innerHTML = BREEDS.filter(b => !b.soon && b.kind === bkind).sort((x, y) => y.h - x.h).map(b => `
       <button type="button" data-chip="${b.id}"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>${b.h} cm. ${b.note}</small></button>`).join('');
-    $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); st.breed = x.id; [st.energy, st.chat, st.cuddle, st.appetite] = x.t; ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; }); render(); }));
+    $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); if (x.id !== st.breed) startFrom(x); render(); }));
     $$('[data-bkind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.bkind === bkind));
     if (re) render();
   };
@@ -292,7 +291,20 @@
   $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => setPlan(r.value)));
 
   /* path tabs */
-  function setPath(p) {
+  /* a new starting point is a step back: look and character start over, size, plan and a typed name stay */
+  function resetLook() { st.coat = 'photo'; st.eye = 'photo'; st.nose = 'photo'; st.ears = 0; $('#ears').value = 0; lastTrait = null; }
+  function startFrom(b) {
+    st.breed = b.id; [st.energy, st.chat, st.cuddle, st.appetite] = b.t;
+    ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
+    resetLook();
+  }
+  function setPath(p, keep) {
+    if (p !== st.path && !keep) {
+      resetLook();
+      const t = p === 'photos' ? [40, 35, 70, 100] : BREEDS.find(x => x.id === st.breed).t;
+      [st.energy, st.chat, st.cuddle, st.appetite] = t;
+      ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
+    }
     st.path = p;
     $$('[data-path]').forEach(b => { const on = b.dataset.path === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     $$('[data-pathpanel]').forEach(x => x.classList.toggle('on', x.dataset.pathpanel === p));
@@ -303,11 +315,30 @@
   /* name and sliders */
   let nameTouched = false;
   $('#nameInput').addEventListener('input', e => { nameTouched = !!e.target.value.trim(); st.name = e.target.value.trim() || 'Your pet'; render(); });
-  ['ears', 'energy', 'chat', 'cuddle', 'appetite'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; render(); if (id === 'ears') flash('ears'); }));
+  let lastTrait = null;
+  ['ears', 'energy', 'chat', 'cuddle', 'appetite'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; if (id !== 'ears') lastTrait = id; render(); if (id === 'ears') flash('ears'); }));
 
   /* the companion's voice */
+  /* The line follows the slider you are moving: five steps per trait, so each move changes what she says.
+     With Talk turned right down she stops using words and answers with what she does. */
+  const SAYS = {
+    energy: ["Five more minutes. On the sofa. With you.", "A short walk is plenty. Then a nap.", "Walk at 7? I'll get the lead.", "Ball? Is that the ball? Ball!", "Walk? Now is good. Now is great. NOW."],
+    chat: ["(looks at you, wags once)", "Hi.", "You're home. Good day?", "You're late. I counted. Tell me everything.", "And then the neighbour's cat looked at me. At ME. Anyway, how was work?"],
+    cuddle: ["I'll be on the dock if you need me.", "I'll sit over here. Near, not on.", "Room on the sofa for one more?", "Can I sit on your lap while you work?", "Lap. Now. I don't care that you're standing."],
+    appetite: ["I've eaten, thanks.", "Dinner at 7, like always?", "Is it nearly dinner? It feels like dinner.", "What are you eating? I need some too.", "Is that cheese? I heard cheese. I heard the fridge."]
+  };
+  const DOES = {
+    energy: ["(stretches out and sighs)", "(trots to the door and looks back)", "(spins twice by the door)"],
+    cuddle: ["(settles on the dock)", "(leans on your leg)", "(climbs into your lap)"],
+    appetite: ["(sniffs the air, loses interest)", "(sits by the bowl)", "(stares at your plate without blinking)"]
+  };
   function line() {
     const { energy: e, chat: c, cuddle: k, appetite: a } = st;
+    const lv = (v, n) => Math.min(n - 1, Math.floor(v / (100 / n)));
+    if (lastTrait) {
+      if (lastTrait !== 'chat' && c < 15) return DOES[lastTrait][lv(st[lastTrait], 3)];
+      return SAYS[lastTrait][lv(st[lastTrait], 5)];
+    }
     if (c < 15) return '(wags once and settles back on the dock)';
     if (a > 80 && e > 70) return 'Is that cheese? I heard cheese.';
     if (a > 80) return 'What are you eating? I need some too.';
@@ -611,7 +642,7 @@
     stage.style.setProperty('--lift', (st.energy / 100 * 10).toFixed(1) + 'px');
     stage.classList.toggle('hop', st.energy > 70);
     paint();
-    $('#previewLine').textContent = line();
+    { const pl = $('#previewLine'), t = line(); if (pl.textContent !== t) { pl.textContent = t; const bb = $('#previewBubble'); bb.classList.remove('say'); void bb.offsetWidth; bb.classList.add('say'); } }
     $('#pName').textContent = st.name;
     $('#pBreed').textContent = st.path === 'photos' ? 'From photos' : b.name;
     $('#pCoat').textContent = coat.name;

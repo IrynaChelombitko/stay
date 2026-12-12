@@ -1002,3 +1002,12 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
 .logo{display:inline-flex;align-items:center;color:#F2EFE9;line-height:0}
 .logo-svg{display:block;height:17px;width:auto;overflow:visible}
 .foot .logo-svg{height:15px}
+
+/* the preview bubble pops when her line changes */
+@keyframes say{0%{transform:scale(.94);opacity:.6}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.preview-bubble.say{animation:say .28s ease-out}
+@media (prefers-reduced-motion:reduce){.preview-bubble.say{animation:none}}
+/* reviews run off the page edge: cards are never cut at the content column */
+.rev-wrap{--bleed:max(clamp(20px,4vw,48px), calc((100vw - var(--max)) / 2 + clamp(20px,4vw,48px)))}
+.rev-track{margin-inline:calc(-1 * var(--bleed));padding-inline:var(--bleed);scroll-padding-inline:var(--bleed)}
+html{overflow-x:clip}
