@@ -4,20 +4,20 @@
   const money = n => '$' + n.toLocaleString('en-US');
 
   const BREEDS = [
-    { id: 'shepherd', ar: 0.713, face: 'L', t: [70, 40, 50], kind: 'dog', name: 'German Shepherd', h: 35, say: 'Ready when you are.', note: 'Black and tan, tall ears', img: 'img/shepherd-cut.webp' },
-    { id: 'labrador', ar: 0.856, face: 'L', t: [80, 60, 85], kind: 'dog', name: 'Labrador', h: 31, say: 'Is that a stick?', note: 'Yellow, otter tail', img: 'img/labrador-cut.webp' },
-    { id: 'pitbull', ar: 0.732, face: 'L', t: [60, 40, 90], kind: 'dog', name: 'Pit bull', h: 30, say: 'Walk at 7?', note: 'Black, white chest patch', img: 'img/princess-cut.webp' },
-    { id: 'beagle', ar: 0.709, face: 'L', t: [75, 85, 60], kind: 'dog', name: 'Beagle', h: 27, say: 'I smell toast.', note: 'Tricolour, floppy ears', img: 'img/companion-cut.webp' },
-    { id: 'corgi', ar: 0.666, face: 'L', t: [80, 70, 55], kind: 'dog', name: 'Corgi', h: 25, say: 'Ball? Ball.', note: 'Red and white, upright ears', img: 'img/corgi-cut.webp' },
-    { id: 'frenchie', ar: 0.643, face: 'L', t: [35, 50, 90], kind: 'dog', name: 'French bulldog', h: 24, say: 'Sofa. Now.', note: 'Fawn, bat ears', img: 'img/frenchie-cut.webp' },
-    { id: 'dachshund', ar: 0.852, face: 'L', t: [50, 60, 80], kind: 'dog', name: 'Dachshund', h: 21, say: 'Blanket, please.', note: 'Black and tan, long body', img: 'img/dachshund-cut.webp' },
-    { id: 'yorkie', ar: 0.762, face: 'R', t: [70, 80, 70], kind: 'dog', name: 'Yorkie', h: 16, say: 'Carry me.', note: 'Steel and tan, silky coat', img: 'img/yorkie-cut.webp' },
-    { id: 'mainecoon', ar: 0.768, face: 'R', t: [40, 50, 80], kind: 'cat', name: 'Maine Coon', h: 32, say: 'I am the rug now.', note: 'Brown tabby, ear tufts', img: 'img/mainecoon-cut.webp' },
-    { id: 'ginger', ar: 0.78, face: 'L', t: [30, 30, 70], kind: 'cat', name: 'Ginger cat', h: 26, say: 'Not now.', note: 'Ginger and white, green eyes', img: 'img/yasha-cut.webp' },
-    { id: 'british', ar: 0.759, face: 'R', t: [20, 20, 50], kind: 'cat', name: 'British Shorthair', h: 26, say: 'Dinner was at six.', note: 'Blue grey, copper eyes', img: 'img/british-cut.webp' },
-    { id: 'tabby', ar: 0.719, face: 'L', t: [50, 40, 60], kind: 'cat', name: 'Tabby cat', h: 24, say: 'Window, please.', note: 'Grey tabby, green eyes', img: 'img/tabby-cut.webp' },
-    { id: 'siamese', ar: 0.763, face: 'R', t: [60, 95, 70], kind: 'cat', name: 'Siamese', h: 25, say: 'We need to talk.', note: 'Seal point, blue eyes', img: 'img/siamese-cut.webp' },
-    { id: 'sphynx', ar: 0.58, face: 'R', t: [55, 60, 95], kind: 'cat', name: 'Sphynx', h: 23, say: 'Warm lap, please.', note: 'Hairless, wrinkled, big ears', img: 'img/sphynx-cut.webp' }
+    { id: 'shepherd', pet: 'Rex', ar: 0.713, face: 'L', t: [70, 40, 50, 60], kind: 'dog', name: 'German Shepherd', h: 35, say: 'Ready when you are.', note: 'Black and tan, tall ears', img: 'img/shepherd-cut.webp' },
+    { id: 'labrador', pet: 'Honey', ar: 0.856, face: 'L', t: [80, 60, 85, 95], kind: 'dog', name: 'Labrador', h: 31, say: 'Is that a stick?', note: 'Yellow, otter tail', img: 'img/labrador-cut.webp' },
+    { id: 'pitbull', pet: 'Princess', ar: 0.732, face: 'L', t: [60, 40, 90, 100], kind: 'dog', name: 'Pit bull', h: 30, say: 'What are you eating?', note: 'Black, white chest patch', img: 'img/princess-cut.webp' },
+    { id: 'beagle', pet: 'Biscuit', ar: 0.709, face: 'L', t: [75, 85, 60, 90], kind: 'dog', name: 'Beagle', h: 27, say: 'I smell toast.', note: 'Tricolour, floppy ears', img: 'img/companion-cut.webp' },
+    { id: 'corgi', pet: 'Waffles', ar: 0.666, face: 'L', t: [80, 70, 55, 85], kind: 'dog', name: 'Corgi', h: 25, say: 'Ball? Ball.', note: 'Red and white, upright ears', img: 'img/corgi-cut.webp' },
+    { id: 'frenchie', pet: 'Coco', ar: 0.643, face: 'L', t: [35, 50, 90, 80], kind: 'dog', name: 'French bulldog', h: 24, say: 'Sofa. Now.', note: 'Fawn, bat ears', img: 'img/frenchie-cut.webp' },
+    { id: 'dachshund', pet: 'Frankie', ar: 0.852, face: 'L', t: [50, 60, 80, 85], kind: 'dog', name: 'Dachshund', h: 21, say: 'Blanket, please.', note: 'Black and tan, long body', img: 'img/dachshund-cut.webp' },
+    { id: 'yorkie', pet: 'Bella', ar: 0.762, face: 'R', t: [70, 80, 70, 55], kind: 'dog', name: 'Yorkie', h: 16, say: 'Carry me.', note: 'Steel and tan, silky coat', img: 'img/yorkie-cut.webp' },
+    { id: 'mainecoon', pet: 'Leo', ar: 0.768, face: 'R', t: [40, 50, 80, 60], kind: 'cat', name: 'Maine Coon', h: 32, say: 'I am the rug now.', note: 'Brown tabby, ear tufts', img: 'img/mainecoon-cut.webp' },
+    { id: 'ginger', pet: 'Yasha', ar: 0.78, face: 'L', t: [30, 30, 70, 75], kind: 'cat', name: 'Ginger cat', h: 26, say: 'Not now.', note: 'Ginger and white, green eyes', img: 'img/yasha-cut.webp' },
+    { id: 'british', pet: 'Olive', ar: 0.759, face: 'R', t: [20, 20, 50, 70], kind: 'cat', name: 'British Shorthair', h: 26, say: 'Dinner was at six.', note: 'Blue grey, copper eyes', img: 'img/british-cut.webp' },
+    { id: 'tabby', pet: 'Pepper', ar: 0.719, face: 'L', t: [50, 40, 60, 60], kind: 'cat', name: 'Tabby cat', h: 24, say: 'Window, please.', note: 'Grey tabby, green eyes', img: 'img/tabby-cut.webp' },
+    { id: 'siamese', pet: 'Miso', ar: 0.763, face: 'R', t: [60, 95, 70, 50], kind: 'cat', name: 'Siamese', h: 25, say: 'We need to talk.', note: 'Seal point, blue eyes', img: 'img/siamese-cut.webp' },
+    { id: 'sphynx', pet: 'Ramses', ar: 0.58, face: 'R', t: [55, 60, 95, 65], kind: 'cat', name: 'Sphynx', h: 23, say: 'Warm lap, please.', note: 'Hairless, wrinkled, big ears', img: 'img/sphynx-cut.webp' }
   ];
   const COATS = [
     { id: 'photo', name: 'As in photos', c: 'conic-gradient(#1E1F21 0 25%, #C97A3D 0 50%, #EDE6DA 0 75%, #8E8E8E 0)' },
@@ -77,7 +77,7 @@
   const PLANS = { basic: { name: 'Basic', p: 'free for a year' }, care: { name: 'Care', p: '$6 a month' }, forever: { name: 'Forever', p: '$12 a month' } };
   const BASE = 249;
 
-  const st = { step: 0, path: 'photos', name: 'Princess', breed: 'pitbull', coat: 'photo', eye: 'photo', nose: 'photo', size: 'M', ears: 0, energy: 40, chat: 35, cuddle: 70, plan: 'basic', extras: new Set(['dock']) };
+  const st = { step: 0, path: 'photos', name: 'Princess', breed: 'pitbull', coat: 'photo', eye: 'photo', nose: 'photo', size: 'M', ears: 0, energy: 40, chat: 35, cuddle: 70, appetite: 100, plan: 'basic', extras: new Set(['dock']) };
   const cart = [];
 
   /* menu */
@@ -171,7 +171,7 @@
     $('#pkName').textContent = b.name;
     $('#pkMeta').textContent = `${b.note}. ${b.h} cm tall, from ${money(BASE)}`;
     $('#pkSay').textContent = b.say;
-    $('#pkTraits').innerHTML = [['Energy', b.t[0]], ['Chattiness', b.t[1]], ['Closeness', b.t[2]]].map(([l, v]) => `<div><dt>${l}</dt><dd><i style="width:${v}%"></i></dd></div>`).join('');
+    $('#pkTraits').innerHTML = [['Energy', b.t[0]], ['Chattiness', b.t[1]], ['Closeness', b.t[2]], ['Appetite', b.t[3]]].map(([l, v]) => `<div><dt>${l}</dt><dd><i style="width:${v}%"></i></dd></div>`).join('');
     $('#pkBuild').textContent = `Build from ${b.name}`;
     const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
     $('.side-arrow.prev').disabled = ids.indexOf(id) <= 0; $('.side-arrow.next').disabled = ids.indexOf(id) >= ids.length - 1;
@@ -186,7 +186,7 @@
     const ORDER = { cat: ['mainecoon', 'british', 'ginger', 'siamese', 'tabby', 'sphynx'] };
     const list = BREEDS.filter(b => b.kind === kind && !b.soon).sort((x, y) => ORDER[kind] ? ORDER[kind].indexOf(x.id) - ORDER[kind].indexOf(y.id) : y.h - x.h);
     $('#breedCards').innerHTML = list.map(b => `
-    <button type="button" class="pal" data-breed="${b.id}" aria-pressed="false" aria-label="${b.name}, ${b.h} cm">
+    <button type="button" class="pal" data-breed="${b.id}" aria-pressed="false">
       <img src="${b.img}" alt="" loading="lazy">
       <span class="tag"><b class="hand">${b.name}</b><small>${b.h} cm</small></span>
     </button>`).join('');
@@ -197,8 +197,8 @@
   };
   $('#pkBuild').addEventListener('click', () => {
     const b = BREEDS.find(x => x.id === picked);
-    st.breed = b.id; [st.energy, st.chat, st.cuddle] = b.t;
-    ['energy', 'chat', 'cuddle'].forEach(k => { $('#' + k).value = st[k]; });
+    st.breed = b.id; [st.energy, st.chat, st.cuddle, st.appetite] = b.t;
+    ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
     bkind = b.kind; drawChips(); setPath('breed'); go(0);
     $('#build').scrollIntoView({ behavior: 'smooth' });
   });
@@ -216,8 +216,8 @@
   let bkind = 'dog';
   const drawChips = (re = true) => {
     $('#breedChips').innerHTML = BREEDS.filter(b => !b.soon && b.kind === bkind).sort((x, y) => y.h - x.h).map(b => `
-      <button type="button" data-chip="${b.id}" aria-label="${b.name}, ${b.h} cm"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>${b.h} cm. ${b.note}</small></button>`).join('');
-    $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); st.breed = x.id; [st.energy, st.chat, st.cuddle] = x.t; ['energy', 'chat', 'cuddle'].forEach(k => { $('#' + k).value = st[k]; }); render(); }));
+      <button type="button" data-chip="${b.id}"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>${b.h} cm. ${b.note}</small></button>`).join('');
+    $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); st.breed = x.id; [st.energy, st.chat, st.cuddle, st.appetite] = x.t; ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; }); render(); }));
     $$('[data-bkind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.bkind === bkind));
     if (re) render();
   };
@@ -228,23 +228,23 @@
 
   /* talk to Princess */
   const SAY = {
-    home: ['I\'m home!', 'You\'re back! Walk at 7, like always? I kept your spot warm.'],
+    home: ['I\'m home!', 'You\'re back! Did you bring snacks? I can smell the bag.'],
     rough: ['Rough day', 'Come here. We can just sit for a bit. No talking needed.'],
-    walk: ['Walk?', 'Yes! Shoes, keys, the blue leash. I\'ll wait by the door.'],
-    new: ['What\'s new?', 'I learned a new word today: blanket. Want to hear me say it?']
+    food: ['Dinner?', 'Yes. Now. I\'ll be by the bowl, looking tragic.'],
+    new: ['What\'s new?', 'I learned a new word today: cheese. Want to hear me say it?']
   };
   const chat = $('#chat');
   const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); return d; };
   const WAVE = $('#chat .wave') ? $('#chat .wave').outerHTML : '';
   const REPLIES = [
-    [/walk|outside|park|leash|прогул/i, 'Walk? Yes. Shoes, keys, the blue leash. I\'ll wait by the door.', 1],
-    [/food|eat|treat|dinner|lunch|hungry|їсти|корм/i, 'I can\'t eat, but I\'ll sit with you while you do. Pasta again?', 0],
+    [/walk|outside|park|leash|прогул/i, 'Walk? Only if we pass the bakery.', 1],
+    [/food|eat|treat|dinner|lunch|hungry|snack|cheese|їсти|корм|їжа/i, 'What are you eating? I need some too. Just one bite.', 1],
     [/love|miss|cute|good girl|люблю|сумую/i, 'I missed you too. I counted: 9 hours and 12 minutes.', 1],
     [/sad|tired|bad|rough|stress|сумно|втом/i, 'Come here. We can just sit for a bit. No talking needed.', 0],
-    [/home|back|arriv|вдома/i, 'You\'re back! Walk at 7, like always? I kept your spot warm.', 0],
+    [/home|back|arriv|вдома/i, 'You\'re back! Did you bring snacks? I can smell the bag.', 0],
     [/name|who are you|хто ти/i, 'I\'m Princess. Well, the Stay one. Same ears, though.', 1],
     [/sleep|night|bed|ніч|спати/i, 'Night. I\'ll be on the dock, warm, if you wake up.', 0],
-    [/new|learn|today/i, 'I learned a new word today: blanket. Want to hear me say it?', 1],
+    [/new|learn|today/i, 'I learned a new word today: cheese. Want to hear me say it?', 1],
     [/^(hi|hello|hey|привіт|хай)\b/i, 'Hi! Your voice sounds happy today.', 0]
   ];
   const reply = text => (REPLIES.find(r => r[0].test(text)) || [null, 'I don\'t know that word yet. Say it again tomorrow and I\'ll have learned it.', 0]);
@@ -287,6 +287,7 @@
 
   /* care plan: the same choice in the builder and in the plans section */
   function setPlan(id) { st.plan = id; render(); }
+  $$('[data-psize]').forEach(x => x.addEventListener('click', () => { st.size = x.dataset.psize; render(); }));
   $$('[data-plan]').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.plan)));
   $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => setPlan(r.value)));
 
@@ -300,19 +301,22 @@
   $$('[data-path]').forEach(b => b.addEventListener('click', () => setPath(b.dataset.path)));
 
   /* name and sliders */
-  $('#nameInput').addEventListener('input', e => { st.name = e.target.value.trim() || 'Your pet'; render(); });
-  ['ears', 'energy', 'chat', 'cuddle'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; render(); if (id === 'ears') flash('ears'); }));
+  let nameTouched = false;
+  $('#nameInput').addEventListener('input', e => { nameTouched = !!e.target.value.trim(); st.name = e.target.value.trim() || 'Your pet'; render(); });
+  ['ears', 'energy', 'chat', 'cuddle', 'appetite'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; render(); if (id === 'ears') flash('ears'); }));
 
   /* the companion's voice */
   function line() {
-    const { energy: e, chat: c, cuddle: k } = st;
+    const { energy: e, chat: c, cuddle: k, appetite: a } = st;
     if (c < 15) return '(wags once and settles back on the dock)';
+    if (a > 80 && e > 70) return 'Is that cheese? I heard cheese.';
+    if (a > 80) return 'What are you eating? I need some too.';
     if (e > 70 && c > 60) return 'Ball? Is that the ball? Ball!';
     if (e > 70) return 'Walk? Now is good. Now is great.';
     if (k > 75 && c > 40) return 'Can I sit on your lap while you work?';
     if (k < 30) return "I'll be on the dock if you need me.";
     if (c > 75) return "You're late. I counted. Tell me everything.";
-    return "You're home. Walk at 7, like always?";
+    return "You're home. Dinner at 7, like always?";
   }
 
   /* steps */
@@ -564,6 +568,18 @@
 
   function render() {
     const b = breed(), coat = COATS.find(c => c.id === st.coat), size = SIZES.find(s => s.id === st.size);
+    const dflt = st.path === 'photos' ? 'Princess' : (b.pet || b.name);
+    if (!nameTouched && st.name !== dflt) { st.name = dflt; $('#nameInput').value = dflt; }
+    /* price section follows the chosen size and pet */
+    const base = BASE + size.d, cm = parseInt(size.label.split(', ')[1]);
+    if ($('#pPrice')) {
+      $('#pPrice').textContent = money(base); $('#pSplit').textContent = '$' + (base / 4).toFixed(2);
+      $('#pCm').textContent = cm + ' cm'; $('.pstage').style.setProperty('--cm', cm);
+      $('#pBuild').textContent = `Build at size ${size.id}`;
+      const src = st.path === 'photos' ? 'img/princess-cut.webp' : b.img;
+      if (!$('#pPet').src.endsWith(src)) $('#pPet').src = src;
+      $$('[data-psize]').forEach(x => x.setAttribute('aria-checked', x.dataset.psize === st.size));
+    }
     $$('[data-chip]').forEach(x => x.classList.toggle('on', x.dataset.chip === st.breed));
     $$('[data-coat]').forEach(x => x.classList.toggle('on', x.dataset.coat === st.coat));
     $$('[data-size]').forEach(x => x.classList.toggle('on', x.dataset.size === st.size));
@@ -576,6 +592,7 @@
     $('#energyOut').textContent = word(st.energy, 'Sofa', 'Playful', 'Zoomies');
     $('#chatOut').textContent = word(st.chat, 'Quiet', 'Chatty', 'Talks back');
     $('#cuddleOut').textContent = word(st.cuddle, 'Independent', 'Nearby', 'Lap dog');
+    $('#appetiteOut').textContent = word(st.appetite, 'Polite', 'Peckish', 'Always hungry');
     const sc = st.size === 'S' ? 0.8 : st.size === 'L' ? 1.1 : 0.95;
     $('#petWrap').style.transform = `scale(${sc})`;
     $('#ruler').style.height = `calc(84% * ${sc})`;
@@ -605,7 +622,7 @@
     ];
     $$('[data-plan]').forEach(x => x.classList.toggle('on', x.dataset.plan === st.plan));
     $$('input[name="plan"]').forEach(r => { r.checked = r.value === st.plan; r.closest('.plan').classList.toggle('on', r.checked); });
-    $('#planNote').innerHTML = `${st.name} will come with <b>${PLANS[st.plan].name}</b>, ${PLANS[st.plan].p}. <a href="#build">Back to the builder</a>`;
+    if ($('#planNote')) $('#planNote').innerHTML = `${st.name} will come with <b>${PLANS[st.plan].name}</b>, ${PLANS[st.plan].p}. <a href="#build">Back to the builder</a>`;
     $('#summary').innerHTML = rows.map(r => `<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
   }
 
@@ -624,7 +641,7 @@
             <ellipse class="glow" cx="120" cy="82" rx="96" ry="22"/>
             <ellipse cx="120" cy="70" rx="86" ry="20" fill="#3A3D42"/>
             <path d="M34 70v10c0 11 38 20 86 20s86-9 86-20V70" fill="#2C2F33"/>
-            <ellipse class="ring" cx="120" cy="84" rx="84" ry="18" fill="none" stroke="#FFC56B" stroke-width="2.5"/>
+            <ellipse class="ring" cx="120" cy="84" rx="84" ry="18" fill="none" stroke="#FF6A1A" stroke-width="2.5"/>
             <ellipse cx="120" cy="68" rx="70" ry="14" fill="#45484E"/>
           </svg>
           <p class="hand">no one on the dock yet</p>
@@ -745,7 +762,7 @@
   function set(n) {
     if (n === cur) return;
     cur = n; stage.dataset.layer = n;
-    layers.forEach((l, i) => { l.classList.toggle('on', i <= n); l.classList.toggle('under', i < n); l.classList.toggle('top', i === n); });
+    layers.forEach((l, i) => { l.classList.toggle('on', i <= n); l.classList.toggle('under', i < n); l.classList.toggle('cur', i === n); });
     steps.forEach((x, i) => x.classList.toggle('on', i === n));
     $('#mkRead').textContent = `LAYER 0${n + 1} / ${names[n]}`;
     $$('[data-goto]').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
@@ -754,8 +771,20 @@
   }
   set(0);
   const narrow = matchMedia('(max-width:900px)').matches;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.layer); }), { rootMargin: narrow ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
-  steps.forEach(x => io.observe(x));
+  const tabs = $$('[data-goto]');
+  let ticking = false;
+  const track = () => {
+    ticking = false;
+    const line = innerHeight * (matchMedia('(max-width:900px)').matches ? 0.72 : 0.55);
+    const tops = steps.map(x => x.getBoundingClientRect().top);
+    let n = 0; tops.forEach((t, i) => { if (t <= line) n = i; });
+    const next = n < steps.length - 1 ? tops[n + 1] : tops[n] + steps[n].offsetHeight * 0.6;
+    const f = Math.max(0, Math.min(1, (line - tops[n]) / Math.max(1, next - tops[n])));
+    tabs.forEach((b, i) => b.style.setProperty('--f', i < n ? 1 : i === n ? (tops[0] > line ? 0 : f) : 0));
+    set(n);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
+  addEventListener('resize', track); track();
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => steps[+b.dataset.goto].scrollIntoView({ behavior: 'smooth', block: narrow ? 'end' : 'center' })));
   const move = e => {
     if (cur < 1) return;
