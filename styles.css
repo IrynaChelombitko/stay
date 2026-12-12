@@ -1096,3 +1096,5 @@ html{overflow-x:clip}
 .cart-btn.full .cart-ico{animation:cartpop .35s ease}
 @keyframes cartpop{40%{scale:1.18}}
 @media (prefers-reduced-motion:reduce){.cart-btn.full .cart-ico{animation:none}}
+/* the selected dot sits on the floor line, not under it */
+.pal[aria-pressed="true"] .tag{z-index:4}
