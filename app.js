@@ -70,7 +70,7 @@
     { id: 'dock', name: 'Charging dock', note: 'Felt bed with a light ring', p: 0, fixed: true },
     { id: 'brush', name: 'Grooming brush', note: 'Soft bristles, keeps the coat fluffy', p: 15 },
     { id: 'voice', name: 'Her real voice', note: 'We learn her bark and sighs from your videos', p: 29 },
-    { id: 'coat', name: 'Spare coat', note: 'Zips on, same markings', p: 39 },
+    { id: 'coat', name: 'Spare coat', note: 'Same markings, fitted by us', p: 39 },
     { id: 'tag', name: 'Engraved tag', note: 'Her name and your phone number', p: 19 },
     { id: 'bag', name: 'Travel bag', note: 'Soft carrier with a window', p: 29 }
   ];

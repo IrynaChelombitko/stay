@@ -923,3 +923,10 @@ header{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(10px
 .pruler,.pbox{min-height:0}
 .hero-copy{max-width:660px}
 .hero-copy h1{font-size:clamp(40px,4.5vw,72px)}
+@media (min-width:901px){
+  .hero{display:flex;align-items:center;min-height:min(92vh,860px);padding-top:0;padding-bottom:80px}
+  .hero-copy{margin-top:4vh}
+}
+.read-out .read-img{background:#161618}
+.read-img .note{color:var(--mark)}
+@media (max-width:1100px){.read-out{justify-self:center;width:100%;max-width:520px;margin-inline:auto}}
