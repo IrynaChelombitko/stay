@@ -1083,3 +1083,5 @@ html{overflow-x:clip}
   .rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
   .rev-head .grow-nav{margin:0 0 2px}
 }
+/* let the last step travel as high as the others before the picture unpins */
+@media (min-width:901px){.mk-steps{padding-bottom:38svh}}
