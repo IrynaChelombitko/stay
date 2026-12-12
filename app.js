@@ -951,6 +951,12 @@
       if (!$('#askPhone').value && $('#coPhone').value) { $('#askPhone').value = $('#coPhone').value; $('#askCode').value = $('#coCode').value; }
       if (!$('#askEmail').value && $('#coEmail').value) $('#askEmail').value = $('#coEmail').value;
       $('#askBuild').textContent = `${st.name}, size ${st.size}, ${money(price())}`;
+      $('#askImg').src = st.path === 'photos' ? 'img/princess-cut.webp' : breed().img;
+      const hr = new Date().getHours(), open = hr >= 9 && hr < 20;
+      $('#askHours').classList.toggle('closed', !open);
+      $('#askHours span').textContent = open ? 'Workshop is open, 9:00 to 20:00' : 'Workshop opens at 9:00, leave a request now';
+      const w = $$('.ask-when button'); w[0].hidden = !open; w[1].hidden = hr >= 20;
+      if (!open) { w.forEach((x, i) => x.setAttribute('aria-checked', i === (hr >= 20 ? 2 : 1))); }
       box.classList.add('open'); box.setAttribute('aria-hidden', false);
       setTimeout(() => $(kind() === 'call' ? '#askName' : '#askEmail').focus(), 50);
     }));

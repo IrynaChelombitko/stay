@@ -1191,3 +1191,52 @@ html{overflow-x:clip}
 .cta-ask .linkish{display:inline;padding:0;font-size:16px;color:var(--ink)}
 
 .cta-ask a{color:var(--ink);text-underline-offset:3px}
+
+/* talk to us: in the site's own dark style */
+.ask{background:var(--panel);color:#F2F1EE;border:1px solid #2E2E31;border-radius:14px;padding:30px;--line:#2E2E31;--muted:#AEB4BE;--ink:#F2F1EE;--bg:#0B0B0C;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ask .x{color:#F2F1EE}
+.ask h2{font-size:30px}
+.ask-lead{color:var(--muted);margin:10px 0 20px}
+.ask-open-now{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.03em;color:var(--muted);align-self:flex-start}
+.ask-open-now i{width:8px;height:8px;border-radius:50%;background:#3FB36B;box-shadow:0 0 0 4px rgba(63,179,107,.18)}
+.ask-open-now.closed i{background:#8C8A85;box-shadow:none}
+.ask-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.ask-kinds label{position:relative}
+.ask-kinds input{position:absolute;opacity:0}
+.ask-kinds span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;height:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.ask-kinds svg{grid-row:1/3;color:var(--muted);transition:color .15s}
+.ask-kinds b{font-size:16px}
+.ask-kinds small{font-size:13px;color:var(--muted);line-height:1.3}
+.ask-kinds span:hover{border-color:#5A5A60}
+.ask-kinds input:checked+span{border-color:var(--mark);background:rgba(255,106,26,.08);box-shadow:inset 0 0 0 1px var(--mark)}
+.ask-kinds input:checked+span svg{color:var(--mark)}
+.ask-kinds input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+#askForm{gap:16px}
+#askForm .field{color:var(--muted);gap:7px}
+#askForm .field input,#askForm textarea,#askForm select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+#askForm .field input::placeholder,#askForm textarea::placeholder{color:#6F747C}
+#askForm .field input:focus-visible,#askForm textarea:focus-visible,#askForm select:focus-visible{outline:0;border-color:var(--mark);box-shadow:0 0 0 3px rgba(255,106,26,.25)}
+#askForm input[aria-invalid="true"]{border-color:#FF8A5C;box-shadow:0 0 0 1px #FF8A5C}
+.ask .ferr{color:#FF9B73}
+.ask-when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ask-when button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:10px 12px 10px 34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;white-space:normal;transition:border-color .15s,background .15s}
+.ask-when button[hidden]{display:none}
+.ask-when button b{font-size:15px;font-weight:600}
+.ask-when button small{font-size:12px;color:var(--muted)}
+.ask-when button::before{content:"";position:absolute;left:12px;top:14px;width:12px;height:12px;border-radius:50%;border:1.500px solid #6F747C;box-sizing:border-box}
+.ask-when button:hover{border-color:#5A5A60}
+.ask-when button[aria-checked="true"]{border-color:var(--mark);background:rgba(255,106,26,.08);box-shadow:inset 0 0 0 1px var(--mark);font-weight:400}
+.ask-when button[aria-checked="true"]::before{border-color:var(--mark);background:radial-gradient(circle,var(--mark) 0 3px,transparent 3.500px)}
+.ask-build{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}
+.ask-build img{width:44px;height:44px;object-fit:contain;object-position:bottom;border-radius:8px;background:#1C1C1E}
+.ask-build div{display:flex;flex-direction:column;min-width:0}
+.ask-build b{font-size:15px}
+.ask-build small{font-size:13px;color:var(--muted)}
+.ask .fine{color:var(--muted)}
+.ask .demo{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;color:#8C9098;font-size:12px}
+.ask .paid{color:var(--mark)}
+.ask-step[data-ask-step="1"] p{color:var(--muted);margin:0}
+@media (max-width:520px){.ask{padding:22px}.ask-kinds{grid-template-columns:1fr}.ask-when{grid-template-columns:1fr}.ask-when button{min-height:48px;flex-direction:row;align-items:baseline;gap:8px}.ask-when button::before{top:17px}}
+/* the handwritten hint sits above the phone, on the dark background */
+.day-note{right:0!important;width:252px;text-align:center;bottom:calc(50% + 266px)!important;transform:rotate(-3deg)}
+@media (max-width:960px){.day-note{width:236px;bottom:calc(50% + 250px)!important}}
