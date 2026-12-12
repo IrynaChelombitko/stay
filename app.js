@@ -21,14 +21,14 @@
   ];
   const COATS = [
     { id: 'photo', name: 'As in photos', c: 'conic-gradient(#1E1F21 0 25%, #C97A3D 0 50%, #EDE6DA 0 75%, #8E8E8E 0)' },
-    { id: 'black', name: 'Black', c: '#1E1F21', g: ['#060607', '#141518', '#2E2F34', '#5C5E64'] },
-    { id: 'chocolate', name: 'Chocolate', c: '#5A3524', g: ['#1C0F0A', '#4A2A1C', '#7A4E36', '#B08568'] },
-    { id: 'red', name: 'Red', c: '#B4572A', g: ['#3A1506', '#86401C', '#C36B35', '#E8A574'] },
-    { id: 'fawn', name: 'Fawn', c: '#C49A6C', g: ['#4A3220', '#97704A', '#CFA67A', '#F0D8B6'] },
-    { id: 'cream', name: 'Cream', c: '#E3D2B4', g: ['#3E3022', '#8C7052', '#CDB28A', '#F3E4C8'] },
-    { id: 'blue', name: 'Blue grey', c: '#6F7883', g: ['#22262C', '#4D5560', '#7D8792', '#C3CAD2'] },
-    { id: 'ginger', name: 'Ginger', c: '#C97A3E', g: ['#3E1A08', '#8E4A20', '#C77A3E', '#EDB98A'] },
-    { id: 'white', name: 'White', c: '#EDE9E2', g: ['#5E5A55', '#A8A39B', '#DCD7CE', '#FBFAF7'] }
+    { id: 'black', lt: [16, 9], name: 'Black', c: '#1E1F21', g: ['#060607', '#141518', '#2E2F34', '#5C5E64'] },
+    { id: 'chocolate', lt: [28, 10], name: 'Chocolate', c: '#5A3524', g: ['#1C0F0A', '#4A2A1C', '#7A4E36', '#B08568'] },
+    { id: 'red', lt: [42, 13], name: 'Red', c: '#B4572A', g: ['#3A1506', '#86401C', '#C36B35', '#E8A574'] },
+    { id: 'fawn', lt: [58, 13], name: 'Fawn', c: '#C49A6C', g: ['#4A3220', '#97704A', '#CFA67A', '#F0D8B6'] },
+    { id: 'cream', lt: [74, 12], name: 'Cream', c: '#E3D2B4', g: ['#3E3022', '#8C7052', '#CDB28A', '#F3E4C8'] },
+    { id: 'blue', lt: [48, 10], name: 'Blue grey', c: '#6F7883', g: ['#22262C', '#4D5560', '#7D8792', '#C3CAD2'] },
+    { id: 'ginger', lt: [52, 13], name: 'Ginger', c: '#C97A3E', g: ['#3E1A08', '#8E4A20', '#C77A3E', '#EDB98A'] },
+    { id: 'white', lt: [86, 9], name: 'White', c: '#EDE9E2', g: ['#5E5A55', '#A8A39B', '#DCD7CE', '#FBFAF7'] }
   ];
   const EYES = [
     { id: 'photo', name: 'As in photos', c: 'conic-gradient(#6B3A1A 0 50%, #4F9AD8 0)' },
@@ -50,12 +50,12 @@
     'img/shepherd-cut.webp': { e: [[113, 228, 13], [207, 238, 15]], n: [100, 305, 28, 20], ears: [[125, 100, 60, 125, 160], [300, 110, 70, 290, 180]] },
     'img/labrador-cut.webp': { e: [[127, 135, 16], [278, 143, 17]], n: [163, 215, 38, 25], ears: [[55, 150, 85, 95, 80], [410, 160, 90, 360, 85]] },
     'img/companion-cut.webp': { e: [[160, 185, 29], [375, 222, 33]], n: [220, 310, 50, 38], ears: [[65, 240, 130, 110, 110], [535, 260, 160, 450, 100]], white: 1 },
-    'img/corgi-cut.webp': { e: [[130, 262, 23], [292, 278, 30]], n: [164, 355, 40, 30], ears: [[85, 110, 100, 130, 200], [430, 140, 110, 370, 220]], white: 1 },
+    'img/corgi-cut.webp': { e: [[130, 262, 23], [292, 278, 30]], n: [164, 355, 40, 30], ears: [[85, 110, 100, 130, 200], [430, 140, 110, 370, 220]], white: [100, 0.42] },
     'img/frenchie-cut.webp': { e: [[88, 252, 16], [235, 268, 20]], n: [125, 290, 30, 18], ears: [[110, 120, 95, 130, 200], [370, 160, 110, 300, 230]] },
     'img/dachshund-cut.webp': { e: [[176, 175, 28], [369, 200, 30]], n: [216, 305, 42, 30], ears: [[85, 210, 150, 140, 80], [540, 240, 170, 460, 90]] },
     'img/yorkie-cut.webp': { e: [[420, 255, 18], [558, 243, 16]], n: [530, 315, 30, 20], ears: [[290, 120, 75, 320, 190], [585, 105, 70, 560, 170]] },
     'img/mainecoon-cut.webp': { e: [[461, 212, 17], [554, 210, 17]], n: [519, 262, 18, 12], ears: [[400, 110, 75, 420, 170], [600, 100, 70, 585, 165]] },
-    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [160, 293, 22, 15], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: 1 },
+    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [160, 293, 22, 15], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: [100, 0.42] },
     'img/british-cut.webp': { e: [[194, 197, 22], [323, 197, 24]], n: [238, 240, 18, 12], ears: [[175, 80, 55, 195, 120], [440, 90, 58, 415, 130]] },
     'img/tabby-cut.webp': { e: [[97, 255, 30], [268, 265, 32]], n: [158, 335, 30, 18], ears: [[70, 90, 80, 110, 160], [380, 110, 90, 340, 190]] },
     'img/siamese-cut.webp': { e: [[513, 205, 18], [611, 198, 16]], n: [588, 248, 16, 11], ears: [[420, 120, 80, 450, 190], [615, 100, 70, 600, 170]] },
@@ -90,7 +90,10 @@
 
   /* hero: a slow star sky, the count of points read, a little parallax */
   (function sky() {
-    const cv = $('#sky'); if (!cv) return;
+    const cv = $('#sky');
+    const v = $('#heroVideo');
+    if (v) { v.src = 'img/princess-hero.mp4'; v.addEventListener('canplay', () => { v.classList.add('ready'); v.play().catch(() => {}); }, { once: true }); v.addEventListener('error', () => v.remove()); }
+    if (!cv) { const n = $('[data-count]'); if (n) { const to = +n.dataset.count; setTimeout(() => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, 900); } return; }
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
     const make = () => {
@@ -143,7 +146,7 @@
     const W = lineup.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 56;
     const units = items.map((b, i) => b.h / 40 / 0.93 * (i === sel ? big : 1));
     const narrow = W < 700;
-    let U = narrow ? 230 : Math.min(330, (W - gap * (items.length - 1)) / units.reduce((t, u, i) => t + u * items[i].ar, 0));
+    let U = narrow ? 175 : Math.min(330, (W - gap * (items.length - 1)) / units.reduce((t, u, i) => t + u * items[i].ar, 0));
     for (let k = 0; k < 4 && !narrow; k++) {
       const total = units.reduce((t, u, i) => t + Math.max(minW, u * U * items[i].ar), 0) + gap * (items.length - 1);
       if (total <= W) break;
@@ -173,9 +176,15 @@
     const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
     $('.side-arrow.prev').disabled = ids.indexOf(id) <= 0; $('.side-arrow.next').disabled = ids.indexOf(id) >= ids.length - 1;
     layoutLineup();
+    requestAnimationFrame(() => {
+      if (lineup.classList.contains('fits')) return;
+      const el = $(`#breedCards .pal[data-breed="${id}"]`);
+      if (el) lineup.scrollTo({ left: el.offsetLeft - (lineup.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+    });
   };
   const drawLineup = () => {
-    const list = BREEDS.filter(b => b.kind === kind && !b.soon).sort((x, y) => y.h - x.h);
+    const ORDER = { cat: ['mainecoon', 'british', 'ginger', 'siamese', 'tabby', 'sphynx'] };
+    const list = BREEDS.filter(b => b.kind === kind && !b.soon).sort((x, y) => ORDER[kind] ? ORDER[kind].indexOf(x.id) - ORDER[kind].indexOf(y.id) : y.h - x.h);
     $('#breedCards').innerHTML = list.map(b => `
     <button type="button" class="pal" data-breed="${b.id}" aria-pressed="false" aria-label="${b.name}, ${b.h} cm">
       <img src="${b.img}" alt="" loading="lazy">
@@ -199,7 +208,7 @@
     const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(picked) + d));
     showPick(ids[i]);
     const el = $(`#breedCards .pal[data-breed="${ids[i]}"]`);
-    if (!lineup.classList.contains('fits')) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 60);
+
   };
   $$('[data-step-breed]').forEach(t => t.addEventListener('click', () => stepBreed(+t.dataset.stepBreed)));
   $('.lineup').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepBreed(e.key === 'ArrowRight' ? 1 : -1); } });
@@ -346,6 +355,45 @@
     for (let i = 0; i < 256; i++) { acc += h[i]; if (acc < tot * 0.05) lo = i; if (acc < tot * 0.95) hi = i; }
     return [lo, Math.max(lo + 8, hi)];
   }
+  const LIN = new Float32Array(256).map((_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+  const GAM = new Uint8ClampedArray(4097).map((_, i) => { const c = i / 4096; return 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) + 0.5; });
+  const labF = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const labI = t => t > 0.206893 ? t * t * t : (t - 16 / 116) / 7.787;
+  function toLab(h) {
+    const [r, g, b] = hex(h).map(v => LIN[v]);
+    const fx = labF((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), fy = labF(0.2126 * r + 0.7152 * g + 0.0722 * b), fz = labF((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  }
+  /* three box passes are close to a gaussian */
+  function blur(src, W, H, r) {
+    let a = Float32Array.from(src), b = new Float32Array(src.length);
+    const pass = (from, to, len, step, lines, lstep) => {
+      for (let l = 0; l < lines; l++) {
+        const o = l * lstep; let acc = 0;
+        for (let k = -r; k <= r; k++) acc += from[o + Math.min(len - 1, Math.max(0, k)) * step];
+        for (let x = 0; x < len; x++) {
+          to[o + x * step] = acc / (2 * r + 1);
+          acc += from[o + Math.min(len - 1, x + r + 1) * step] - from[o + Math.max(0, x - r) * step];
+        }
+      }
+    };
+    for (let k = 0; k < 3; k++) { pass(a, b, W, 1, H, W); pass(b, a, H, W, W, 1); }
+    return a;
+  }
+  const coatCache = {};
+  /* the coat as a path through Lab: darker fur leans one way, lighter fur another */
+  function coatCurve(coat) {
+    if (coatCache[coat.id]) return coatCache[coat.id];
+    const st = coat.g.map(toLab), A = new Float32Array(256), B = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const l = i / 2.55; let k = 0;
+      while (k < st.length - 2 && l > st[k + 1][0]) k++;
+      const f = Math.max(0, Math.min(1, (l - st[k][0]) / (st[k + 1][0] - st[k][0])));
+      A[i] = st[k][1] + (st[k + 1][1] - st[k][1]) * f; B[i] = st[k][2] + (st[k + 1][2] - st[k][2]) * f;
+    }
+    return (coatCache[coat.id] = { A, B });
+  }
+  const soft = (y, lo = 1, hi = 97, k = 8) => y > hi - k ? hi - k + k * Math.tanh((y - hi + k) / k) : y < lo + k ? lo + k - k * Math.tanh((lo + k - y) / k) : y;
   const P = {};
   function prep(src, im) {
     const W = im.naturalWidth, H = im.naturalHeight, n = W * H;
@@ -360,11 +408,12 @@
       const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
       const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) | 0; L[i] = l;
       if (lm.white) {
-        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
-        keep[i] = 255 * Math.max(0, Math.min(1, (l - 140) / 45)) * Math.max(0, Math.min(1, (0.3 - sat) / 0.12));
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0, [wl, ws] = lm.white === 1 ? [140, 0.3] : lm.white;
+        keep[i] = 255 * Math.max(0, Math.min(1, (l - wl) / 45)) * Math.max(0, Math.min(1, (ws - sat) / 0.12));
       }
       if (d[i * 4 + 3] > 200 && keep[i] < 40 && !eyeW[i] && !noseW[i]) hist[l]++;
     }
+    if (lm.white) { const kb = blur(keep, W, H, 2); for (let i = 0; i < n; i++) keep[i] = Math.max(keep[i], kb[i]); }
     let tot = 0; hist.forEach(v => tot += v);
     let acc = 0, lo = 0, hi = 255;
     for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc < tot * 0.02) lo = i; if (acc < tot * 0.985) hi = i; }
@@ -372,19 +421,55 @@
     for (let i = 0; i < n; i++) T[i] = Math.max(0, Math.min(255, (L[i] - lo) / span * 255));
     const eR = range(L, eyeW, n, 38, 200), nR = range(L, noseW, n, 0, 200);
     const view = document.createElement('canvas'); view.width = W; view.height = H;
-    return { W, H, d, L, T, keep, eyeW, noseW, cv, cx, lm, eR, nR, out: cx.createImageData(W, H), view };
+    /* CIE Lab of every pixel, a soft base layer and the fur detail on top of it */
+    const LL = new Float32Array(n), AA = new Float32Array(n), BB = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = LIN[d[i * 4]], g = LIN[d[i * 4 + 1]], b = LIN[d[i * 4 + 2]];
+      const fx = labF((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), fy = labF(0.2126 * r + 0.7152 * g + 0.0722 * b), fz = labF((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+      LL[i] = 116 * fy - 16; AA[i] = 500 * (fx - fy); BB[i] = 200 * (fy - fz);
+    }
+    const Bl = blur(LL, W, H, 6);
+    const hb = new Float64Array(1024); let am = 0, bm = 0, cnt = 0;
+    for (let i = 0; i < n; i++) if (d[i * 4 + 3] > 200 && keep[i] < 40 && !eyeW[i] && !noseW[i]) { hb[Math.max(0, Math.min(1023, Bl[i] / 100 * 1023 | 0))]++; am += AA[i]; bm += BB[i]; cnt++; }
+    return { W, H, d, L, T, keep, eyeW, noseW, cv, cx, lm, eR, nR, out: cx.createImageData(W, H), view, LL, AA, BB, Bl, hb, am: am / cnt, bm: bm / cnt, cnt };
   }
   function recolour(p, coat, eye, nose) {
     const { W, H, d, T, L, keep, eyeW, noseW, out, eR, nR } = p, o = out.data, n = W * H;
-    const cl = coat.g && lut(coat.g), el = eye.g && lut(eye.g), nl = nose.g && lut(nose.g);
+    const el = eye.g && lut(eye.g), nl = nose.g && lut(nose.g);
+    /* coat: keep the photo's own light and fur texture, move only its tone and colour */
+    let cc = null, gm = 1, m1 = 0, cK = 1, Lt = 0;
+    if (coat.g) {
+      cc = coatCurve(coat); [Lt] = coat.lt;
+      const hb = p.hb, mean = g => { let s = 0; for (let k = 0; k < 1024; k++) if (hb[k]) s += hb[k] * Math.pow(Math.max(0.004, (k + 0.5) / 1024), g); return 100 * s / p.cnt; };
+      let lo = 0.05, hi = 8;
+      for (let k = 0; k < 36; k++) { const g = Math.sqrt(lo * hi); if (mean(g) > Lt) lo = g; else hi = g; }
+      gm = Math.sqrt(lo * hi); m1 = mean(gm);
+      let v = 0; for (let k = 0; k < 1024; k++) if (hb[k]) v += hb[k] * (100 * Math.pow(Math.max(0.004, (k + 0.5) / 1024), gm) - m1) ** 2;
+      cK = Math.max(0.6, Math.min(2.4, coat.lt[1] / Math.max(1, Math.sqrt(v / p.cnt))));
+    }
+    const { LL, AA, BB, Bl, am, bm } = p;
     for (let i = 0; i < n; i++) {
       const q = i * 4, a = d[q + 3];
       o[q + 3] = a;
       let r = d[q], g = d[q + 1], b = d[q + 2];
       if (a) {
-        if (cl) {
-          const t = T[i] * 3, w = Math.max(keep[i], eyeW[i], noseW[i]) / 255;
-          r = cl[t] + (r - cl[t]) * w; g = cl[t + 1] + (g - cl[t + 1]) * w; b = cl[t + 2] + (b - cl[t + 2]) * w;
+        if (cc) {
+          const x = Math.max(0.004, Math.min(1, Bl[i] / 100)), f = 100 * Math.pow(x, gm), slope = gm * f / (100 * x);
+          let l = Lt + (f - m1) * cK + (LL[i] - Bl[i]) * Math.max(0.7, Math.min(2.2, slope * cK)) - 10 * Math.max(0, Math.min(1, (8 - Bl[i]) / 8)) * Lt / 60;
+          l = soft(l);
+          const k = Math.max(0, Math.min(255, l * 2.55 | 0)), fall = Math.max(0, Math.min(1, l / 16)) * Math.max(0, Math.min(1, (100 - l) / 12)) * 0.85 + 0.15;
+          const fy = (l + 16) / 116, fx = fy + (cc.A[k] * fall + (AA[i] - am) * 0.25) / 500, fz = fy - (cc.B[k] * fall + (BB[i] - bm) * 0.25) / 200;
+          const X = 0.95047 * labI(fx), Y = labI(fy), Z = 1.08883 * labI(fz);
+          const to8 = v => GAM[Math.max(0, Math.min(4096, v * 4096 | 0))];
+          let nr = to8(3.2406 * X - 1.5372 * Y - 0.4986 * Z), ng = to8(-0.9689 * X + 1.8758 * Y + 0.0415 * Z), nb = to8(0.0557 * X - 0.2040 * Y + 1.0570 * Z);
+          const kw = keep[i] / 255;
+          if (kw) {
+            /* a white mark stays as photographed; only its dark fringe takes the new coat */
+            const w = kw * (1 - Math.max(0, Math.min(1, (150 - L[i]) / 50)));
+            nr += (r - nr) * w; ng += (g - ng) * w; nb += (b - nb) * w;
+          }
+          const w = Math.max(eyeW[i], noseW[i]) / 255;
+          r = nr + (r - nr) * w; g = ng + (g - ng) * w; b = nb + (b - nb) * w;
         }
         if (el && eyeW[i]) {
           const l = L[i], mx = Math.max(d[q], d[q + 1], d[q + 2]), mn = Math.min(d[q], d[q + 1], d[q + 2]);
@@ -432,22 +517,27 @@
   }
   const canvas = $('#petCanvas'), cctx = canvas.getContext('2d');
   let painted = '';
+  const loading = {};
   function paint() {
     const b = breed(), src = st.path === 'photos' ? 'img/princess-cut.webp' : (b.img || 'img/princess-cut.webp');
-    const coat = COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
     const key = [src, st.coat, st.eye, st.nose, st.ears].join('|');
     if (key === painted) return;
     const go = () => {
       const p = P[src];
+      const cur = breed(), now = st.path === 'photos' ? 'img/princess-cut.webp' : (cur.img || 'img/princess-cut.webp');
+      if (now !== src) return;
+      const coat = COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
       if (canvas.width !== p.W) { canvas.width = p.W; canvas.height = p.H; }
       const ck = [st.coat, st.eye, st.nose].join('|');
       if (p.last !== ck) { recolour(p, coat, eye, nose); p.last = ck; }
       compose(p, 1 + st.ears / 100 * 0.33, cctx);
-      painted = key; canvas.dataset.src = src;
+      painted = [src, st.coat, st.eye, st.nose, st.ears].join('|'); canvas.dataset.src = src;
     };
     if (P[src]) return go();
+    if (loading[src]) return;
+    loading[src] = 1;
     const im = new Image();
-    im.onload = () => { P[src] = prep(src, im); go(); };
+    im.onload = () => { P[src] = prep(src, im); delete loading[src]; go(); };
     im.src = src;
   }
   /* points at the part that just changed */

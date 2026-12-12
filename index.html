@@ -11,7 +11,8 @@
 <meta name="description" content="Stay is a lap-size AI companion made from your pet's photos: same coat, same ears, same temper. A design concept by Iryna Chelombitko.">
 <meta property="og:title" content="Stay: an AI companion made from your pet's photos">
 <meta property="og:description" content="Three photos, a 3D preview to check, and she arrives on her dock in six weeks. A design concept.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://irynachelombitko.github.io/stay/img/og.jpg">
+<meta property="og:url" content="https://irynachelombitko.github.io/stay/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="stylesheet" href="styles.css">
@@ -34,32 +35,24 @@
 
 <main>
 <section class="hero" id="home">
-  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <figure class="hero-media">
+    <img src="img/princess-hero-poster.webp" alt="" class="hero-poster">
+    <video id="heroVideo" muted loop playsinline preload="auto" poster="img/princess-hero-poster.webp" aria-label="Princess, the Stay companion, on her dock at home"></video>
+    <span class="hero-shade" aria-hidden="true"></span>
+    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><b>PRINCESS / 68 POINTS</b></div>
+    <div class="bubble hero-bubble"><i class="dot"></i>You're home. Walk at 7, like always?</div>
+    <p class="note hero-note" aria-hidden="true">it's Princess!</p>
+  </figure>
   <div class="hero-copy">
     <h1>Made from<br>your photos.<br><span>Learns your voice.</span></h1>
     <p>A lap-size AI companion with your pet's coat, ears and temper. It knows its name by day three.</p>
     <div class="row">
       <a class="btn" href="#build">Build your companion</a>
-      <a class="btn ghost" href="#companions">See companions</a>
+      <a class="tlink" href="#companions">See companions</a>
     </div>
+    <p class="price-line">From <b>$249</b>. Made in six weeks, preview in five days.</p>
     <p class="readout">Princess was read from 3 photos: <b><span data-count="68">0</span> points</b>, ears checked twice.</p>
   </div>
-  <figure class="hero-pet" id="heroPet">
-    <svg class="orbits" viewBox="-400 -300 1460 1300" aria-hidden="true">
-      <ellipse cx="330" cy="520" rx="640" ry="190" transform="rotate(-14 330 520)"/>
-      <ellipse cx="330" cy="520" rx="520" ry="520" class="o2"/>
-      <ellipse cx="330" cy="520" rx="380" ry="120" transform="rotate(10 330 520)" class="o3"/>
-    </svg>
-    <div class="dock" aria-hidden="true"><i></i></div>
-    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><b>PRINCESS / 68 POINTS</b></div>
-    <div class="pet-body">
-      <img src="img/princess-cut.webp" alt="Princess, a black pit bull Stay companion, sitting on her dock" width="659" height="900">
-      <i class="scan" aria-hidden="true"></i>
-      <svg class="const" viewBox="0 0 659 900" aria-hidden="true"><g class="ln"><line x1="34" y1="138" x2="176" y2="74" style="--i:0"/><line x1="176" y1="74" x2="396" y2="82" style="--i:1"/><line x1="396" y1="82" x2="548" y2="168" style="--i:2"/><line x1="176" y1="74" x2="145" y2="186" style="--i:3"/><line x1="396" y1="82" x2="328" y2="206" style="--i:4"/><line x1="145" y1="186" x2="195" y2="284" style="--i:5"/><line x1="328" y1="206" x2="195" y2="284" style="--i:6"/><line x1="195" y1="284" x2="205" y2="388" style="--i:7"/><line x1="205" y1="388" x2="232" y2="556" style="--i:8"/><line x1="112" y1="470" x2="232" y2="556" style="--i:9"/><line x1="112" y1="470" x2="118" y2="828" style="--i:10"/><line x1="232" y1="556" x2="352" y2="858" style="--i:11"/><line x1="232" y1="556" x2="612" y2="640" style="--i:12"/><line x1="470" y1="430" x2="612" y2="640" style="--i:13"/><line x1="396" y1="82" x2="470" y2="430" style="--i:14"/><line x1="612" y1="640" x2="548" y2="812" style="--i:15"/></g><g class="st"><circle cx="34" cy="138" r="7" style="--i:0"/><circle cx="176" cy="74" r="5" style="--i:1"/><circle cx="396" cy="82" r="5" style="--i:2"/><circle cx="548" cy="168" r="7" style="--i:3"/><circle cx="145" cy="186" r="7" style="--i:4"/><circle cx="328" cy="206" r="7" style="--i:5"/><circle cx="195" cy="284" r="7" style="--i:6"/><circle cx="205" cy="388" r="5" style="--i:7"/><circle cx="112" cy="470" r="5" style="--i:8"/><circle cx="232" cy="556" r="7" style="--i:9"/><circle cx="118" cy="828" r="5" style="--i:10"/><circle cx="352" cy="858" r="5" style="--i:11"/><circle cx="612" cy="640" r="5" style="--i:12"/><circle cx="548" cy="812" r="5" style="--i:13"/><circle cx="470" cy="430" r="5" style="--i:14"/></g></svg>
-    </div>
-    <div class="bubble hero-bubble"><i class="dot"></i>You're home. Walk at 7, like always?</div>
-    <p class="note hero-note" aria-hidden="true">it's Princess!</p>
-  </figure>
   <div class="ticker" aria-hidden="true"><span>T+00:01 reading 3 photos &nbsp;&nbsp;&nbsp; T+00:02 eyes amber, <em>matched</em> &nbsp;&nbsp;&nbsp; T+00:03 ears checked <em>twice</em> &nbsp;&nbsp;&nbsp; T+00:04 white patch placed &nbsp;&nbsp;&nbsp; T+00:05 voice model ready &nbsp;&nbsp;&nbsp; T+00:06 core warm, <em>38 °C</em> &nbsp;&nbsp;&nbsp; T+00:07 she is listening</span></div>
 </section>
 
@@ -184,15 +177,16 @@
 
 <section class="grow section" id="grow">
   <div class="grow-head">
-    <div><h2>She grows with you</h2><p>What she learns in the first three months.</p></div>
+    <div><h2>She grows with you</h2><p>She keeps learning on the companion itself, from your voice, your days and what you teach her.</p></div>
     <div class="grow-nav"><button type="button" data-grow="-1" aria-label="Earlier"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-grow="1" aria-label="Later"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <ol class="grows" tabindex="0" aria-label="What she learns, scroll sideways">
-    <li style="--k:.1"><span class="when">Day 1</span><b class="big">1 word</b><span>Knows her name and turns to it</span><i class="bar"></i></li>
-    <li style="--k:.24"><span class="when">Day 3</span><b class="big">3 voices</b><span>Tells yours from guests and the TV</span><i class="bar"></i></li>
-    <li style="--k:.42"><span class="when">Week 2</span><b class="big">7:00</b><span>Knows your walk time and asks for it</span><i class="bar"></i></li>
-    <li style="--k:.7"><span class="when">Month 1</span><b class="big">40 words</b><span>And a few habits of her own</span><i class="bar"></i></li>
-    <li style="--k:1"><span class="when">Month 3</span><b class="big">5 names</b><span>Remembers everyone in the family</span><i class="bar"></i></li>
+    <li style="--k:0.08"><span class="when">Day 1</span><b class="big">Her name</b><span>Turns when you call her and learns your voice the first evening.</span><q>That's me. Princess.</q><i class="bar"></i></li>
+    <li style="--k:0.2"><span class="when">Week 1</span><b class="big">Your routine</b><span>Knows when you wake, leave and come back, and asks for the walk at the right time.</span><q>7:00. Shoes?</q><i class="bar"></i></li>
+    <li style="--k:0.38"><span class="when">Month 1</span><b class="big">300 words</b><span>Understands everyday words and the tone you say them in. Goes quiet when you sound tired.</span><q>Long day? I'll just sit here.</q><i class="bar"></i></li>
+    <li style="--k:0.56"><span class="when">Month 3</span><b class="big">Everyone at home</b><span>Knows each person and regular guest by voice, and what each of them likes.</span><q>Mira's home. She'll want the blue blanket.</q><i class="bar"></i></li>
+    <li style="--k:0.76"><span class="when">Month 6</span><b class="big">Tricks you teach</b><span>Learns a new command in about three tries: paw, spin, where's your ball.</span><q>Paw? Paw. Got it.</q><i class="bar"></i></li>
+    <li style="--k:1"><span class="when">Year 1</span><b class="big">A year together</b><span>Remembers your walks, birthdays and the day she arrived, and brings them up herself.</span><q>A year ago today you picked me up.</q><i class="bar"></i></li>
   </ol>
 </section>
 
@@ -369,7 +363,12 @@
       <p>Three photos, five minutes, a 3D preview to check in five days. She arrives on her dock in six weeks.</p>
       <div class="row"><a class="btn" href="#build">Build your companion</a><a class="btn ghost" href="#likeness">How photos work</a></div>
     </div>
-    <img src="img/princess-cut.webp" alt="" loading="lazy">
+    <figure class="cta-xr" aria-hidden="true">
+      <img src="img/layer-frame.webp" alt="" loading="lazy">
+      <img src="img/layer-coat.webp" alt="" class="coat" loading="lazy">
+      <i class="beam"></i>
+      <span class="hud"><i></i><i></i><i></i><i></i><b>X-RAY / PRINCESS</b></span>
+    </figure>
   </div>
 </section>
 
