@@ -986,3 +986,16 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
 @media (min-width:821px){.cta-in h2{font-size:clamp(34px,3.9vw,56px)}.cta-in h2 span{white-space:nowrap}}
 [id]{scroll-margin-top:84px}
 [tabindex="-1"]:focus{outline:none}
+/* phone mockup: status bar sized to the real screen, clear of the Dynamic Island */
+.phone.real .screen{container-type:inline-size}
+.phone.real .sbar{display:grid;grid-template-columns:1fr 24% 1fr;align-items:center;height:16.8cqw;padding:0;font-size:5cqw;line-height:1}
+.phone.real .sbar b{justify-self:center;font-weight:600;letter-spacing:-.01em;padding-left:2cqw}
+.phone.real .sbar .isl{display:block;position:static;translate:none;width:auto;height:1px;background:none}
+.phone.real .sicons{justify-self:center;gap:1.3cqw;padding-right:2cqw}
+.phone.real .sicons svg{height:auto}
+.phone.real .sicons svg:nth-child(1){width:4.6cqw}
+.phone.real .sicons svg:nth-child(2){width:4.2cqw}
+.phone.real .sicons svg:nth-child(3){width:7cqw}
+.phone.real .chat-head img{object-position:50% 50%;background:#2A2B2E}
+/* black phone on a black page: a thin light edge and a warm glow keep its outline */
+.phone.real{filter:drop-shadow(0 0 .6px rgba(255,255,255,.6)) drop-shadow(0 0 1.5px rgba(255,255,255,.14)) drop-shadow(0 0 42px rgba(255,106,26,.2)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
