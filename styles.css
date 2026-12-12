@@ -1256,3 +1256,25 @@ html{overflow-x:clip}
 #askForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F2F1EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .phone-in{grid-template-columns:124px minmax(0,1fr)}
 .ask-build #askAbout{padding:0 34px 0 10px}
+
+/* phone first screen: she fills the screen, the button sits right under her */
+@media (max-width:600px){
+  .hero{min-height:max(640px,calc(100svh - 77px));padding:22px 20px 60px}
+  .hero-media{position:absolute;inset:122px 0 148px;margin:0;aspect-ratio:auto;order:0}
+  .hero-media video,.hero-poster{object-position:74% 50%}
+  .hero-shade{background:linear-gradient(180deg,#070707 0%,rgba(7,7,7,.72) 12%,rgba(7,7,7,0) 30%),linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
+  .hero-copy{flex:1;max-width:none;gap:12px}
+  .hero-copy h1{font-size:clamp(30px,8.6vw,52px)}
+  .hero-copy p{max-width:330px}
+  .hero-copy .row{margin-top:auto;flex-direction:column;align-items:stretch;gap:14px}
+  .hero-copy .btn{width:100%;justify-content:center;text-align:center}
+  .hero-copy .tlink{align-self:center}
+  .hero-media .hud{left:5%;top:15%;width:90%;height:80%}
+  .hero-media .hero-bubble{left:auto;right:12px;top:20%;max-width:150px;padding:9px 12px;font-size:13px;gap:8px;background:rgba(18,18,20,.74);color:var(--ink);border:1px solid rgba(242,240,234,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px 14px 14px 4px}
+}
+@media (max-width:600px) and (max-height:740px){
+  .hero-media{top:166px;bottom:140px}
+  .hero-shade{background:linear-gradient(180deg,#070707 0%,rgba(7,7,7,0) 22%),linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
+  .hero-media .hud{top:8%;height:86%}
+  .hero-media .hero-bubble{top:8%}
+}
