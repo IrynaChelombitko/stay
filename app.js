@@ -62,20 +62,20 @@
     'img/sphynx-cut.webp': { e: [[322, 255, 26], [438, 240, 18]], n: [390, 300, 15, 10], ears: [[205, 150, 95, 250, 230], [440, 110, 90, 420, 200]] }
   };
   const SIZES = [
-    { id: 'S', label: 'S, 20 cm', d: -40 },
+    { id: 'S', label: 'S, 20 cm', d: -100 },
     { id: 'M', label: 'M, 28 cm', d: 0 },
-    { id: 'L', label: 'L, 36 cm', d: 60 }
+    { id: 'L', label: 'L, 36 cm', d: 150 }
   ];
   const EXTRAS = [
     { id: 'dock', name: 'Charging dock', note: 'Felt bed with a light ring', p: 0, fixed: true },
-    { id: 'brush', name: 'Grooming brush', note: 'Soft bristles, keeps the coat fluffy', p: 15 },
-    { id: 'voice', name: 'Her real voice', note: 'We learn her bark and sighs from your videos', p: 29 },
-    { id: 'coat', name: 'Spare coat', note: 'Same markings, fitted by us', p: 39 },
-    { id: 'tag', name: 'Engraved tag', note: 'Her name and your phone number', p: 19 },
-    { id: 'bag', name: 'Travel bag', note: 'Soft carrier with a window', p: 29 }
+    { id: 'brush', name: 'Grooming brush', note: 'Soft bristles, keeps the coat fluffy', p: 19 },
+    { id: 'voice', name: 'Her real voice', note: 'We learn her bark and sighs from your videos', p: 49 },
+    { id: 'coat', name: 'Spare coat', note: 'Same markings, fitted by us', p: 89 },
+    { id: 'tag', name: 'Engraved tag', note: 'Her name and your phone number', p: 24 },
+    { id: 'bag', name: 'Travel bag', note: 'Soft carrier with a window', p: 59 }
   ];
-  const PLANS = { basic: { name: 'Basic', p: 'free for a year' }, care: { name: 'Care', p: '$6 a month' }, forever: { name: 'Forever', p: '$12 a month' } };
-  const BASE = 249;
+  const PLANS = { basic: { name: 'Basic', p: 'free for a year' }, care: { name: 'Care', p: '$9 a month' }, forever: { name: 'Forever', p: '$19 a month' } };
+  const BASE = 649;
 
   const st = { step: 0, path: 'photos', name: 'Princess', breed: 'pitbull', coat: 'photo', eye: 'photo', nose: 'photo', size: 'M', ears: 0, energy: 40, chat: 35, cuddle: 70, appetite: 100, plan: 'basic', extras: new Set(['dock']) };
   const cart = [];
