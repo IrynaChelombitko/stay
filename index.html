@@ -313,6 +313,7 @@
         <ul class="summary" id="summary"></ul>
         <div class="total"><span>Total</span><b id="total">$649</b></div>
         <button type="button" class="btn wide" id="addToCart">Add <span id="adoptName">Princess</span> to cart</button>
+        <button type="button" class="linkish ask-open" data-ask="call">Not sure yet? Talk to a person first</button>
       </div>
 
       <div class="step-nav">
@@ -381,9 +382,46 @@
     <ul class="cart-items" id="cartItems"></ul>
     <div class="total"><span>Subtotal</span><b id="cartTotal">$0</b></div>
     <button type="button" class="btn wide" id="toCheckout">Checkout</button>
+    <button type="button" class="linkish ask-open" data-ask="call">Questions first? Ask for a call back</button>
   </div>
 </aside>
 
+<div class="modal" id="ask" aria-hidden="true">
+  <div class="modal-box ask" role="dialog" aria-labelledby="askTitle">
+    <button type="button" class="x" id="closeAsk" aria-label="Close">×</button>
+    <div class="ask-step on" data-ask-step="0">
+      <h2 id="askTitle">Talk to us first</h2>
+      <p class="ask-lead">A person from the workshop answers, about photos, sizes or anything else. Your build is kept as it is.</p>
+      <div class="paytabs ask-tabs" role="radiogroup" aria-label="How to reach you">
+        <label><input type="radio" name="askKind" value="call" checked><span>Call me back</span></label>
+        <label><input type="radio" name="askKind" value="email"><span>Email me my build</span></label>
+      </div>
+      <form id="askForm" novalidate>
+        <div class="ask-panel on" data-askpanel="call">
+          <label class="field">Your name<input id="askName" autocomplete="given-name" placeholder="Name" aria-describedby="eAskName"><small class="ferr" id="eAskName"></small></label>
+          <div class="field"><label for="askPhone">Phone</label>
+            <div class="phone-in"><select id="askCode" aria-label="Country code" autocomplete="tel-country-code"><option value="+1">US +1</option><option value="+380">UA +380</option><option value="+44">UK +44</option><option value="+49">DE +49</option><option value="+33">FR +33</option><option value="+48">PL +48</option></select><input type="tel" id="askPhone" autocomplete="tel-national" inputmode="tel" placeholder="555 010 0199" aria-describedby="eAskPhone"></div>
+            <small class="ferr" id="eAskPhone"></small></div>
+          <div class="field"><span id="askWhenL">When suits you</span>
+            <div class="seg ask-when" role="radiogroup" aria-labelledby="askWhenL"><button type="button" role="radio" aria-checked="true" data-when="in the next 15 minutes">In 15 minutes</button><button type="button" role="radio" aria-checked="false" data-when="today between 18:00 and 20:00">Today, 18:00 to 20:00</button><button type="button" role="radio" aria-checked="false" data-when="tomorrow between 9:00 and 12:00">Tomorrow morning</button></div></div>
+          <label class="field">What would you like to know? (optional)<textarea id="askNote" rows="2" maxlength="300" placeholder="For example: are my photos good enough?"></textarea></label>
+        </div>
+        <div class="ask-panel" data-askpanel="email">
+          <label class="field">Email<input type="email" id="askEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="eAskEmail"><small class="ferr" id="eAskEmail"></small></label>
+          <p class="fine">We send <b id="askBuild">your build</b> with its price and a link back to it. No newsletter.</p>
+        </div>
+        <button class="btn wide" type="submit" id="askSubmit">Request a call</button>
+        <p class="demo">Demo for a concept. Nobody is called or emailed, and nothing you type leaves this page.</p>
+      </form>
+    </div>
+    <div class="ask-step" data-ask-step="1">
+      <div class="paid"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 id="askDoneTitle">We'll call you</h2>
+      <p id="askDoneText"></p>
+      <button type="button" class="btn" id="askDone">Back to my build</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="checkout" aria-hidden="true">
   <div class="co" role="dialog" aria-label="Checkout">
     <button type="button" class="x" id="closeCheckout" aria-label="Close checkout">×</button>
@@ -399,6 +437,7 @@
         <div class="co-total"><dt>Total due today</dt><dd id="coTotal">$649</dd></div>
       </dl>
       <ol class="co-next"><li><b>In 5 days</b> a 3D preview to approve</li><li><b>In 6 weeks</b> she arrives on her dock</li></ol>
+      <p class="co-help">Not ready to pay? <button type="button" class="linkish ask-open" data-ask="email">Email me this build</button> or <button type="button" class="linkish ask-open" data-ask="call">ask for a call</button>.</p>
     </aside>
     <div class="co-main">
       <div class="co-step on" data-co="0">
@@ -409,14 +448,24 @@
         <form id="coForm" novalidate>
           <fieldset>
             <legend>Contact</legend>
-            <label class="field">Email<input type="email" id="coEmail" required autocomplete="email" placeholder="you@example.com" list="emailSuggest"></label>
-            <datalist id="emailSuggest"><option value="olivia.reed@example.com"></option></datalist>
+            <label class="field">Email<input type="email" id="coEmail" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="eEmail"><small class="ferr" id="eEmail"></small></label>
+            <div class="field"><label for="coPhone">Phone, for the courier</label>
+              <div class="phone-in"><select id="coCode" aria-label="Country code" autocomplete="tel-country-code"><option value="+1">US +1</option><option value="+380">UA +380</option><option value="+44">UK +44</option><option value="+49">DE +49</option><option value="+33">FR +33</option><option value="+48">PL +48</option></select><input type="tel" id="coPhone" required autocomplete="tel-national" inputmode="tel" placeholder="555 010 0199" aria-describedby="ePhone"></div>
+              <small class="ferr" id="ePhone"></small></div>
           </fieldset>
           <fieldset>
             <legend>Delivery</legend>
-            <label class="field">Full name<input id="coName" required autocomplete="name" placeholder="Name and surname"></label>
-            <label class="field">Address<input id="coAddr" required autocomplete="street-address" placeholder="Street, house, flat"></label>
-            <div class="two"><label class="field">City<input id="coCity" required autocomplete="address-level2"></label><label class="field">Postcode<input id="coZip" required autocomplete="postal-code"></label></div>
+            <label class="field">Full name<input id="coName" required autocomplete="name" placeholder="Name and surname" aria-describedby="eName"><small class="ferr" id="eName"></small></label>
+            <label class="field">Country<select id="coCountry" autocomplete="country-name"><option>United States</option><option>Ukraine</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Poland</option></select></label>
+            <div class="field addr"><label for="coAddr">Address</label>
+              <input id="coAddr" required autocomplete="address-line1" placeholder="Start typing your street" role="combobox" aria-expanded="false" aria-controls="addrList" aria-autocomplete="list" aria-describedby="eAddr">
+              <ul class="addr-list" id="addrList" role="listbox" aria-label="Address suggestions" hidden></ul>
+              <small class="ferr" id="eAddr"></small>
+              <button type="button" class="linkish" id="addrManual">Enter address manually</button></div>
+            <div class="addr-more" id="addrMore" hidden>
+              <label class="field">Flat, suite, floor (optional)<input id="coAddr2" autocomplete="address-line2"></label>
+              <div class="two"><label class="field">City<input id="coCity" required autocomplete="address-level2" aria-describedby="eCity"><small class="ferr" id="eCity"></small></label><label class="field">Postcode<input id="coZip" required autocomplete="postal-code" aria-describedby="eZip"><small class="ferr" id="eZip"></small></label></div>
+            </div>
             <p class="co-ship">Free delivery with a tracked courier. She is made after you approve the 3D preview.</p>
           </fieldset>
           <fieldset>
@@ -428,18 +477,21 @@
             </div>
             <div class="paypanel on" data-pay="card">
               <div class="cardbox">
-                <label class="cb-num">Card number<input value="4242 4242 4242 4242" readonly aria-describedby="demoNote"><svg viewBox="0 0 32 22" aria-hidden="true"><rect x=".5" y=".5" width="31" height="21" rx="3.5" fill="none" stroke="currentColor"/><path d="M1 7h30" stroke="currentColor" stroke-width="3"/><path d="M5 15h8" stroke="currentColor"/></svg></label>
-                <label>Expiry<input value="08 / 29" readonly></label>
-                <label>CVC<input value="123" readonly></label>
+                <label class="cb-num">Card number<input id="ccNum" inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234" maxlength="19" aria-describedby="eCard demoNote"><span class="cc-brand" id="ccBrand" aria-hidden="true"></span></label>
+                <label>Expiry<input id="ccExp" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7" aria-describedby="eCard"></label>
+                <label>CVC<input id="ccCvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" aria-describedby="eCard"></label>
               </div>
+              <small class="ferr" id="eCard"></small>
+              <button type="button" class="linkish" id="ccTest">Fill the test card</button>
+              <label class="check"><input type="checkbox" id="coBill" checked> Billing address is the same as delivery</label>
               <label class="check"><input type="checkbox" checked> Save details on this device for next time</label>
             </div>
             <div class="paypanel" data-pay="wallet"><p class="fine">You confirm on your phone. Nothing to type here.</p></div>
-            <div class="paypanel" data-pay="split"><p class="fine">Four payments of <b id="splitAmt">$162.25</b>, every two weeks, no interest.</p></div>
-            <p class="demo" id="demoNote">Demo checkout for a concept. The card is a test number, nothing is charged and nothing you type leaves this page.</p>
+            <div class="paypanel" data-pay="split"><p class="fine">Four payments of <b id="splitAmt">$162.25</b>, every two weeks, no interest. The first one is taken today.</p></div>
+            <p class="demo" id="demoNote">Demo checkout for a concept. Only the test card 4242 4242 4242 4242 works, please don't type a real one. Nothing is charged and nothing you type leaves this page.</p>
           </fieldset>
           <p class="fine terms">By paying you agree to the Stay terms and to approve the 3D preview before she is made.</p>
-          <button class="btn wide pay" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pay <span id="payTotal">$0</span></button>
+          <button class="btn wide pay" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="payLabel">Pay</span> <span id="payTotal">$0</span></button>
           <p class="co-err" id="coErr" role="alert"></p>
         </form>
       </div>

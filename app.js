@@ -796,7 +796,7 @@
   }
   $('#toCheckout').addEventListener('click', () => {
     if (!cart.length) return;
-    closeCart(); fillCheckout(); co(0);
+    closeCart(); fillCheckout(); co(0); payLabel();
     $('#coErr').textContent = '';
     modal.classList.add('open'); modal.setAttribute('aria-hidden', false);
     setTimeout(() => $('#coEmail').focus(), 50);
@@ -804,34 +804,159 @@
   const closeCo = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', true); };
   $('#closeCheckout').addEventListener('click', closeCo);
   modal.addEventListener('click', e => { if (e.target === modal) closeCo(); });
-  const SAVED = { coEmail: 'olivia.reed@example.com', coName: 'Olivia Reed', coAddr: '12 Linden Street, apt 4', coCity: 'Brooklyn, NY', coZip: '11201' };
-  $$('#coForm input').forEach(f => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
+  /* checkout: phone, address suggestions, card formatting, inline errors. Demo only: nothing is sent anywhere. */
+  const SAVED = { coEmail: 'olivia.reed@example.com', coPhone: '555 010 0199', coName: 'Olivia Reed', coAddr: '12 Linden Street', coAddr2: 'Apt 4', coCity: 'Brooklyn, NY', coZip: '11201' };
+  const CODES = { 'United States': '+1', Ukraine: '+380', 'United Kingdom': '+44', Germany: '+49', France: '+33', Poland: '+48' };
+  const ADDR = [
+    ['12 Linden Street', 'Brooklyn, NY', '11201', 'United States'],
+    ['128 Linden Boulevard', 'Brooklyn, NY', '11226', 'United States'],
+    ['12 Linden Avenue', 'Jersey City, NJ', '07302', 'United States'],
+    ['9 Market Street', 'San Francisco, CA', '94105', 'United States'],
+    ['5 Khreshchatyk Street', 'Kyiv', '01001', 'Ukraine'],
+    ['14 Rynok Square', 'Lviv', '79008', 'Ukraine'],
+    ['24 Baker Street', 'London', 'NW1 6XE', 'United Kingdom'],
+    ['31 Sonnenallee', 'Berlin', '12045', 'Germany'],
+    ['7 Rue de Rivoli', 'Paris', '75004', 'France'],
+    ['18 Nowy Swiat', 'Warsaw', '00-029', 'Poland']
+  ];
+  const err = (id, msg) => { const f = $('#' + id), e = $('#' + (f.getAttribute('aria-describedby') || '').split(' ')[0]); if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); if (e) e.textContent = msg || ''; };
+  const flashFill = (id, v) => { const f = $('#' + id); f.value = v; f.classList.remove('filled'); void f.offsetWidth; f.classList.add('filled'); err(id, ''); };
+  $$('#coForm input').forEach(f => f.addEventListener('input', () => { if (f.id && f.hasAttribute('aria-invalid')) err(f.id, ''); if (/^cc/.test(f.id)) $('#eCard').textContent = ''; }));
+  /* phone */
+  const fmtPhone = v => { const d = v.replace(/\D/g, '').slice(0, 12); return ($('#coCode').value === '+1' ? [d.slice(0, 3), d.slice(3, 6), d.slice(6)] : [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7)]).filter(Boolean).join(' '); };
+  $('#coPhone').addEventListener('input', e => { e.target.value = fmtPhone(e.target.value); });
+  let codeTouched = false;
+  $('#coCode').addEventListener('change', () => { codeTouched = true; $('#coPhone').value = fmtPhone($('#coPhone').value); });
+  const setCountry = c => { $('#coCountry').value = c; if (!codeTouched) { $('#coCode').value = CODES[c]; $('#coPhone').value = fmtPhone($('#coPhone').value); } };
+  $('#coCountry').addEventListener('change', e => { setCountry(e.target.value); closeAddr(); });
+  /* address suggestions */
+  const addr = $('#coAddr'), list = $('#addrList'); let hits = [], act = -1;
+  const openMore = () => { $('#addrMore').hidden = false; $('#addrManual').hidden = true; };
+  function closeAddr() { list.hidden = true; addr.setAttribute('aria-expanded', 'false'); addr.removeAttribute('aria-activedescendant'); act = -1; }
+  function drawAddr() {
+    const q = addr.value.trim().toLowerCase(), c = $('#coCountry').value;
+    hits = q.length < 2 ? [] : ADDR.filter(a => a.join(' ').toLowerCase().includes(q)).sort((x, y) => (y[3] === c) - (x[3] === c)).slice(0, 4);
+    if (!hits.length) return closeAddr();
+    list.innerHTML = hits.map((a, i) => `<li role="option" id="addrOpt${i}" data-i="${i}" aria-selected="${i === act}"><b>${a[0]}</b><span>${a[1]}, ${a[2]}, ${a[3]}</span></li>`).join('');
+    list.hidden = false; addr.setAttribute('aria-expanded', 'true');
+    if (act >= 0) addr.setAttribute('aria-activedescendant', 'addrOpt' + act);
+  }
+  function pickAddr(i) {
+    const a = hits[i]; if (!a) return;
+    flashFill('coAddr', a[0]); openMore(); flashFill('coCity', a[1]); flashFill('coZip', a[2]); setCountry(a[3]);
+    closeAddr(); $('#coAddr2').focus();
+  }
+  addr.addEventListener('input', () => { act = -1; drawAddr(); });
+  addr.addEventListener('keydown', e => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; drawAddr(); }
+    else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); pickAddr(act); }
+    else if (e.key === 'Escape') { e.stopPropagation(); closeAddr(); }
+  });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pickAddr(+li.dataset.i); } });
+  addr.addEventListener('blur', () => setTimeout(closeAddr, 120));
+  $('#addrManual').addEventListener('click', () => { openMore(); $('#coCity').focus(); });
+  /* card: formatting and brand; only the test numbers pass */
+  const TEST = ['4242424242424242', '5555555555554444'];
+  const brand = d => /^4/.test(d) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(d) ? 'Mastercard' : /^3[47]/.test(d) ? 'Amex' : '';
+  $('#ccNum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 16); e.target.value = d.replace(/(.{4})/g, '$1 ').trim(); $('#ccBrand').textContent = brand(d); if (d.length === 16) $('#ccExp').focus(); });
+  $('#ccExp').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, '').slice(0, 4); if (d.length === 1 && +d > 1) d = '0' + d; e.target.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; if (d.length === 4) $('#ccCvc').focus(); });
+  $('#ccCvc').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
+  const fillCard = () => { flashFill('ccNum', '4242 4242 4242 4242'); flashFill('ccExp', '08 / 29'); flashFill('ccCvc', '123'); $('#ccBrand').textContent = 'Visa'; $('#eCard').textContent = ''; };
+  $('#ccTest').addEventListener('click', fillCard);
   $('#useSaved').addEventListener('click', () => {
-    $$('#coForm input').forEach(f => f.removeAttribute('aria-invalid')); $('#coErr').textContent = '';
-    Object.entries(SAVED).forEach(([id, v], i) => setTimeout(() => { const f = $('#' + id); f.value = v; f.classList.add('filled'); }, i * 70));
+    $$('#coForm .ferr').forEach(x => { x.textContent = ''; }); $('#coErr').textContent = '';
+    openMore(); setCountry('United States');
+    Object.entries(SAVED).forEach(([id, v], i) => setTimeout(() => flashFill(id, v), i * 70));
+    setTimeout(fillCard, 520);
     $('#saved').classList.add('used');
     $('#saved').innerHTML = '<div><b>Filled from this device</b><span>Check the address, then pay.</span></div>';
   });
-  $$('input[name="pay"]').forEach(r => r.addEventListener('change', () => $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === r.value))));
+  const payKind = () => $('input[name="pay"]:checked').value;
+  const payLabel = () => { $('#payLabel').textContent = payKind() === 'split' ? 'Pay first of 4,' : payKind() === 'wallet' ? 'Confirm on phone,' : 'Pay'; $('#payTotal').textContent = money(payKind() === 'split' ? cartSum() / 4 : cartSum()); };
+  const cartSum = () => cart.reduce((a, x) => a + x.price, 0);
+  $$('input[name="pay"]').forEach(r => r.addEventListener('change', () => { $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === r.value)); payLabel(); }));
   $('#coForm').addEventListener('submit', e => {
     e.preventDefault();
-    const miss = ['coEmail', 'coName', 'coAddr', 'coCity', 'coZip'].map(id => $('#' + id)).filter(f => !f.value.trim() || (f.type === 'email' && !/.+@.+\..+/.test(f.value)));
-    $$('#coForm input').forEach(f => f.removeAttribute('aria-invalid'));
-    if (miss.length) {
-      miss.forEach(f => f.setAttribute('aria-invalid', 'true'));
-      $('#coErr').textContent = 'Add your email, name and full address to pay, or use the saved details above.';
-      miss[0].focus();
+    const v = id => $('#' + id).value.trim(), bad = [];
+    const need = (id, ok, msg) => { if (ok) err(id, ''); else { err(id, msg); bad.push(id); } };
+    need('coEmail', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('coEmail')), 'Enter an email like you@example.com');
+    need('coPhone', v('coPhone').replace(/\D/g, '').length >= 7, 'Enter a phone number the courier can call');
+    need('coName', v('coName').split(/\s+/).length >= 2, 'Enter your name and surname');
+    need('coAddr', v('coAddr').length >= 4, 'Enter your street and house number');
+    if (!v('coCity') || !v('coZip')) openMore();
+    need('coCity', !!v('coCity'), 'Enter your city');
+    need('coZip', v('coZip').length >= 3, 'Enter your postcode');
+    if (payKind() === 'card') {
+      const d = v('ccNum').replace(/\D/g, ''), ex = v('ccExp').replace(/\D/g, ''), mm = +ex.slice(0, 2), yy = +ex.slice(2);
+      let msg = '';
+      if (d.length < 16) msg = 'Enter the 16-digit card number';
+      else if (!TEST.includes(d)) msg = "This is a demo. Use the test card 4242 4242 4242 4242, not a real one.";
+      else if (ex.length < 4 || mm < 1 || mm > 12 || yy < 27) msg = 'Enter an expiry date in the future, like 08 / 29';
+      else if (v('ccCvc').length < 3) msg = 'Enter the 3 digits on the back of the card';
+      ['ccNum', 'ccExp', 'ccCvc'].forEach(id => $('#' + id).removeAttribute('aria-invalid'));
+      if (msg) { const id = /number|demo/i.test(msg) ? 'ccNum' : /expiry/.test(msg) ? 'ccExp' : 'ccCvc'; $('#' + id).setAttribute('aria-invalid', 'true'); bad.push(id); }
+      $('#eCard').textContent = msg;
+    }
+    if (bad.length) {
+      $('#coErr').textContent = bad.length === 1 ? 'One field needs a look before you can pay.' : `${bad.length} fields need a look before you can pay.`;
+      $('#' + bad[0]).focus();
       return;
     }
     $('#coErr').textContent = '';
-    const btn = $('#coForm .pay'); btn.disabled = true; btn.classList.add('busy');
+    const btn = $('#coForm .pay'); btn.disabled = true; btn.classList.add('busy'); $('#payLabel').textContent = 'Processing';
     setTimeout(() => {
       btn.disabled = false; btn.classList.remove('busy');
       $('#doneName').textContent = cart[0] ? cart[0].name : st.name;
       $('#doneEmail').textContent = $('#coEmail').value;
-      cart.length = 0; renderCart(); co(1);
-    }, 900);
+      cart.length = 0; renderCart(); co(1); payLabel();
+    }, 1100);
   });
+  /* talk to a person before ordering: call back, or the build by email. Demo only. */
+  (() => {
+    const box = $('#ask'); let opener = null;
+    const step = n => $$('[data-ask-step]').forEach(x => x.classList.toggle('on', +x.dataset.askStep === n));
+    const kind = () => $('input[name="askKind"]:checked').value;
+    const sync = () => { $$('[data-askpanel]').forEach(x => x.classList.toggle('on', x.dataset.askpanel === kind())); $('#askSubmit').textContent = kind() === 'call' ? 'Request a call' : 'Send my build'; };
+    const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', true); if (opener) opener.focus(); };
+    $$('.ask-open').forEach(b => b.addEventListener('click', () => {
+      opener = b; closeCart();
+      $(`input[name="askKind"][value="${b.dataset.ask}"]`).checked = true; sync(); step(0);
+      $$('#askForm .ferr').forEach(x => { x.textContent = ''; }); $$('#askForm [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+      if (!$('#askPhone').value && $('#coPhone').value) { $('#askPhone').value = $('#coPhone').value; $('#askCode').value = $('#coCode').value; }
+      if (!$('#askEmail').value && $('#coEmail').value) $('#askEmail').value = $('#coEmail').value;
+      $('#askBuild').textContent = `${st.name}, size ${st.size}, ${money(price())}`;
+      box.classList.add('open'); box.setAttribute('aria-hidden', false);
+      setTimeout(() => $(kind() === 'call' ? '#askName' : '#askEmail').focus(), 50);
+    }));
+    $$('input[name="askKind"]').forEach(r => r.addEventListener('change', sync));
+    $$('.ask-when button').forEach(b => b.addEventListener('click', () => $$('.ask-when button').forEach(x => x.setAttribute('aria-checked', x === b))));
+    const fmt = v => { const d = v.replace(/\D/g, '').slice(0, 12); return ($('#askCode').value === '+1' ? [d.slice(0, 3), d.slice(3, 6), d.slice(6)] : [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7)]).filter(Boolean).join(' '); };
+    $('#askPhone').addEventListener('input', e => { e.target.value = fmt(e.target.value); });
+    $('#askCode').addEventListener('change', () => { $('#askPhone').value = fmt($('#askPhone').value); });
+    $$('#askForm input').forEach(f => f.addEventListener('input', () => { if (f.hasAttribute('aria-invalid')) err(f.id, ''); }));
+    $('#askForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = id => $('#' + id).value.trim(), bad = [];
+      const need = (id, ok, msg) => { if (ok) err(id, ''); else { err(id, msg); bad.push(id); } };
+      if (kind() === 'call') {
+        need('askName', v('askName').length >= 2, 'Tell us who to ask for');
+        need('askPhone', v('askPhone').replace(/\D/g, '').length >= 7, 'Enter the number we should call');
+      } else need('askEmail', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('askEmail')), 'Enter an email like you@example.com');
+      if (bad.length) return $('#' + bad[0]).focus();
+      if (kind() === 'call') {
+        $('#askDoneTitle').textContent = `We'll call you, ${v('askName').split(/\s+/)[0]}`;
+        $('#askDoneText').textContent = `Expect a call on ${$('#askCode').value} ${v('askPhone')} ${$('.ask-when [aria-checked="true"]').dataset.when}. Your build is saved, so you can pick it up where you left it.`;
+      } else {
+        $('#askDoneTitle').textContent = 'Your build is on its way';
+        $('#askDoneText').textContent = `Sent to ${v('askEmail')}: ${$('#askBuild').textContent}. The link in the email brings you back to this build.`;
+      }
+      step(1); $('#askDone').focus();
+    });
+    $('#closeAsk').addEventListener('click', close); $('#askDone').addEventListener('click', close);
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  })();
   $('#doneBtn').addEventListener('click', closeCo);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeCo(); } });
 
