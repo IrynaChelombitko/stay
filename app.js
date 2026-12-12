@@ -246,7 +246,35 @@
     [/new|learn|today/i, 'I learned a new word today: cheese. Want to hear me say it?', 1],
     [/^(hi|hello|hey|привіт|хай)\b/i, 'Hi! Your voice sounds happy today.', 0]
   ];
-  const reply = text => (REPLIES.find(r => r[0].test(text)) || [null, 'I don\'t know that word yet. Say it again tomorrow and I\'ll have learned it.', 0]);
+  const ASK = [
+    [/weather|rain|umbrella|cold|погод/i, 'Rain from 5. Take the umbrella. I\'ll wait by the door.', 0],
+    [/recipe|cook|dinner idea|what.*(make|cook)|рецепт/i, 'Chicken and rice, 25 minutes. You have both. I\'ll supervise the chicken.', 0],
+    [/timer|minutes|таймер/i, 'Ten minutes, started. I\'ll bark when it\'s done.', 0],
+    [/remind|appointment|calendar|vet|нагад/i, 'Vet, Friday at 4. I\'ll remind you on Thursday. Reluctantly.', 0]
+  ];
+  const DOG = [
+    [/walk|outside|park|leash|прогул/i, 'Short excited barks, spinning on the dock', 1],
+    [/food|eat|treat|dinner|lunch|hungry|snack|cheese|їсти|корм|їжа/i, 'One sharp bark. Then a long hopeful stare', 1],
+    [/sad|tired|bad|rough|stress|сумно|втом/i, 'Soft whine, then a slow sigh', 1],
+    [/home|back|arriv|вдома/i, 'Three happy barks, tail thumping', 1]
+  ];
+  let mode = 'talk';
+  const MODES = {
+    talk: { note: 'Weather, recipes, timers, reminders: anything you\'d ask a voice assistant, in her voice.', head: 'Talk mode, on the dock', chips: ['Weather?', 'Dinner idea', 'Timer, 10 min', 'Remind me'] },
+    dog: { note: 'No words. She barks, whines and sighs like the real one, and sends you the sound.', head: 'Dog mode, on the dock', chips: ['I\'m home!', 'Rough day', 'Dinner?', 'Walk?'] }
+  };
+  const reply = text => mode === 'dog'
+    ? (DOG.find(r => r[0].test(text)) || [null, 'Head tilt. A quiet huff', 1])
+    : (ASK.concat(REPLIES).find(r => r[0].test(text)) || [null, 'I don\'t know that one yet. Ask me again tomorrow and I\'ll have learned it.', 0]);
+  function setMode(m) {
+    mode = m;
+    $$('[data-mode]').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === m));
+    $('#modeNote').textContent = MODES[m].note; $('#chatMode').textContent = MODES[m].head;
+    $('#quick').innerHTML = MODES[m].chips.map(c => `<button type="button">${c}</button>`).join('');
+  }
+  $$('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('#quick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) talk(b.textContent.trim()); });
+  setMode('talk');
   let sent = 0;
   function talk(me) {
     const [, her, voice] = reply(me);
@@ -259,7 +287,6 @@
       chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
   }
-  $$('[data-say]').forEach(btn => btn.addEventListener('click', () => talk(btn.textContent.trim())));
   $('#compose').addEventListener('submit', e => {
     e.preventDefault();
     const v = $('#composeIn').value.trim();
@@ -277,16 +304,17 @@
       { when: 'Month 6', short: 'M6', title: 'Tricks you teach', text: 'A new command in about three tries', quote: 'Paw? Paw. Now a treat.', num: '3', unit: 'tricks', rows: [['Paw', '3 tries'], ['Spin', '2 tries'], ['Find the remote', '4 tries']] },
       { when: 'Year 1', short: 'Y1', title: 'A year together', text: 'Remembers what you did together', quote: 'A year ago today you gave me my first biscuit.', num: '365', unit: 'days', rows: [['The day she arrived', 'Remembered'], ['Birthdays', 'Yours and hers'], ['Walks', 'Every route']] }
     ];
-    const ruler = $('#growRuler'), vid = $('#growVid');
+    const ALT = ['sitting quietly on her glowing dock', 'looking up, an empty bowl beside the dock', 'lying down with her chin on her paws', 'standing up, tail raised, greeting someone', 'giving a paw', 'nosing a biscuit with a candle'];
+    const ruler = $('#growRuler'), img = $('#growImg');
     if (!ruler) return;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = -1, seen = false;
+    let cur = -1;
     G.forEach((g, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.innerHTML = `<span><span class="long">${g.when}</span><span class="short" aria-hidden="true">${g.short}</span></span>`;
       b.addEventListener('click', () => show(i));
       ruler.appendChild(b);
+      if (i !== 3) new Image().src = `img/grow-${i + 1}.webp`;
     });
     const btns = $$('button', ruler);
     function place() {
@@ -297,6 +325,7 @@
     addEventListener('resize', place);
     function show(i) {
       if (i === cur) return;
+      const first = cur < 0;
       cur = i; const g = G[i];
       btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
       place();
@@ -304,16 +333,11 @@
       $('#growTitle').textContent = g.title; $('#growText').textContent = g.text;
       $('#growNum').textContent = g.num; $('#growUnit').textContent = g.unit;
       $('#growRows').innerHTML = g.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-      const q = $('#growQuote'); q.textContent = g.quote; q.classList.remove('say'); void q.offsetWidth; q.classList.add('say');
-      vid.poster = `img/grow-${i + 1}.webp`;
-      if (seen && !still) { vid.src = `img/grow-${i + 1}.mp4`; vid.play().catch(() => {}); }
+      const q = $('#growQuote'); q.textContent = g.quote;
+      img.alt = 'Princess, the Stay companion, ' + ALT[i];
+      if (!first) { q.classList.remove('say'); void q.offsetWidth; q.classList.add('say'); img.classList.add('swap'); setTimeout(() => { img.src = `img/grow-${i + 1}.webp`; img.classList.remove('swap'); }, 160); }
     }
     show(3);
-    new IntersectionObserver(es => es.forEach(e => {
-      if (still) return;
-      if (e.isIntersecting) { if (!seen) { seen = true; vid.src = `img/grow-${cur + 1}.mp4`; } vid.play().catch(() => {}); }
-      else vid.pause();
-    }), { threshold: .25 }).observe(vid);
   })();
 
   /* look */

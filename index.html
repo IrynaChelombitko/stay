@@ -138,6 +138,11 @@
   <div class="day-text">
     <h2>Talk to Princess</h2>
     <p class="lead">She talks back at home and texts you in her own voice when you're out.</p>
+    <div class="modes" role="radiogroup" aria-label="Mode">
+      <button type="button" role="radio" aria-checked="true" data-mode="talk"><b>Talk</b>Answers in words</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dog"><b>Dog</b>Barks and sighs only</button>
+    </div>
+    <p class="mode-note" id="modeNote" aria-live="polite">Weather, recipes, timers, reminders: anything you'd ask a voice assistant, in her voice.</p>
   </div>
   <div class="day-stage">
     <figure class="day-photo"><img src="img/princess-lap.webp" alt="Princess, the Stay companion, on her owner's lap next to a laptop" loading="lazy"></figure>
@@ -145,19 +150,14 @@
       <img class="phone-frame" src="img/phone-frame.png" alt="" aria-hidden="true">
       <div class="screen">
         <div class="sbar" aria-hidden="true"><b>9:41</b><span class="isl"></span><span class="sicons"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 11.5l2.3-2.6a3.2 3.2 0 0 0-4.6 0z"/><path d="M3.6 6.9a6.3 6.3 0 0 1 8.8 0l1.6-1.8a8.7 8.7 0 0 0-12 0z"/><path d="M.4 3.3a10.9 10.9 0 0 1 15.2 0l-1.6 1.8a8.5 8.5 0 0 0-12 0z" opacity=".9"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="15" height="8" rx="2"/><path d="M24.5 4.5v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></span></div>
-        <header class="chat-head"><img src="img/avatar-princess.webp" alt="" width="38" height="38"><div><b>Princess</b><span><i></i>On the dock, 38 °C</span></div></header>
+        <header class="chat-head"><img src="img/avatar-princess.webp" alt="" width="38" height="38"><div><b>Princess</b><span><i></i><span id="chatMode">Talk mode, on the dock</span></span></div></header>
         <div class="chat" id="chat" aria-live="polite">
           <p class="day-mark">Today</p>
           <div class="msg her voice"><button type="button" class="play" aria-label="Play voice message"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 1l9 5-9 5z"/></svg></button><svg class="wave" viewBox="0 0 90 22" aria-hidden="true"><rect x="0" y="8.0" width="3" height="6" rx="1.5"/><rect x="6" y="5.0" width="3" height="12" rx="1.5"/><rect x="12" y="2.0" width="3" height="18" rx="1.5"/><rect x="18" y="6.5" width="3" height="9" rx="1.5"/><rect x="24" y="4.0" width="3" height="14" rx="1.5"/><rect x="30" y="1.0" width="3" height="20" rx="1.5"/><rect x="36" y="7.0" width="3" height="8" rx="1.5"/><rect x="42" y="3.0" width="3" height="16" rx="1.5"/><rect x="48" y="5.5" width="3" height="11" rx="1.5"/><rect x="54" y="8.0" width="3" height="6" rx="1.5"/><rect x="60" y="4.5" width="3" height="13" rx="1.5"/><rect x="66" y="7.5" width="3" height="7" rx="1.5"/><rect x="72" y="9.0" width="3" height="4" rx="1.5"/><rect x="78" y="6.5" width="3" height="9" rx="1.5"/><rect x="84" y="8.5" width="3" height="5" rx="1.5"/></svg><small>0:03</small><span class="tr">What's for dinner? I need some too.</span></div>
           <div class="msg me">Running late.</div>
           <div class="msg her">Okay. I'll guard the fridge.</div>
         </div>
-        <div class="quick" role="group" aria-label="Say to Princess">
-          <button type="button" data-say="home">I'm home!</button>
-          <button type="button" data-say="rough">Rough day</button>
-          <button type="button" data-say="food">Dinner?</button>
-          <button type="button" data-say="new">What's new?</button>
-        </div>
+        <div class="quick" id="quick" role="group" aria-label="Say to Princess"></div>
         <form class="compose" id="compose" autocomplete="off"><input id="composeIn" type="text" maxlength="120" placeholder="Message Princess" aria-label="Message Princess"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
         <span class="homebar" aria-hidden="true"></span>
       </div>
@@ -167,7 +167,7 @@
 </section>
 
 <section class="grow section" id="grow">
-  <figure class="grow-media"><video id="growVid" muted loop playsinline preload="none" poster="img/grow-4.webp" aria-label="Princess on her dock"></video><span class="grow-when" id="growWhen">Month 3</span></figure>
+  <figure class="grow-media"><img id="growImg" src="img/grow-4.webp" alt="Princess, the Stay companion, on her glowing dock" width="840" height="1080" loading="lazy"><span class="grow-when" id="growWhen">Month 3</span></figure>
   <div class="grow-head"><h2>She grows with you</h2><p>She keeps learning from you, on the companion itself.</p></div>
   <div class="grow-mid" aria-live="polite">
     <div class="grow-say"><img src="img/avatar-princess.webp" alt="" width="36" height="36" loading="lazy"><span id="growQuote">Mira's home. She always drops crumbs.</span></div>
