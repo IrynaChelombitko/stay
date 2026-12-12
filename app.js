@@ -842,3 +842,10 @@
   const b = document.getElementById('filmSound');
   b.addEventListener('click', () => { v.currentTime = 0; v.play().catch(() => {}); });
 })();
+
+/* closing film: plays only while in view, poster for reduced motion */
+(function(){
+  const v = document.getElementById('ctaFilm'); if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v);
+})();
