@@ -742,8 +742,8 @@
   const openCart = () => { renderCart(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', false); };
   const closeCart = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', true); };
   function renderCart() {
-    $('#cartCount').textContent = cart.length;
-    $('#cartCount').hidden = cart.length === 0;
+    $('#cartCount').textContent = cart.length > 9 ? '9+' : cart.length || '';
+    $('#cartBtn').classList.toggle('full', cart.length > 0);
     $('#cartBtn').setAttribute('aria-label', `Cart, ${cart.length} item${cart.length === 1 ? '' : 's'}`);
     $('#cartItems').innerHTML = cart.length ? cart.map((it, i) => `
       <li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small><button type="button" class="rm" data-rm="${i}">Remove</button></div><b>${money(it.price)}</b></li>`).join('')

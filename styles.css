@@ -1085,3 +1085,14 @@ html{overflow-x:clip}
 }
 /* let the last step travel as high as the others before the picture unpins */
 @media (min-width:901px){.mk-steps{padding-bottom:38svh}}
+
+/* cart: the logo's pet peeks out of the bag; with items the colours swap */
+.cart-ico{display:block;overflow:visible}
+.ci-pet{fill:var(--mark);transition:fill .2s}
+.ci-bag{fill:var(--ink);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.ci-n{font:800 8.6px 'Schibsted Grotesk',sans-serif;fill:#0B0B0C}
+.cart-btn.full .ci-pet{fill:var(--ink)}
+.cart-btn.full .ci-bag{fill:var(--mark);stroke:var(--mark)}
+.cart-btn.full .cart-ico{animation:cartpop .35s ease}
+@keyframes cartpop{40%{scale:1.18}}
+@media (prefers-reduced-motion:reduce){.cart-btn.full .cart-ico{animation:none}}
