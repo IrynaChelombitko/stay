@@ -1259,22 +1259,40 @@ html{overflow-x:clip}
 
 /* phone first screen: she fills the screen, the button sits right under her */
 @media (max-width:600px){
-  .hero{min-height:max(640px,calc(100svh - 77px));padding:22px 20px 60px}
-  .hero-media{position:absolute;inset:122px 0 148px;margin:0;aspect-ratio:auto;order:0}
+  .hero{min-height:max(640px,calc(100svh - 77px));padding:22px 20px 58px}
+  .hero-media{position:absolute;inset:122px 0 178px;margin:0;aspect-ratio:auto;order:0}
   .hero-media video,.hero-poster{object-position:74% 50%}
   .hero-shade{background:linear-gradient(180deg,#070707 0%,rgba(7,7,7,.72) 12%,rgba(7,7,7,0) 30%),linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
   .hero-copy{flex:1;max-width:none;gap:12px}
   .hero-copy h1{font-size:clamp(30px,8.6vw,52px)}
   .hero-copy p{max-width:330px}
-  .hero-copy .row{margin-top:auto;flex-direction:column;align-items:stretch;gap:14px}
+  .hero-copy .row{margin-top:auto;flex-direction:column;align-items:stretch;gap:12px}
   .hero-copy .btn{width:100%;justify-content:center;text-align:center}
-  .hero-copy .tlink{align-self:center}
+  .hero-copy .tlink{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid rgba(242,240,234,.38);border-radius:3px;text-decoration:none;background:rgba(7,7,7,.35)}
   .hero-media .hud{left:5%;top:15%;width:90%;height:80%}
   .hero-media .hero-bubble{left:auto;right:12px;top:20%;max-width:150px;padding:9px 12px;font-size:13px;gap:8px;background:rgba(18,18,20,.74);color:var(--ink);border:1px solid rgba(242,240,234,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px 14px 14px 4px}
 }
 @media (max-width:600px) and (max-height:740px){
-  .hero-media{top:166px;bottom:140px}
+  .hero-media{top:166px;bottom:172px}
   .hero-shade{background:linear-gradient(180deg,#070707 0%,rgba(7,7,7,0) 22%),linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
   .hero-media .hud{top:8%;height:86%}
   .hero-media .hero-bubble{top:8%}
+}
+
+/* phone: every tap target at least 44px tall, without changing how it looks */
+@media (max-width:600px){
+  .logo{display:inline-flex;align-items:center;min-height:44px}
+  .mk-dots button{position:relative}
+  .mk-dots button::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+  .kinds button{min-height:44px}
+  .build-band .stepper button{position:relative}
+  .build-band .stepper button::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
+  .tips-d summary{min-height:44px;display:flex;align-items:center}
+  #faq details summary{min-height:48px;display:flex;align-items:center}
+  .faq-ask .linkish{min-height:44px;padding:0 4px}
+  .faq-ask-btns{gap:22px}
+  .foot nav a{padding:13px 0}
+  .quick button,.compose button,.compose input,.msg .play{position:relative}
+  .quick button::after,.compose button::after,.msg .play::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+  .msg .play::after{left:-8px;right:-8px;top:-8px;bottom:-8px}
 }
