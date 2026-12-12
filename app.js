@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const money = n => '$' + n.toLocaleString('en-US');
+  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
   const BREEDS = [
     { id: 'shepherd', pet: 'Rex', ar: 0.713, face: 'L', t: [70, 40, 50, 60], kind: 'dog', name: 'German Shepherd', h: 35, say: 'Ready when you are.', note: 'Black and tan, tall ears', img: 'img/shepherd-cut.webp' },
@@ -796,7 +796,7 @@
   }
   $('#toCheckout').addEventListener('click', () => {
     if (!cart.length) return;
-    closeCart(); fillCheckout(); co(0); payLabel();
+    closeCart(); fillCheckout(); co(0); $('input[name="when"][value="full"]').checked = true; payLabel();
     $('#coErr').textContent = '';
     modal.classList.add('open'); modal.setAttribute('aria-hidden', false);
     setTimeout(() => $('#coEmail').focus(), 50);
@@ -819,7 +819,7 @@
     ['7 Rue de Rivoli', 'Paris', '75004', 'France'],
     ['18 Nowy Swiat', 'Warsaw', '00-029', 'Poland']
   ];
-  const err = (id, msg) => { const f = $('#' + id), e = $('#' + (f.getAttribute('aria-describedby') || '').split(' ')[0]); if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); if (e) e.textContent = msg || ''; };
+  const err = (id, msg) => { const f = $('#' + id), d = (f.getAttribute('aria-describedby') || '').split(' ')[0], e = d ? $('#' + d) : null; if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); if (e) e.textContent = msg || ''; };
   const flashFill = (id, v) => { const f = $('#' + id); f.value = v; f.classList.remove('filled'); void f.offsetWidth; f.classList.add('filled'); err(id, ''); };
   $$('#coForm input').forEach(f => f.addEventListener('input', () => { if (f.id && f.hasAttribute('aria-invalid')) err(f.id, ''); if (/^cc/.test(f.id)) $('#eCard').textContent = ''; }));
   /* phone */
@@ -873,7 +873,23 @@
     $('#saved').innerHTML = '<div><b>Filled from this device</b><span>Check the address, then pay.</span></div>';
   });
   const payKind = () => $('input[name="pay"]:checked').value;
-  const payLabel = () => { $('#payLabel').textContent = payKind() === 'split' ? 'Pay first of 4,' : payKind() === 'wallet' ? 'Confirm on phone,' : 'Pay'; $('#payTotal').textContent = money(payKind() === 'split' ? cartSum() / 4 : cartSum()); };
+  const DEP = 150;
+  const whenKind = () => $('input[name="when"]:checked').value;
+  const dueNow = () => whenKind() === 'dep' ? Math.min(DEP * cart.length, cartSum()) : payKind() === 'split' ? cartSum() / 4 : cartSum();
+  const payLabel = () => {
+    const dep = whenKind() === 'dep', sum = cartSum(), now = dueNow();
+    const splitTab = $('input[name="pay"][value="split"]');
+    splitTab.disabled = dep; splitTab.closest('label').classList.toggle('off', dep);
+    if (dep && payKind() === 'split') { $('input[name="pay"][value="card"]').checked = true; $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === 'card')); }
+    $('#whenFull').textContent = `${money(sum)} today`;
+    $('#whenDep').textContent = `${money(Math.min(DEP * cart.length, sum))} today, the rest when you approve the preview`;
+    $('#payLabel').textContent = dep ? 'Pay deposit,' : payKind() === 'split' ? 'Pay first of 4,' : payKind() === 'wallet' ? 'Confirm on phone,' : 'Pay';
+    $('#payTotal').textContent = money(now);
+    $('#coBig').textContent = money(now); $('#coTotal').textContent = money(now);
+    $('#coRestRow').hidden = !(dep || payKind() === 'split'); $('#coRest').textContent = money(sum - now);
+    $('#coRestRow').firstElementChild.textContent = dep ? 'After you approve the preview' : 'Three more payments, every two weeks';
+  };
+  $$('input[name="when"]').forEach(r => r.addEventListener('change', payLabel));
   const cartSum = () => cart.reduce((a, x) => a + x.price, 0);
   $$('input[name="pay"]').forEach(r => r.addEventListener('change', () => { $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === r.value)); payLabel(); }));
   $('#coForm').addEventListener('submit', e => {
@@ -909,7 +925,16 @@
       btn.disabled = false; btn.classList.remove('busy');
       $('#doneName').textContent = cart[0] ? cart[0].name : st.name;
       $('#doneEmail').textContent = $('#coEmail').value;
-      cart.length = 0; renderCart(); co(1); payLabel();
+      const sum = cartSum(), now = dueNow(), dep = whenKind() === 'dep', split = !dep && payKind() === 'split';
+      const day = n => new Date(Date.now() + n * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      $('#donePaid').textContent = dep ? `Deposit of ${money(now)} paid.` : split ? `First of four payments, ${money(now)}, paid.` : `${money(now)} paid in full.`;
+      $('#doneSteps').innerHTML = [
+        ['Today', 'Order received', 'We check your photos and ask if we need another angle.'],
+        [day(5), '3D preview', dep ? `You approve it or ask for changes. The remaining ${money(sum - now)} is taken only after your yes.` : 'You approve it or ask for changes. Nothing is made before your yes.'],
+        [day(12), 'In the workshop', 'Frame, body, senses, coat. We send a photo at each stage.'],
+        [day(42), 'At your door', `Tracked courier to ${$('#coCity').value.trim() || 'your address'}, on her dock, charged.`]
+      ].map(([d, t, s], i) => `<li class="${i === 0 ? 'now' : ''}"><time>${d}</time><div><b>${t}</b><span>${s}</span></div></li>`).join('');
+      cart.length = 0; renderCart(); co(1);
     }, 1100);
   });
   /* talk to a person before ordering: call back, or the build by email. Demo only. */

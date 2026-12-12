@@ -1151,3 +1151,28 @@ html{overflow-x:clip}
 .co-help{margin:18px 0 0;font-size:14px;color:#5D6066}
 .co-help .linkish{display:inline;padding:0}
 .ask-when button{white-space:nowrap;flex:0 0 auto}
+
+/* pay in full or deposit, guarantee, what happens next */
+.paywhen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.paywhen label{position:relative}
+.paywhen input{position:absolute;opacity:0}
+.paywhen span{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.paywhen b{font-size:15px}.paywhen small{font-size:13px;color:#5D6066;line-height:1.3}
+.paywhen input:checked+span{border-color:#17181B;box-shadow:inset 0 0 0 1px #17181B}
+.paywhen input:focus-visible+span{outline:2px solid #FF6A3D;outline-offset:2px}
+.paytabs label.off span{opacity:.4;cursor:not-allowed}
+.co-rest dt,.co-rest dd{color:#5D6066}
+.co-lines [hidden]{display:none}
+.guarantee{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:8px;background:#E7F1E4;color:#1F3A22;font-size:14px;line-height:1.4}
+.guarantee svg{flex:none;margin-top:1px}
+.done-steps{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;width:100%}
+.done-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:0 0 18px 0;position:relative}
+.done-steps time{font-family:'JetBrains Mono',monospace;font-size:13px;color:#5D6066;padding-top:2px}
+.done-steps div{display:flex;flex-direction:column;gap:2px;padding-left:22px;position:relative;font-size:14px;color:#5D6066}
+.done-steps div b{font-size:16px;color:#17181B}
+.done-steps div::before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid #17181B;background:#FFFFFF;box-sizing:border-box;z-index:1}
+.done-steps li.now div::before{background:#FF6A1A;border-color:#FF6A1A}
+.done-steps li:not(:last-child) div::after{content:"";position:absolute;left:4px;top:15px;bottom:-23px;width:2px;background:#D8D6D0}
+.done-steps li:last-child{padding-bottom:0}
+@media (max-width:420px){.paywhen{grid-template-columns:1fr}}
+#coPlan{font-variant-numeric:normal}

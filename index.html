@@ -434,6 +434,7 @@
         <div><dt>Subtotal</dt><dd id="coSub">$649</dd></div>
         <div><dt>Delivery</dt><dd>Free</dd></div>
         <div><dt>Care plan</dt><dd id="coPlan">Basic, free first year</dd></div>
+        <div class="co-rest" id="coRestRow" hidden><dt>After you approve the preview</dt><dd id="coRest">$0</dd></div>
         <div class="co-total"><dt>Total due today</dt><dd id="coTotal">$649</dd></div>
       </dl>
       <ol class="co-next"><li><b>In 5 days</b> a 3D preview to approve</li><li><b>In 6 weeks</b> she arrives on her dock</li></ol>
@@ -470,6 +471,10 @@
           </fieldset>
           <fieldset>
             <legend>Payment</legend>
+            <div class="paywhen" role="radiogroup" aria-label="How much to pay today">
+              <label><input type="radio" name="when" value="full" checked><span><b>Pay in full</b><small id="whenFull">$649 today</small></span></label>
+              <label><input type="radio" name="when" value="dep"><span><b>Deposit now</b><small id="whenDep">$150 today, the rest when you approve the preview</small></span></label>
+            </div>
             <div class="paytabs" role="radiogroup" aria-label="Payment method">
               <label><input type="radio" name="pay" value="card" checked><span>Card</span></label>
               <label><input type="radio" name="pay" value="wallet"><span>Phone wallet</span></label>
@@ -490,6 +495,7 @@
             <div class="paypanel" data-pay="split"><p class="fine">Four payments of <b id="splitAmt">$162.25</b>, every two weeks, no interest. The first one is taken today.</p></div>
             <p class="demo" id="demoNote">Demo checkout for a concept. Only the test card 4242 4242 4242 4242 works, please don't type a real one. Nothing is charged and nothing you type leaves this page.</p>
           </fieldset>
+          <p class="guarantee"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.500-4.100-1.900-7-5.200-7-9.500V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.800 12.200l2.300 2.300 4.200-4.600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Full refund until you approve the 3D preview.</b> We only start making her after your yes.</span></p>
           <p class="fine terms">By paying you agree to the Stay terms and to approve the 3D preview before she is made.</p>
           <button class="btn wide pay" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="payLabel">Pay</span> <span id="payTotal">$0</span></button>
           <p class="co-err" id="coErr" role="alert"></p>
@@ -498,8 +504,9 @@
       <div class="co-step" data-co="1">
         <div class="paid"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h2><span id="doneName">Princess</span> is on the way</h2>
-        <p>Receipt sent to <b id="doneEmail">you</b>. Your 3D preview arrives in about 5 days, and we start making her once you approve it.</p>
-        <p class="note big">see you in six weeks</p>
+        <p>Receipt sent to <b id="doneEmail">you</b>. <span id="donePaid">Paid in full.</span></p>
+        <ol class="done-steps" id="doneSteps"></ol>
+        <p class="fine">Changed your mind before the preview is approved? Reply to the receipt for a full refund.</p>
         <button type="button" class="btn wide" id="doneBtn">Back to the site</button>
       </div>
     </div>
