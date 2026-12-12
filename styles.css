@@ -997,5 +997,3 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
 .phone.real .sicons svg:nth-child(2){width:4.2cqw}
 .phone.real .sicons svg:nth-child(3){width:7cqw}
 .phone.real .chat-head img{object-position:50% 50%;background:#2A2B2E}
-/* black phone on a black page: a thin light edge and a warm glow keep its outline */
-.phone.real{filter:drop-shadow(0 0 .6px rgba(255,255,255,.6)) drop-shadow(0 0 1.5px rgba(255,255,255,.14)) drop-shadow(0 0 42px rgba(255,106,26,.2)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
