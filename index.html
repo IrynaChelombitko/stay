@@ -167,18 +167,16 @@
 </section>
 
 <section class="grow section" id="grow">
-  <div class="grow-head">
-    <div><h2>She grows with you</h2><p>She keeps learning from you, on the companion itself.</p></div>
-    <div class="grow-nav"><button type="button" data-grow="-1" aria-label="Earlier"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-grow="1" aria-label="Later"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <figure class="grow-media"><video id="growVid" muted loop playsinline preload="none" poster="img/grow-4.webp" aria-label="Princess on her dock"></video><span class="grow-when" id="growWhen">Month 3</span></figure>
+  <div class="grow-head"><h2>She grows with you</h2><p>She keeps learning from you, on the companion itself.</p></div>
+  <div class="grow-mid" aria-live="polite">
+    <div class="grow-say"><img src="img/avatar-princess.webp" alt="" width="36" height="36" loading="lazy"><span id="growQuote">Mira's home. She always drops crumbs.</span></div>
+    <div class="grow-card">
+      <div class="gc-top"><div><h3 id="growTitle">Everyone at home</h3><p id="growText">Knows each person by voice</p></div><p class="gc-stat"><b id="growNum">2</b><span id="growUnit">people</span></p></div>
+      <dl class="gc-rows" id="growRows"></dl>
+    </div>
   </div>
-  <ol class="grows" tabindex="0" aria-label="What she learns, scroll sideways">
-    <li style="--k:0.08"><span class="when">Day 1</span><b class="big">Her name</b><span>Turns to her name and learns your voice.</span><q>That's me. Princess.</q><i class="bar"></i></li>
-    <li style="--k:0.2"><span class="when">Week 1</span><b class="big">Your routine</b><span>Knows when you leave and come back.</span><q>7:00. Breakfast?</q><i class="bar"></i></li>
-    <li style="--k:0.38"><span class="when">Month 1</span><b class="big">300 words</b><span>Hears your words and your tone.</span><q>Long day? I'll just sit here.</q><i class="bar"></i></li>
-    <li style="--k:0.56"><span class="when">Month 3</span><b class="big">Everyone at home</b><span>Knows each person by voice and what they like.</span><q>Mira's home. She always drops crumbs.</q><i class="bar"></i></li>
-    <li style="--k:0.76"><span class="when">Month 6</span><b class="big">Tricks you teach</b><span>A new command in about three tries.</span><q>Paw? Paw. Now a treat.</q><i class="bar"></i></li>
-    <li style="--k:1"><span class="when">Year 1</span><b class="big">A year together</b><span>Remembers walks, birthdays and the day she arrived.</span><q>A year ago today you gave me my first biscuit.</q><i class="bar"></i></li>
-  </ol>
+  <div class="grow-ruler" id="growRuler" role="group" aria-label="Her first year"><i class="gr-fill"></i></div>
 </section>
 
 <section class="companions section" id="companions">

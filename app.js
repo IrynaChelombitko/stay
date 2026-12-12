@@ -267,7 +267,54 @@
     $('#composeIn').value = '';
     talk(v);
   });
-  $$('[data-grow]').forEach(b => b.addEventListener('click', () => { const g = $('.grows'); g.scrollBy({ left: +b.dataset.grow * (g.querySelector('li').offsetWidth + 14), behavior: 'smooth' }); }));
+  /* she grows with you: six stages on a ruler */
+  (() => {
+    const G = [
+      { when: 'Day 1', short: 'D1', title: 'Her name', text: 'Turns when you call her', quote: "That's me. Princess.", num: '1', unit: 'voice', rows: [['Voice she knows', 'Yours'], ['First word', 'Her name'], ['Favourite place', 'The dock']] },
+      { when: 'Week 1', short: 'W1', title: 'Your routine', text: 'Knows when you leave and come back', quote: '7:00. Breakfast?', num: '3', unit: 'times of day', rows: [['You wake up', '7:00'], ['You leave', '8:30'], ['You are home', '18:00']] },
+      { when: 'Month 1', short: 'M1', title: 'Your words', text: 'Hears your words and your tone', quote: "Long day? I'll just sit here.", num: '300', unit: 'words', rows: [['She likes most', 'Dinner'], ['She ignores', 'Bath'], ['Your tone', 'Knows a long day']] },
+      { when: 'Month 3', short: 'M3', title: 'Everyone at home', text: 'Knows each person by voice', quote: "Mira's home. She always drops crumbs.", num: '2', unit: 'people', rows: [['You', 'Voice, steps, keys'], ['Mira', 'Always drops crumbs'], ['Guests', 'Asks who it is']] },
+      { when: 'Month 6', short: 'M6', title: 'Tricks you teach', text: 'A new command in about three tries', quote: 'Paw? Paw. Now a treat.', num: '3', unit: 'tricks', rows: [['Paw', '3 tries'], ['Spin', '2 tries'], ['Find the remote', '4 tries']] },
+      { when: 'Year 1', short: 'Y1', title: 'A year together', text: 'Remembers what you did together', quote: 'A year ago today you gave me my first biscuit.', num: '365', unit: 'days', rows: [['The day she arrived', 'Remembered'], ['Birthdays', 'Yours and hers'], ['Walks', 'Every route']] }
+    ];
+    const ruler = $('#growRuler'), vid = $('#growVid');
+    if (!ruler) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = -1, seen = false;
+    G.forEach((g, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = `<span><span class="long">${g.when}</span><span class="short" aria-hidden="true">${g.short}</span></span>`;
+      b.addEventListener('click', () => show(i));
+      ruler.appendChild(b);
+    });
+    const btns = $$('button', ruler);
+    function place() {
+      const r = ruler.getBoundingClientRect(), b = btns[cur].getBoundingClientRect();
+      const x = cur === 0 ? b.left + 4 : cur === G.length - 1 ? b.right - 7 : b.left + b.width / 2;
+      if (r.width) ruler.style.setProperty('--p', Math.max(0, Math.min(1, (x - r.left) / r.width)));
+    }
+    addEventListener('resize', place);
+    function show(i) {
+      if (i === cur) return;
+      cur = i; const g = G[i];
+      btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      place();
+      $('#growWhen').textContent = g.when;
+      $('#growTitle').textContent = g.title; $('#growText').textContent = g.text;
+      $('#growNum').textContent = g.num; $('#growUnit').textContent = g.unit;
+      $('#growRows').innerHTML = g.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+      const q = $('#growQuote'); q.textContent = g.quote; q.classList.remove('say'); void q.offsetWidth; q.classList.add('say');
+      vid.poster = `img/grow-${i + 1}.webp`;
+      if (seen && !still) { vid.src = `img/grow-${i + 1}.mp4`; vid.play().catch(() => {}); }
+    }
+    show(3);
+    new IntersectionObserver(es => es.forEach(e => {
+      if (still) return;
+      if (e.isIntersecting) { if (!seen) { seen = true; vid.src = `img/grow-${cur + 1}.mp4`; } vid.play().catch(() => {}); }
+      else vid.pause();
+    }), { threshold: .25 }).observe(vid);
+  })();
 
   /* look */
   const sw = (list, key, el) => {
