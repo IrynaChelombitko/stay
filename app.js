@@ -718,8 +718,7 @@
     $('#pBreed').textContent = st.path === 'photos' ? 'From photos' : b.name;
     $('#pCoat').textContent = coat.name;
     $('#pSize').textContent = size.label;
-    const clean = s => s.toUpperCase().replace(/[^A-Z]+/g, '<');
-    $('#pMrz').textContent = ('STAY<<' + clean(st.name) + '<<' + clean(st.path === 'photos' ? 'custom' : b.name) + '<<<<<<<<<<<<').slice(0, 38);
+    $('#pChar').textContent = [word(st.energy, 'Calm', 'Easygoing', 'Playful'), word(st.chat, 'quiet', 'chatty at times', 'talkative'), word(st.cuddle, 'independent', 'likes company', 'lap dog'), word(st.appetite, 'eats politely', 'likes a snack', 'always hungry')].join(', ');
     $('#adoptName').textContent = st.name;
     const p = price();
     $('#livePrice').textContent = money(p);

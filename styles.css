@@ -1098,3 +1098,5 @@ html{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.cart-btn.full .cart-ico{animation:none}}
 /* the selected dot sits on the floor line, not under it */
 .pal[aria-pressed="true"] .tag{z-index:4}
+
+.passport .pchar{grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
