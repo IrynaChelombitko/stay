@@ -232,9 +232,9 @@
     food: ['Dinner?', 'Yes. Now. I\'ll be by the bowl, looking tragic.'],
     new: ['What\'s new?', 'I learned a new word today: cheese. Want to hear me say it?']
   };
-  const chat = $('#chat');
+  const chat = $('#chatLog');
   const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); return d; };
-  const WAVE = $('#chat .wave') ? $('#chat .wave').outerHTML : '';
+  const WAVE = $('#chatLog .wave') ? $('#chatLog .wave').outerHTML : '';
   const REPLIES = [
     [/walk|outside|park|leash|прогул/i, 'Walk? Only if we pass the bakery.', 1],
     [/food|eat|treat|dinner|lunch|hungry|snack|cheese|їсти|корм|їжа/i, 'What are you eating? I need some too. Just one bite.', 1],
@@ -304,7 +304,7 @@
       { when: 'Month 6', short: 'M6', title: 'Tricks you teach', text: 'Your own commands, learned in about three tries', quote: 'Paw? Paw. Now a treat.', num: '3', unit: 'commands', rows: [['Paw', 'Gives a paw'], ['Movie night', 'Phone on silent'], ['Good night', 'Sets the alarm']] },
       { when: 'Year 1', short: 'Y1', title: 'A year together', text: 'Remembers what you did together and reminds you', quote: 'One year. You said my name 4,000 times.', num: '365', unit: 'days', rows: [['A year ago', 'Tells you the day'], ['Birthdays', 'A week ahead'], ['Walks', 'Every route']] }
     ];
-    const ALT = ['sitting quietly on her glowing dock', 'doing a morning stretch on her dock', 'lying down with her chin on her paws', 'standing up, tail raised, greeting someone', 'giving a paw', 'wearing a small gold crown under falling confetti'];
+    const ALT = ['sitting quietly on her glowing dock', 'doing a morning stretch on her dock', 'lying down with her chin on her paws', 'standing up, tail raised, greeting someone at the door', 'giving a paw', 'wearing a small gold crown under falling confetti'];
     const ruler = $('#growRuler'), img = $('#growImg');
     if (!ruler) return;
     let cur = -1;

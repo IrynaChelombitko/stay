@@ -1075,3 +1075,11 @@ html{overflow-x:clip}
 .modes button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mode-note{margin:0;color:var(--muted);font-size:15px;max-width:420px;min-height:3em}
 @media (max-width:420px){.modes{display:flex;align-self:stretch}.modes button{flex:1;min-width:0}}
+@media (min-width:900px){
+  .rev-head>div:first-child{display:flex;align-items:flex-end;gap:12px 36px;flex-wrap:wrap}
+  .rev-head .rating{margin:0 0 4px}
+}
+@media (min-width:900px){
+  .rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+  .rev-head .grow-nav{margin:0 0 2px}
+}
