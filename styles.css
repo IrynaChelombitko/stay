@@ -947,3 +947,6 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
   .mk-dots{left:34px;right:34px}
   .mk-dots button{padding:6px 8px;font-size:11px}
 }
+@media (max-width:700px){#stepper li button{min-height:40px}}
+.foot nav a{display:inline-block;padding:11px 0}
+.pet-wrap{height:92%}

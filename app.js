@@ -92,7 +92,7 @@
   (function sky() {
     const cv = $('#sky');
     const v = $('#heroVideo');
-    if (v) { v.src = 'img/princess-hero.mp4'; v.addEventListener('canplay', () => { v.classList.add('ready'); v.play().catch(() => {}); }, { once: true }); v.addEventListener('error', () => v.remove()); }
+    if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) v.remove(); else if (v) { v.src = 'img/princess-hero.mp4'; v.addEventListener('canplay', () => { v.classList.add('ready'); v.play().catch(() => {}); }, { once: true }); v.addEventListener('error', () => v.remove()); }
     if (!cv) { const n = $('[data-count]'); if (n) { const to = +n.dataset.count; setTimeout(() => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, 900); } return; }
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
@@ -424,7 +424,8 @@
     const T = new Uint8Array(n), span = Math.max(10, hi - lo);
     for (let i = 0; i < n; i++) T[i] = Math.max(0, Math.min(255, (L[i] - lo) / span * 255));
     const eR = range(L, eyeW, n, 38, 200), nR = range(L, noseW, n, 0, 200);
-    const view = document.createElement('canvas'); view.width = W; view.height = H;
+    const mx = Math.round(W * 0.14), my = Math.round(H * 0.1);
+    const view = document.createElement('canvas'); view.width = W + 2 * mx; view.height = H + my;
     /* CIE Lab of every pixel, a soft base layer and the fur detail on top of it */
     const LL = new Float32Array(n), AA = new Float32Array(n), BB = new Float32Array(n);
     for (let i = 0; i < n; i++) {
@@ -435,7 +436,7 @@
     const Bl = blur(LL, W, H, 6);
     const hb = new Float64Array(1024); let am = 0, bm = 0, cnt = 0;
     for (let i = 0; i < n; i++) if (d[i * 4 + 3] > 200 && keep[i] < 40 && !eyeW[i] && !noseW[i]) { hb[Math.max(0, Math.min(1023, Bl[i] / 100 * 1023 | 0))]++; am += AA[i]; bm += BB[i]; cnt++; }
-    return { W, H, d, L, T, keep, eyeW, noseW, cv, cx, lm, eR, nR, out: cx.createImageData(W, H), view, LL, AA, BB, Bl, hb, am: am / cnt, bm: bm / cnt, cnt };
+    return { W, H, d, L, T, keep, eyeW, noseW, cv, cx, lm, eR, nR, out: cx.createImageData(W, H), view, mx, my, LL, AA, BB, Bl, hb, am: am / cnt, bm: bm / cnt, cnt };
   }
   function recolour(p, coat, eye, nose) {
     const { W, H, d, T, L, keep, eyeW, noseW, out, eR, nR } = p, o = out.data, n = W * H;
@@ -500,21 +501,22 @@
     return [cx, cy, Math.max(...pts.map(x => Math.hypot(x[0] - cx, x[1] - cy))) + Math.max(...lm.e.map(e => e[2])) * 1.7];
   }
   function compose(p, scale, ctx) {
-    ctx.clearRect(0, 0, p.W, p.H);
-    ctx.drawImage(p.cv, 0, 0);
+    const { mx, my } = p, VW = p.W + 2 * mx, VH = p.H + my;
+    ctx.clearRect(0, 0, VW, VH);
+    ctx.drawImage(p.cv, mx, my);
     if (scale < 1.01 || !p.lm.ears) return;
     const f = faceCircle(p.lm);
     p.lm.ears.forEach(([cx, cy, r, px, py]) => {
       const c = p.view.getContext('2d');
-      c.clearRect(0, 0, p.W, p.H);
-      c.save(); c.translate(px, py); c.scale(scale, scale); c.translate(-px, -py); c.drawImage(p.cv, 0, 0); c.restore();
-      const ex = px + (cx - px) * scale, ey = py + (cy - py) * scale, er = r * scale * 1.06;
+      c.clearRect(0, 0, VW, VH);
+      c.save(); c.translate(mx + px, my + py); c.scale(scale, scale); c.translate(-px, -py); c.drawImage(p.cv, 0, 0); c.restore();
+      const ex = mx + px + (cx - px) * scale, ey = my + py + (cy - py) * scale, er = r * scale * 1.06;
       c.globalCompositeOperation = 'destination-in';
       let gr = c.createRadialGradient(ex, ey, er * 0.72, ex, ey, er); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = gr; c.fillRect(0, 0, p.W, p.H);
+      c.fillStyle = gr; c.fillRect(0, 0, VW, VH);
       c.globalCompositeOperation = 'destination-out';
-      gr = c.createRadialGradient(f[0], f[1], f[2] * 0.82, f[0], f[1], f[2]); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = gr; c.fillRect(0, 0, p.W, p.H);
+      gr = c.createRadialGradient(mx + f[0], my + f[1], f[2] * 0.82, mx + f[0], my + f[1], f[2]); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = gr; c.fillRect(0, 0, VW, VH);
       c.globalCompositeOperation = 'source-over';
       ctx.drawImage(p.view, 0, 0);
     });
@@ -531,7 +533,7 @@
       const cur = breed(), now = st.path === 'photos' ? 'img/princess-cut.webp' : (cur.img || 'img/princess-cut.webp');
       if (now !== src) return;
       const coat = COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
-      if (canvas.width !== p.W) { canvas.width = p.W; canvas.height = p.H; }
+      if (canvas.width !== p.W + 2 * p.mx) { canvas.width = p.W + 2 * p.mx; canvas.height = p.H + p.my; }
       const ck = [st.coat, st.eye, st.nose].join('|');
       if (p.last !== ck) { recolour(p, coat, eye, nose); p.last = ck; }
       compose(p, 1 + st.ears / 100 * 0.33, cctx);
@@ -549,12 +551,12 @@
   function flash(what) {
     const lens = $('#lens'), p = P[canvas.dataset.src], stage = $('#stage');
     if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches && what === 'size') return;
-    const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = cr.width / p.W;
+    const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = cr.width / canvas.width, ox = p.mx, oy = p.my;
     let spots = [];
     if (what === 'eye') spots = p.lm.e.map(([x, y, r]) => [x, y, r * 1.9]);
     else if (what === 'nose' && p.lm.n) spots = [[p.lm.n[0], p.lm.n[1], Math.max(p.lm.n[2], p.lm.n[3]) * 1.6]];
     else if (what === 'ears' && p.lm.ears) { const s = 1 + st.ears / 100 * 0.33; spots = p.lm.ears.map(([cx, cy, r, px, py]) => [px + (cx - px) * s, py + (cy - py) * s, r * s * 1.05]); }
-    lens.innerHTML = spots.map(([x, y, r]) => `<i style="left:${cr.left - sr.left + x * k}px;top:${cr.top - sr.top + y * k}px;width:${r * 2 * k}px;height:${r * 2 * k}px"></i>`).join('');
+    lens.innerHTML = spots.map(([x, y, r]) => `<i style="left:${cr.left - sr.left + (x + ox) * k}px;top:${cr.top - sr.top + (y + oy) * k}px;width:${r * 2 * k}px;height:${r * 2 * k}px"></i>`).join('');
     lens.classList.remove('on'); void lens.offsetWidth; lens.classList.add('on');
     clearTimeout(lensT); lensT = setTimeout(() => lens.classList.remove('on'), 1400);
   }
