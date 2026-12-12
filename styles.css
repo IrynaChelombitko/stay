@@ -1250,3 +1250,9 @@ html{overflow-x:clip}
 .ask-lead .linkish{display:inline;padding:0;color:var(--ink);font-size:15px}
 #askForm input.filled,#askForm textarea.filled{animation:askfilled .9s ease-out}
 @keyframes askfilled{0%{background:rgba(255,106,26,.28)}100%{background:var(--bg)}}
+/* selects: own chevron with room for it, so it is never clipped */
+#coForm select,#askForm select{appearance:none;-webkit-appearance:none;padding:0 34px 0 12px;background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;text-overflow:ellipsis}
+#coForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317181B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#askForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F2F1EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.phone-in{grid-template-columns:124px minmax(0,1fr)}
+.ask-build #askAbout{padding:0 34px 0 10px}
