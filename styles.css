@@ -1296,3 +1296,37 @@ html{overflow-x:clip}
   .quick button::after,.compose button::after,.msg .play::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
   .msg .play::after{left:-8px;right:-8px;top:-8px;bottom:-8px}
 }
+
+/* phone and tablet menu: a soft sheet under the header */
+.nav-more{display:none}
+@media (max-width:960px){
+  .nav{display:flex;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;top:100%;height:calc(100dvh - 100%);min-height:420px;padding:6px clamp(20px,4vw,48px) 28px;background:#09090A;border-bottom:0;overflow-y:auto;transition:opacity .24s ease,transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s linear .32s}
+  .nav.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .24s ease,transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .nav > a{padding:20px 0;border-top:0;border-bottom:1px solid var(--line);font-family:'Archivo',system-ui,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(24px,6.4vw,30px);letter-spacing:.01em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.7,.2,1)}
+  .nav.open > a{opacity:1;transform:none}
+  .nav.open > a:nth-child(1){transition-delay:.05s}
+  .nav.open > a:nth-child(2){transition-delay:.09s}
+  .nav.open > a:nth-child(3){transition-delay:.13s}
+  .nav.open > a:nth-child(4){transition-delay:.17s}
+  .nav-more{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:28px;opacity:0;transition:opacity .3s ease .2s}
+  .nav.open .nav-more{opacity:1}
+  .nav-more .btn{width:100%;min-height:54px}
+  .menu-btn span{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  html.menu-open{overflow:hidden}
+}
+@media (max-width:960px) and (prefers-reduced-motion:reduce){
+  .nav,.nav > a,.nav-more,.menu-btn span{transition:none;transform:none}
+}
+
+/* Questions: one quiet line with two links instead of a boxed card */
+.faq-more{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.5;max-width:340px}
+.faq-more .linkish{display:inline;padding:0;font-size:inherit;color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.faq-more .linkish:hover{color:var(--mark)}
+@media (max-width:600px){
+  .faq-more{max-width:none}
+  .faq-more .linkish{display:inline;padding:12px 0}
+  .faq{gap:0}
+  .faq .section-head{margin-bottom:22px}
+}

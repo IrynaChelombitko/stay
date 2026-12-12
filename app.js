@@ -46,20 +46,20 @@
   ];
   /* where eyes, nose and ears sit in each cut-out: [x, y, r] in source pixels */
   const LM = {
-    'img/princess-cut.webp': { e: [[145, 186, 24], [328, 206, 24]], n: [195, 285, 45, 33], ears: [[90, 90, 85, 175, 75], [470, 120, 95, 395, 80]], white: 1 },
-    'img/shepherd-cut.webp': { e: [[113, 228, 13], [207, 238, 15]], n: [100, 305, 28, 20], ears: [[125, 100, 60, 125, 160], [300, 110, 70, 290, 180]] },
-    'img/labrador-cut.webp': { e: [[127, 135, 16], [278, 143, 17]], n: [163, 215, 38, 25], ears: [[55, 150, 85, 95, 80], [410, 160, 90, 360, 85]] },
-    'img/companion-cut.webp': { e: [[160, 185, 29], [375, 222, 33]], n: [220, 310, 50, 38], ears: [[65, 240, 130, 110, 110], [535, 260, 160, 450, 100]], white: 1 },
-    'img/corgi-cut.webp': { e: [[130, 262, 23], [292, 278, 30]], n: [164, 355, 40, 30], ears: [[85, 110, 100, 130, 200], [430, 140, 110, 370, 220]], white: [100, 0.42] },
-    'img/frenchie-cut.webp': { e: [[88, 252, 16], [235, 268, 20]], n: [125, 290, 30, 18], ears: [[110, 120, 95, 130, 200], [370, 160, 110, 300, 230]] },
-    'img/dachshund-cut.webp': { e: [[176, 175, 28], [369, 200, 30]], n: [216, 305, 42, 30], ears: [[85, 210, 150, 140, 80], [540, 240, 170, 460, 90]] },
-    'img/yorkie-cut.webp': { e: [[420, 255, 18], [558, 243, 16]], n: [530, 315, 30, 20], ears: [[290, 120, 75, 320, 190], [585, 105, 70, 560, 170]] },
-    'img/mainecoon-cut.webp': { e: [[461, 212, 17], [554, 210, 17]], n: [519, 262, 18, 12], ears: [[400, 110, 75, 420, 170], [600, 100, 70, 585, 165]] },
-    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [160, 293, 22, 15], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: [100, 0.42] },
-    'img/british-cut.webp': { e: [[194, 197, 22], [323, 197, 24]], n: [238, 240, 18, 12], ears: [[175, 80, 55, 195, 120], [440, 90, 58, 415, 130]] },
-    'img/tabby-cut.webp': { e: [[97, 255, 30], [268, 265, 32]], n: [158, 335, 30, 18], ears: [[70, 90, 80, 110, 160], [380, 110, 90, 340, 190]] },
-    'img/siamese-cut.webp': { e: [[513, 205, 18], [611, 198, 16]], n: [588, 248, 16, 11], ears: [[420, 120, 80, 450, 190], [615, 100, 70, 600, 170]] },
-    'img/sphynx-cut.webp': { e: [[322, 255, 26], [438, 240, 18]], n: [390, 300, 15, 10], ears: [[205, 150, 95, 250, 230], [440, 110, 90, 420, 200]] }
+    'img/princess-cut.webp': { e: [[145, 186, 24], [328, 206, 24]], n: [193, 289, 45, 36], np: [[159,258],[186,253],[215,256],[233,269],[238,290],[226,308],[202,323],[182,326],[161,314],[149,296],[148,276]], ears: [[90, 90, 85, 175, 75], [470, 120, 95, 395, 80]], white: 1 },
+    'img/shepherd-cut.webp': { e: [[113, 228, 13], [207, 238, 15]], n: [106, 307, 30, 24], np: [[86,287],[103,283],[120,285],[132,294],[136,306],[131,319],[117,329],[100,331],[86,325],[78,312],[76,298]], ears: [[125, 100, 60, 125, 160], [300, 110, 70, 290, 180]] },
+    'img/labrador-cut.webp': { e: [[127, 135, 16], [278, 143, 17]], n: [162, 222, 39, 33], np: [[136,192],[159,189],[182,191],[199,204],[201,221],[192,236],[171,247],[159,255],[148,247],[129,234],[123,217],[125,202]], ears: [[55, 150, 85, 95, 80], [410, 160, 90, 360, 85]] },
+    'img/companion-cut.webp': { e: [[160, 185, 29], [375, 222, 33]], n: [219, 310, 51, 44], np: [[185,272],[220,266],[250,271],[268,288],[271,310],[262,332],[238,350],[218,354],[195,345],[172,328],[168,302],[172,282]], ears: [[65, 240, 130, 110, 110], [535, 260, 160, 450, 100]], white: 1 },
+    'img/corgi-cut.webp': { e: [[130, 262, 23], [292, 278, 30]], n: [165, 358, 41, 35], np: [[138,327],[164,323],[190,326],[204,339],[206,357],[200,375],[180,389],[164,394],[148,387],[130,373],[124,353],[127,335]], ears: [[85, 110, 100, 130, 200], [430, 140, 110, 370, 220]], white: [100, 0.42] },
+    'img/frenchie-cut.webp': { e: [[88, 252, 16], [235, 268, 20]], n: [127, 292, 27, 20], np: [[110,274],[126,272],[143,275],[154,284],[154,296],[146,306],[130,312],[114,311],[102,302],[100,288],[102,280]], ears: [[110, 120, 95, 130, 200], [370, 160, 110, 300, 230]] },
+    'img/dachshund-cut.webp': { e: [[176, 175, 28], [369, 200, 30]], n: [222, 306, 48, 41], np: [[191,271],[220,265],[250,269],[266,284],[271,303],[262,322],[241,339],[216,347],[195,339],[178,320],[174,297],[179,280]], ears: [[85, 210, 150, 140, 80], [540, 240, 170, 460, 90]] },
+    'img/yorkie-cut.webp': { e: [[420, 255, 18], [558, 243, 16]], n: [531, 320, 31, 23], np: [[512,300],[533,297],[552,300],[562,310],[560,326],[550,339],[532,344],[515,339],[502,327],[500,314],[504,304]], ears: [[290, 120, 75, 320, 190], [585, 105, 70, 560, 170]] },
+    'img/mainecoon-cut.webp': { e: [[461, 212, 17], [554, 210, 17]], n: [519, 264, 15, 11], np: [[504,256],[510,253],[528,253],[535,256],[533,262],[527,266],[524,274],[520,276],[517,274],[513,266],[506,262]], ears: [[400, 110, 75, 420, 170], [600, 100, 70, 585, 165]] },
+    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [161, 302, 22, 18], np: [[139,290],[145,285],[158,284],[171,285],[183,291],[184,300],[175,306],[170,313],[164,320],[158,319],[154,312],[151,304],[142,300]], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: [100, 0.42] },
+    'img/british-cut.webp': { e: [[194, 197, 22], [323, 197, 24]], n: [237, 245, 18, 14], np: [[219,234],[225,231],[249,231],[256,235],[254,240],[247,244],[242,255],[236,259],[231,255],[227,245],[220,240]], ears: [[175, 80, 55, 195, 120], [440, 90, 58, 415, 130]] },
+    'img/tabby-cut.webp': { e: [[97, 255, 30], [268, 265, 32]], n: [158, 342, 28, 21], np: [[130,326],[137,321],[176,322],[186,329],[184,340],[174,346],[168,359],[158,364],[149,359],[144,346],[132,338]], ears: [[70, 90, 80, 110, 160], [380, 110, 90, 340, 190]] },
+    'img/siamese-cut.webp': { e: [[513, 205, 18], [611, 198, 16]], n: [590, 251, 17, 11], np: [[573,243],[578,240],[602,240],[607,243],[605,248],[598,250],[594,259],[589,262],[585,259],[583,250],[574,248]], ears: [[420, 120, 80, 450, 190], [615, 100, 70, 600, 170]] },
+    'img/sphynx-cut.webp': { e: [[322, 255, 26], [438, 240, 18]], n: [405, 310, 19, 11], np: [[386,306],[398,300],[421,299],[424,306],[419,316],[410,319],[408,322],[402,317],[392,312]], ears: [[205, 150, 95, 250, 230], [440, 110, 90, 420, 200]] }
   };
   const SIZES = [
     { id: 'S', label: 'S, 20 cm', d: -100 },
@@ -82,11 +82,16 @@
 
   /* menu */
   const nav = $('#nav'), menuBtn = $('#menuBtn');
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', open);
-  });
-  $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#nav a, #nav button').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  matchMedia('(min-width:961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   /* hero: a slow star sky, the count of points read, a little parallax */
   (function sky() {
@@ -135,6 +140,8 @@
   const breed = () => BREEDS.find(b => b.id === st.breed);
   let kind = 'dog', picked = null;
   const lineup = $('.lineup');
+  /* the size closest to the real animal; every breed is still made in all three */
+  const fit = b => b.h >= 31 ? 'L' : b.h >= 22 ? 'M' : 'S';
   const layoutLineup = () => {
     const pals = $$('#breedCards .pal');
     if (!pals.length) return;
@@ -169,7 +176,7 @@
     const b = BREEDS.find(x => x.id === id);
     $$('#breedCards .pal').forEach(el => el.setAttribute('aria-pressed', el.dataset.breed === id));
     $('#pkName').textContent = b.name;
-    $('#pkMeta').textContent = `${b.note}. ${b.h} cm tall, from ${money(BASE)}`;
+    { const sz = SIZES.find(x => x.id === fit(b)); $('#pkMeta').textContent = `${b.note}. Closest to life in ${sz.label}, ${money(BASE + sz.d)}`; }
     $('#pkSay').textContent = b.say;
     $('#pkTraits').innerHTML = [['Energy', b.t[0]], ['Chattiness', b.t[1]], ['Closeness', b.t[2]], ['Appetite', b.t[3]]].map(([l, v]) => `<div><dt>${l}</dt><dd><i style="width:${v}%"></i></dd></div>`).join('');
     $('#pkBuild').textContent = `Build from ${b.name}`;
@@ -188,7 +195,7 @@
     $('#breedCards').innerHTML = list.map(b => `
     <button type="button" class="pal" data-breed="${b.id}" aria-pressed="false">
       <img src="${b.img}" alt="" loading="lazy">
-      <span class="tag"><b class="hand">${b.name}</b><small>${b.h} cm</small></span>
+      <span class="tag"><b class="hand">${b.name}</b><small>Best in ${fit(b)}</small></span>
     </button>`).join('');
     $$('#breedCards .pal').forEach(el => el.addEventListener('click', () => { showPick(el.dataset.breed); usePick(); }));
     $$('[data-kind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.kind === kind));
@@ -351,7 +358,7 @@
   };
   sw(COATS, 'coat', '#coats'); sw(EYES, 'eye', '#eyes'); sw(NOSES, 'nose', '#noses');
   $('#sizes').innerHTML = SIZES.map(s => `<button type="button" data-size="${s.id}">${s.label}</button>`).join('');
-  $$('[data-size]').forEach(el => el.addEventListener('click', () => { st.size = el.dataset.size; render(); flash('size'); }));
+  $$('[data-size]').forEach(el => el.addEventListener('click', () => { st.size = el.dataset.size; sizeTouched = true; render(); flash('size'); }));
 
   /* extras */
   $('#extras').innerHTML = EXTRAS.map(x => `
@@ -361,15 +368,17 @@
 
   /* care plan: the same choice in the builder and in the plans section */
   function setPlan(id) { st.plan = id; render(); }
-  $$('[data-psize]').forEach(x => x.addEventListener('click', () => { st.size = x.dataset.psize; render(); }));
+  $$('[data-psize]').forEach(x => x.addEventListener('click', () => { st.size = x.dataset.psize; sizeTouched = true; render(); }));
   $$('[data-plan]').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.plan)));
   $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => setPlan(r.value)));
 
   /* path tabs */
   /* a new starting point is a step back: look and character start over, size, plan and a typed name stay */
   function resetLook() { st.coat = 'photo'; st.eye = 'photo'; st.nose = 'photo'; st.ears = 0; $('#ears').value = 0; lastTrait = null; }
+  let sizeTouched = false;
   function startFrom(b) {
     st.breed = b.id; [st.energy, st.chat, st.cuddle, st.appetite] = b.t;
+    if (!sizeTouched) st.size = fit(b);
     ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
     resetLook();
   }
@@ -407,18 +416,29 @@
     cuddle: ["(settles on the dock)", "(leans on your leg)", "(climbs into your lap)"],
     appetite: ["(sniffs the air, loses interest)", "(sits by the bowl)", "(stares at your plate without blinking)"]
   };
+  const CAT_SAYS = {
+    energy: ["Five more minutes. On the sofa. With you.", "One lap of the flat is plenty. Then a nap.", "Window at 7? The birds are due.", "Is that the string? The string!", "It's 3 a.m. somewhere. Zoomies. NOW."],
+    chat: ["(looks at you, blinks slowly)", "Hi.", "You're home. Good day?", "You're late. I counted. Tell me everything.", "And then the neighbour's dog looked at me. At ME. Anyway, how was work?"]
+  };
+  const CAT_DOES = {
+    energy: ["(stretches out and sighs)", "(hops to the windowsill and looks back)", "(runs the hallway twice)"],
+    cuddle: ["(settles on the dock)", "(rubs against your leg)", "(climbs into your lap)"]
+  };
+  /* the pet being built: photos are Princess, a breed can be a dog or a cat */
+  const isCat = () => st.path === 'breed' && (BREEDS.find(x => x.id === st.breed) || {}).kind === 'cat';
   function line() {
+    const cat = isCat(), says = cat ? { ...SAYS, ...CAT_SAYS } : SAYS, does = cat ? { ...DOES, ...CAT_DOES } : DOES;
     const { energy: e, chat: c, cuddle: k, appetite: a } = st;
     const lv = (v, n) => Math.min(n - 1, Math.floor(v / (100 / n)));
     if (lastTrait) {
-      if (lastTrait !== 'chat' && c < 15) return DOES[lastTrait][lv(st[lastTrait], 3)];
-      return SAYS[lastTrait][lv(st[lastTrait], 5)];
+      if (lastTrait !== 'chat' && c < 15) return does[lastTrait][lv(st[lastTrait], 3)];
+      return says[lastTrait][lv(st[lastTrait], 5)];
     }
-    if (c < 15) return '(wags once and settles back on the dock)';
+    if (c < 15) return cat ? '(blinks slowly and settles back on the dock)' : '(wags once and settles back on the dock)';
     if (a > 80 && e > 70) return 'Is that cheese? I heard cheese.';
     if (a > 80) return 'What are you eating? I need some too.';
-    if (e > 70 && c > 60) return 'Ball? Is that the ball? Ball!';
-    if (e > 70) return 'Walk? Now is good. Now is great.';
+    if (e > 70 && c > 60) return cat ? 'Is that the string? The string!' : 'Ball? Is that the ball? Ball!';
+    if (e > 70) return cat ? 'Zoomies? Now is good. Now is great.' : 'Walk? Now is good. Now is great.';
     if (k > 75 && c > 40) return 'Can I sit on your lap while you work?';
     if (k < 30) return "I'll be on the dock if you need me.";
     if (c > 75) return "You're late. I counted. Tell me everything.";
@@ -504,6 +524,25 @@
     return (coatCache[coat.id] = { A, B });
   }
   const soft = (y, lo = 1, hi = 97, k = 8) => y > hi - k ? hi - k + k * Math.tanh((y - hi + k) / k) : y < lo + k ? lo + k - k * Math.tanh((lo + k - y) / k) : y;
+  /* soft-edged polygon mask: the traced outline of a nose */
+  function poly(out, W, H, pts, feather) {
+    let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+    x0 = Math.max(0, x0 - feather - 1); y0 = Math.max(0, y0 - feather - 1); x1 = Math.min(W - 1, x1 + feather + 1); y1 = Math.min(H - 1, y1 + feather + 1);
+    const m = pts.length;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      let inside = false, best = 1e9;
+      for (let i = 0, j = m - 1; i < m; j = i++) {
+        const ax = pts[i][0], ay = pts[i][1], bx = pts[j][0], by = pts[j][1];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+        const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+        const ex = ax + dx * t - x, ey = ay + dy * t - y, dd = ex * ex + ey * ey;
+        if (dd < best) best = dd;
+      }
+      const sd = Math.sqrt(best) * (inside ? 1 : -1), w = Math.max(0, Math.min(1, 0.5 + sd / feather));
+      if (w > 0) out[y * W + x] = Math.max(out[y * W + x], w * 255 | 0);
+    }
+  }
   const P = {};
   function prep(src, im) {
     const W = im.naturalWidth, H = im.naturalHeight, n = W * H;
@@ -513,7 +552,7 @@
     const lm = LM[src] || (src.startsWith('img/coat-princess-') && LM['img/princess-cut.webp']) || { e: [], n: null };
     const eyeW = new Uint8Array(n), noseW = new Uint8Array(n);
     lm.e.forEach(([x, y, r]) => disc(eyeW, W, H, x, y, r * 1.1, r * 1.1, 0.3));
-    if (lm.n) disc(noseW, W, H, lm.n[0], lm.n[1], lm.n[2], lm.n[3], 0.35);
+    if (lm.np) poly(noseW, W, H, lm.np, 3); else if (lm.n) disc(noseW, W, H, lm.n[0], lm.n[1], lm.n[2], lm.n[3], 0.35);
     for (let i = 0; i < n; i++) {
       const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
       const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) | 0; L[i] = l;
@@ -706,7 +745,9 @@
     $('#sizeOut').textContent = size.label;
     $('#energyOut').textContent = word(st.energy, 'Sofa', 'Playful', 'Zoomies');
     $('#chatOut').textContent = word(st.chat, 'Quiet', 'Chatty', 'Talks back');
-    $('#cuddleOut').textContent = word(st.cuddle, 'Independent', 'Nearby', 'Lap dog');
+    const lap = isCat() ? 'Lap cat' : 'Lap dog';
+    $('#cuddleOut').textContent = word(st.cuddle, 'Independent', 'Nearby', lap); $('#cuddleEnd').textContent = lap;
+    { const vn = $('#extras [data-extra="voice"] ~ span small'); if (vn) vn.textContent = isCat() ? 'We learn her meow and purr from your videos' : 'We learn her bark and sighs from your videos'; }
     $('#appetiteOut').textContent = word(st.appetite, 'Polite', 'Peckish', 'Always hungry');
     const sc = st.size === 'S' ? 0.8 : st.size === 'L' ? 1.1 : 0.95;
     $('#petWrap').style.transform = `scale(${sc})`;
@@ -722,7 +763,7 @@
     $('#pBreed').textContent = st.path === 'photos' ? 'From photos' : b.name;
     $('#pCoat').textContent = coat.name;
     $('#pSize').textContent = size.label;
-    $('#pChar').textContent = [word(st.energy, 'Calm', 'Easygoing', 'Playful'), word(st.chat, 'quiet', 'chatty at times', 'talkative'), word(st.cuddle, 'independent', 'likes company', 'lap dog'), word(st.appetite, 'eats politely', 'likes a snack', 'always hungry')].join(', ');
+    $('#pChar').textContent = [word(st.energy, 'Calm', 'Easygoing', 'Playful'), word(st.chat, 'quiet', 'chatty at times', 'talkative'), word(st.cuddle, 'independent', 'likes company', isCat() ? 'lap cat' : 'lap dog'), word(st.appetite, 'eats politely', 'likes a snack', 'always hungry')].join(', ');
     $('#adoptName').textContent = st.name;
     const p = price();
     $('#livePrice').textContent = money(p);
