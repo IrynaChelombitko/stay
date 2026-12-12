@@ -950,8 +950,10 @@
       $$('#askForm .ferr').forEach(x => { x.textContent = ''; }); $$('#askForm [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
       if (!$('#askPhone').value && $('#coPhone').value) { $('#askPhone').value = $('#coPhone').value; $('#askCode').value = $('#coCode').value; }
       if (!$('#askEmail').value && $('#coEmail').value) $('#askEmail').value = $('#coEmail').value;
-      $('#askBuild').textContent = `${st.name}, size ${st.size}, ${money(price())}`;
-      $('#askImg').src = st.path === 'photos' ? 'img/princess-cut.webp' : breed().img;
+      const mine = `${st.name}, size ${st.size}, ${money(price())}`;
+      const grp = (label, kind) => `<optgroup label="${label}">${BREEDS.filter(x => x.kind === kind && !x.soon).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</optgroup>`;
+      $('#askAbout').innerHTML = `<option value="mine">My build: ${mine}</option><option value="none">Nothing specific, just a question</option>${grp('A dog breed', 'dog')}${grp('A cat breed', 'cat')}`;
+      about();
       const hr = new Date().getHours(), open = hr >= 9 && hr < 20;
       $('#askHours').classList.toggle('closed', !open);
       $('#askHours span').textContent = open ? 'Workshop is open, 9:00 to 20:00' : 'Workshop opens at 9:00, leave a request now';
@@ -960,6 +962,18 @@
       box.classList.add('open'); box.setAttribute('aria-hidden', false);
       setTimeout(() => $(kind() === 'call' ? '#askName' : '#askEmail').focus(), 50);
     }));
+    const aboutText = () => { const s = $('#askAbout'), v = s.value; return v === 'none' ? '' : v === 'mine' ? s.options[0].textContent.replace('My build: ', '') : `a ${s.options[s.selectedIndex].textContent} companion`; };
+    function about() {
+      const v = $('#askAbout').value, b = BREEDS.find(x => x.id === v);
+      $('#askCard').classList.toggle('none', v === 'none');
+      $('#askImg').src = v === 'mine' ? (st.path === 'photos' ? 'img/princess-cut.webp' : breed().img) : b ? b.img : 'img/princess-cut.webp';
+      $('#askAboutNote').textContent = v === 'none' ? 'Nothing is attached to your request' : v === 'mine' ? 'Sent along, so we see what you see' : 'We will have this breed in front of us';
+    }
+    $('#askAbout').addEventListener('change', about);
+    $('#askFill').addEventListener('click', () => {
+      [['askName', 'Olivia Reed'], ['askPhone', '555 010 0199'], ['askEmail', 'olivia.reed@example.com'], ['askNote', 'Are three phone photos enough, or do you need a video too?'], ['askMsg', 'Are three phone photos enough, or do you need a video too?']].forEach(([id, v], i) => setTimeout(() => { const f = $('#' + id); f.value = v; f.classList.remove('filled'); void f.offsetWidth; f.classList.add('filled'); if (f.hasAttribute('aria-invalid')) err(id, ''); }, i * 70));
+      $('#askCode').value = '+1';
+    });
     $$('input[name="askKind"]').forEach(r => r.addEventListener('change', sync));
     $$('.ask-when button').forEach(b => b.addEventListener('click', () => $$('.ask-when button').forEach(x => x.setAttribute('aria-checked', x === b))));
     const fmt = v => { const d = v.replace(/\D/g, '').slice(0, 12); return ($('#askCode').value === '+1' ? [d.slice(0, 3), d.slice(3, 6), d.slice(6)] : [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7)]).filter(Boolean).join(' '); };
@@ -977,10 +991,10 @@
       if (bad.length) return $('#' + bad[0]).focus();
       if (kind() === 'call') {
         $('#askDoneTitle').textContent = `We'll call you, ${v('askName').split(/\s+/)[0]}`;
-        $('#askDoneText').textContent = `Expect a call on ${$('#askCode').value} ${v('askPhone')} ${$('.ask-when [aria-checked="true"]').dataset.when}. Your build is saved, so you can pick it up where you left it.`;
+        $('#askDoneText').textContent = `Expect a call on ${$('#askCode').value} ${v('askPhone')} ${$('.ask-when [aria-checked="true"]').dataset.when}${aboutText() ? ', about ' + aboutText() : ''}. Your build is saved, so you can pick it up where you left it.`;
       } else {
-        $('#askDoneTitle').textContent = v('askMsg') ? 'Message sent' : 'Your build is on its way';
-        $('#askDoneText').textContent = v('askMsg') ? `We'll reply to ${v('askEmail')} within a day. Your build is attached: ${$('#askBuild').textContent}.` : `Sent to ${v('askEmail')}: ${$('#askBuild').textContent}. The link in the email brings you back to this build.`;
+        $('#askDoneTitle').textContent = 'Message sent';
+        $('#askDoneText').textContent = `We'll reply to ${v('askEmail')} within a day${aboutText() ? '. Attached: ' + aboutText() : ''}.`;
       }
       step(1); $('#askDone').focus();
     });

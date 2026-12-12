@@ -1240,3 +1240,13 @@ html{overflow-x:clip}
 /* the handwritten hint sits above the phone, on the dark background */
 .day-note{right:0!important;width:252px;text-align:center;bottom:calc(50% + 266px)!important;transform:rotate(-3deg)}
 @media (max-width:960px){.day-note{width:236px;bottom:calc(50% + 250px)!important}}
+
+/* what the request is about: changeable or removable */
+.ask-build{border-style:solid}
+.ask-build div{flex:1;gap:4px}
+.ask-build label{font-size:13px;color:var(--muted)}
+.ask-build #askAbout{min-height:40px;padding:0 8px;font-size:15px;font-weight:600}
+.ask-build.none img{display:none}
+.ask-lead .linkish{display:inline;padding:0;color:var(--ink);font-size:15px}
+#askForm input.filled,#askForm textarea.filled{animation:askfilled .9s ease-out}
+@keyframes askfilled{0%{background:rgba(255,106,26,.28)}100%{background:var(--bg)}}
