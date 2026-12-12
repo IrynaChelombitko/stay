@@ -190,23 +190,27 @@
       <img src="${b.img}" alt="" loading="lazy">
       <span class="tag"><b class="hand">${b.name}</b><small>${b.h} cm</small></span>
     </button>`).join('');
-    $$('#breedCards .pal').forEach(el => el.addEventListener('click', () => showPick(el.dataset.breed)));
+    $$('#breedCards .pal').forEach(el => el.addEventListener('click', () => { showPick(el.dataset.breed); usePick(); }));
     $$('[data-kind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.kind === kind));
     const first = { dog: 'pitbull', cat: 'ginger' }[kind];
     showPick(list.some(b => b.id === first) ? first : list[0].id);
   };
-  $('#pkBuild').addEventListener('click', () => {
+  /* a breed chosen here becomes the starting point everywhere: price, builder, summary */
+  const usePick = () => {
     const b = BREEDS.find(x => x.id === picked);
+    if (st.path === 'breed' && st.breed === b.id) return;
     startFrom(b);
-    bkind = b.kind; drawChips(); setPath('breed', true); go(0);
+    bkind = b.kind; drawChips(); setPath('breed', true);
+  };
+  $('#pkBuild').addEventListener('click', () => {
+    usePick(); go(0);
     $('#build').scrollIntoView({ behavior: 'smooth' });
   });
-  $$('[data-kind]').forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; drawLineup(); $('.lineup').scrollTo({ left: 0 }); }));
+  $$('[data-kind]').forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; drawLineup(); usePick(); $('.lineup').scrollTo({ left: 0 }); }));
   const stepBreed = d => {
     const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
     const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(picked) + d));
-    showPick(ids[i]);
-    const el = $(`#breedCards .pal[data-breed="${ids[i]}"]`);
+    showPick(ids[i]); usePick();
 
   };
   $$('[data-step-breed]').forEach(t => t.addEventListener('click', () => stepBreed(+t.dataset.stepBreed)));
