@@ -849,3 +849,21 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v);
 })();
+
+/* in-page links: scroll without writing the hash into the address, so a reload or a reopened link starts at the top */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id === 'home' || id === '' ? document.body : document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    if (el === document.body) window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    else el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    const f = el === document.body ? document.querySelector('main, h1') : el;
+    if (f) { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+  });
+})();
