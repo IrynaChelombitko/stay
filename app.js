@@ -404,7 +404,7 @@
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(im, 0, 0);
     const d = cx.getImageData(0, 0, W, H).data, L = new Uint8Array(n), keep = new Uint8Array(n), hist = new Uint32Array(256);
-    const lm = LM[src] || { e: [], n: null };
+    const lm = LM[src] || (src.startsWith('img/coat-princess-') && LM['img/princess-cut.webp']) || { e: [], n: null };
     const eyeW = new Uint8Array(n), noseW = new Uint8Array(n);
     lm.e.forEach(([x, y, r]) => disc(eyeW, W, H, x, y, r * 1.1, r * 1.1, 0.3));
     if (lm.n) disc(noseW, W, H, lm.n[0], lm.n[1], lm.n[2], lm.n[3], 0.35);
@@ -524,15 +524,21 @@
   const canvas = $('#petCanvas'), cctx = canvas.getContext('2d');
   let painted = '';
   const loading = {};
+  /* Princess has real photo variants for every coat; other breeds are recoloured */
+  const PHOTO_COATS = ['chocolate', 'red', 'fawn', 'cream', 'blue', 'ginger', 'white'], MISSING = new Set();
+  const srcFor = () => {
+    const base = st.path === 'photos' ? 'img/princess-cut.webp' : (breed().img || 'img/princess-cut.webp');
+    const v = `img/coat-princess-${st.coat}.webp`;
+    return base === 'img/princess-cut.webp' && PHOTO_COATS.includes(st.coat) && !MISSING.has(v) ? v : base;
+  };
   function paint() {
-    const b = breed(), src = st.path === 'photos' ? 'img/princess-cut.webp' : (b.img || 'img/princess-cut.webp');
+    const src = srcFor();
     const key = [src, st.coat, st.eye, st.nose, st.ears].join('|');
     if (key === painted) return;
     const go = () => {
       const p = P[src];
-      const cur = breed(), now = st.path === 'photos' ? 'img/princess-cut.webp' : (cur.img || 'img/princess-cut.webp');
-      if (now !== src) return;
-      const coat = COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
+      if (srcFor() !== src) return;
+      const coat = src.startsWith('img/coat-princess-') || (src === 'img/princess-cut.webp' && st.coat === 'black') ? COATS[0] : COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
       if (canvas.width !== p.W + 2 * p.mx) { canvas.width = p.W + 2 * p.mx; canvas.height = p.H + p.my; }
       const ck = [st.coat, st.eye, st.nose].join('|');
       if (p.last !== ck) { recolour(p, coat, eye, nose); p.last = ck; }
@@ -544,6 +550,7 @@
     loading[src] = 1;
     const im = new Image();
     im.onload = () => { P[src] = prep(src, im); delete loading[src]; go(); };
+    im.onerror = () => { delete loading[src]; MISSING.add(src); paint(); };
     im.src = src;
   }
   /* points at the part that just changed */
@@ -771,6 +778,34 @@
     const sc = $('.mk-scan'); sc.classList.remove('run'); void sc.offsetWidth; sc.classList.add('run');
     if (n < 1) stage.classList.remove('xray');
   }
+  /* part labels sit in the margins beside the image, joined to their dot by a line */
+  const hot = stage.querySelector('.mk-hot');
+  if (hot) {
+    stage.appendChild(hot);
+    const counts = [0, 0, 0, 0];
+    hot.querySelectorAll('.hs').forEach(h => { const l = +h.dataset.l; h.querySelector('i').dataset.n = ++counts[l]; h.insertAdjacentHTML('beforeend', '<s></s>'); });
+  }
+  const place = () => {
+    if (!hot) return;
+    const sr = stage.getBoundingClientRect(), lr = box.getBoundingClientRect(), ar = 647 / 900;
+    let iw = lr.width, ih = iw / ar; if (ih > lr.height) { ih = lr.height; iw = ih * ar; }
+    const ix = lr.left - sr.left + (lr.width - iw) / 2, iy = lr.top - sr.top + (lr.height - ih);
+    const compact = sr.width < 520, pad = 14;
+    hot.classList.toggle('compact', compact);
+    hot.querySelectorAll('.hs').forEach(h => {
+      const hx = parseFloat(h.style.getPropertyValue('--hx')), hy = parseFloat(h.style.getPropertyValue('--hy'));
+      const x = ix + iw * hx / 100, y = iy + ih * hy / 100;
+      h.style.left = x + 'px'; h.style.top = y + 'px';
+      if (compact) return;
+      const b = h.querySelector('b'), line = h.querySelector('s'), left = hx < 50;
+      const edge = left ? ix - 10 : ix + iw + 10;
+      b.style.maxWidth = Math.max(70, (left ? ix : sr.width - ix - iw) - pad - 14) + 'px';
+      if (left) { b.style.left = 'auto'; b.style.right = (x - edge) + 'px'; } else { b.style.right = 'auto'; b.style.left = (edge - x) + 'px'; }
+      line.style.width = Math.abs(edge - x) + 'px';
+      line.style.left = left ? (edge - x) + 'px' : '0px';
+    });
+  };
+  addEventListener('resize', place); new ResizeObserver(place).observe(stage); setTimeout(place, 50);
   set(0);
   const narrow = matchMedia('(max-width:900px)').matches;
   const tabs = $$('[data-goto]');

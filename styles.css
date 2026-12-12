@@ -950,3 +950,27 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
 @media (max-width:700px){#stepper li button{min-height:40px}}
 .foot nav a{display:inline-block;padding:11px 0}
 .pet-wrap{height:92%}
+
+/* part labels live in the margins, never over the image */
+.mk-stage .mk-layers{inset:7% 21% 11%}
+.mk-stage > .mk-hot{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mk-stage > .mk-hot .hs{position:absolute;left:0;top:0}
+.mk-stage > .mk-hot .hs b{top:-11px;white-space:normal;font-size:12px;line-height:1.2;padding:5px 9px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);width:max-content}
+.mk-stage > .mk-hot .hs s{position:absolute;top:0;height:1px;background:rgba(255,106,26,.75);text-decoration:none;display:block}
+.mk-stage > .mk-hot .hs i{z-index:1}
+.mk-stage > .mk-hot.compact .hs b,.mk-stage > .mk-hot.compact .hs s{display:none}
+.mk-stage > .mk-hot.compact .hs i::before{content:attr(data-n)}
+.mk-stage > .mk-hot .hs i{display:grid;place-items:center;font:700 9px/1 'Schibsted Grotesk',sans-serif;color:#0B0B0C}
+.mk-legend{display:none}
+@media (max-width:520px){
+  .mk-stage .mk-layers{inset:8% 8% 20%}
+  .mk-legend{display:flex;justify-content:center;gap:12px;position:absolute;left:0;right:0;bottom:13%;margin:0;font-size:11px;color:var(--muted);z-index:6}
+  .mk-legend span{display:none}
+  .mk-legend b{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--mark);color:#0B0B0C;font-size:9px;margin-right:5px}
+}
+@media (max-width:520px){
+  .mk-stage[data-layer="0"] .mk-legend span[data-l="0"],.mk-stage[data-layer="1"] .mk-legend span[data-l="1"],.mk-stage[data-layer="2"] .mk-legend span[data-l="2"],.mk-stage[data-layer="3"] .mk-legend span[data-l="3"]{display:flex;gap:12px}
+  .mk-legend em{font-style:normal;display:flex;align-items:center}
+}
+.mk-stage > .mk-hot .hs i::before{content:""}
+.mk-stage > .mk-hot.compact .hs i::before{content:attr(data-n)}
