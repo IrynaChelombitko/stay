@@ -997,3 +997,8 @@ header.top{background:rgba(11,11,12,.97)!important;-webkit-backdrop-filter:blur(
 .phone.real .sicons svg:nth-child(2){width:4.2cqw}
 .phone.real .sicons svg:nth-child(3){width:7cqw}
 .phone.real .chat-head img{object-position:50% 50%;background:#2A2B2E}
+
+/* logo: STAY with the eared mark as its full stop */
+.logo{display:inline-flex;align-items:center;color:#F2EFE9;line-height:0}
+.logo-svg{display:block;height:17px;width:auto;overflow:visible}
+.foot .logo-svg{height:15px}
