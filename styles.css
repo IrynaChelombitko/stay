@@ -1330,3 +1330,10 @@ html{overflow-x:clip}
   .faq{gap:0}
   .faq .section-head{margin-bottom:22px}
 }
+
+/* chat: back step, a brighter avatar, input lifted above the home bar */
+.chat-head{gap:9px;padding-left:8px}
+.chat-head .chat-back{display:grid;place-items:center;width:24px;height:36px;color:#17181B;flex:none;margin-right:-2px}
+.chat-head img{width:44px;height:44px;object-position:50% 50%;background:#FFB27E;box-shadow:0 0 0 2px #FAFAF8,0 0 0 3.5px #FF6A1A}
+.phone.real .homebar{margin-top:4.6cqw}
+@container (max-width:320px){.chat-head{gap:7px;padding-right:10px;padding-left:6px}.chat-head .chat-back{width:18px}.chat-head .chat-back svg{width:18px;height:18px}.phone.real .chat-head img{width:36px;height:36px;box-shadow:0 0 0 1.5px #FAFAF8,0 0 0 3px #FF6A1A}.chat-head span{white-space:nowrap}}
