@@ -5,6 +5,7 @@
 
   const BREEDS = [
     { id: 'shepherd', pet: 'Rex', ar: 0.713, face: 'L', t: [70, 40, 50, 60], kind: 'dog', name: 'German Shepherd', h: 35, say: 'Ready when you are.', note: 'Black and tan, tall ears', img: 'img/shepherd-cut.webp' },
+    { id: 'zhuk', pet: 'Zhuk', ar: 0.713, face: 'L', t: [55, 35, 80, 60], kind: 'dog', name: 'Mixed breed', h: 33, say: 'I heard your steps.', note: 'Black, upright ears, silver muzzle', img: 'img/zhuk-cut.webp' },
     { id: 'labrador', pet: 'Honey', ar: 0.856, face: 'L', t: [80, 60, 85, 95], kind: 'dog', name: 'Labrador', h: 31, say: 'Is that a stick?', note: 'Yellow, otter tail', img: 'img/labrador-cut.webp' },
     { id: 'pitbull', pet: 'Princess', ar: 0.732, face: 'L', t: [60, 40, 90, 100], kind: 'dog', name: 'Pit bull', h: 30, say: 'What are you eating?', note: 'Black, white chest patch', img: 'img/princess-cut.webp' },
     { id: 'beagle', pet: 'Biscuit', ar: 0.709, face: 'L', t: [75, 85, 60, 90], kind: 'dog', name: 'Beagle', h: 27, say: 'I smell toast.', note: 'Tricolour, floppy ears', img: 'img/companion-cut.webp' },
@@ -13,7 +14,7 @@
     { id: 'dachshund', pet: 'Frankie', ar: 0.852, face: 'L', t: [50, 60, 80, 85], kind: 'dog', name: 'Dachshund', h: 21, say: 'Blanket, please.', note: 'Black and tan, long body', img: 'img/dachshund-cut.webp' },
     { id: 'yorkie', pet: 'Bella', ar: 0.762, face: 'R', t: [70, 80, 70, 55], kind: 'dog', name: 'Yorkie', h: 16, say: 'Carry me.', note: 'Steel and tan, silky coat', img: 'img/yorkie-cut.webp' },
     { id: 'mainecoon', pet: 'Leo', ar: 0.768, face: 'R', t: [40, 50, 80, 60], kind: 'cat', name: 'Maine Coon', h: 32, say: 'I am the rug now.', note: 'Brown tabby, ear tufts', img: 'img/mainecoon-cut.webp' },
-    { id: 'ginger', pet: 'Yasha', ar: 0.78, face: 'L', t: [30, 30, 70, 75], kind: 'cat', name: 'Ginger cat', h: 26, say: 'Not now.', note: 'Ginger and white, green eyes', img: 'img/yasha-cut.webp' },
+    { id: 'ginger', pet: 'Yasha', ar: 0.779, face: 'L', t: [30, 30, 70, 75], kind: 'cat', name: 'Ginger cat', h: 26, say: 'Not now.', note: 'Ginger and white, freckled nose', img: 'img/yasha-cut.webp' },
     { id: 'british', pet: 'Olive', ar: 0.759, face: 'R', t: [20, 20, 50, 70], kind: 'cat', name: 'British Shorthair', h: 26, say: 'Dinner was at six.', note: 'Blue grey, copper eyes', img: 'img/british-cut.webp' },
     { id: 'tabby', pet: 'Pepper', ar: 0.719, face: 'L', t: [50, 40, 60, 60], kind: 'cat', name: 'Tabby cat', h: 24, say: 'Window, please.', note: 'Grey tabby, green eyes', img: 'img/tabby-cut.webp' },
     { id: 'siamese', pet: 'Miso', ar: 0.763, face: 'R', t: [60, 95, 70, 50], kind: 'cat', name: 'Siamese', h: 25, say: 'We need to talk.', note: 'Seal point, blue eyes', img: 'img/siamese-cut.webp' },
@@ -55,7 +56,8 @@
     'img/dachshund-cut.webp': { e: [[176, 175, 28], [369, 200, 30]], n: [222, 306, 48, 41], np: [[191,271],[220,265],[250,269],[266,284],[271,303],[262,322],[241,339],[216,347],[195,339],[178,320],[174,297],[179,280]], ears: [[85, 210, 150, 140, 80], [540, 240, 170, 460, 90]] },
     'img/yorkie-cut.webp': { e: [[420, 255, 18], [558, 243, 16]], n: [531, 320, 31, 23], np: [[512,300],[533,297],[552,300],[562,310],[560,326],[550,339],[532,344],[515,339],[502,327],[500,314],[504,304]], ears: [[290, 120, 75, 320, 190], [585, 105, 70, 560, 170]] },
     'img/mainecoon-cut.webp': { e: [[461, 212, 17], [554, 210, 17]], n: [519, 264, 15, 11], np: [[504,256],[510,253],[528,253],[535,256],[533,262],[527,266],[524,274],[520,276],[517,274],[513,266],[506,262]], ears: [[400, 110, 75, 420, 170], [600, 100, 70, 585, 165]] },
-    'img/yasha-cut.webp': { e: [[115, 220, 20], [247, 225, 22]], n: [161, 302, 22, 18], np: [[139,290],[145,285],[158,284],[171,285],[183,291],[184,300],[175,306],[170,313],[164,320],[158,319],[154,312],[151,304],[142,300]], ears: [[90, 90, 70, 120, 150], [345, 95, 72, 320, 160]], white: [100, 0.42] },
+    'img/yasha-cut.webp': { e: [[122, 225, 23], [253, 231, 25]], n: [171, 304, 23, 18], np: [[149,291],[156,286],[171,287],[186,288],[195,294],[192,301],[184,305],[178,317],[171,323],[165,318],[161,305],[151,300]], ears: [[87, 94, 83, 122, 150], [342, 109, 81, 308, 161]], white: [100, 0.42] },
+    'img/zhuk-cut.webp': { e: [[115, 220, 11], [215, 224, 14]], n: [102, 292, 28, 24], np: [[76,279],[86,270],[102,268],[120,273],[130,282],[129,295],[117,304],[109,313],[99,316],[89,310],[78,300],[74,290]], ears: [[131, 92, 89, 154, 157], [303, 113, 99, 277, 188]] },
     'img/british-cut.webp': { e: [[194, 197, 22], [323, 197, 24]], n: [237, 245, 18, 14], np: [[219,234],[225,231],[249,231],[256,235],[254,240],[247,244],[242,255],[236,259],[231,255],[227,245],[220,240]], ears: [[175, 80, 55, 195, 120], [440, 90, 58, 415, 130]] },
     'img/tabby-cut.webp': { e: [[97, 255, 30], [268, 265, 32]], n: [158, 342, 28, 21], np: [[130,326],[137,321],[176,322],[186,329],[184,340],[174,346],[168,359],[158,364],[149,359],[144,346],[132,338]], ears: [[70, 90, 80, 110, 160], [380, 110, 90, 340, 190]] },
     'img/siamese-cut.webp': { e: [[513, 205, 18], [611, 198, 16]], n: [590, 251, 17, 11], np: [[573,243],[578,240],[602,240],[607,243],[605,248],[598,250],[594,259],[589,262],[585,259],[583,250],[574,248]], ears: [[420, 120, 80, 450, 190], [615, 100, 70, 600, 170]] },
@@ -69,20 +71,27 @@
   const EXTRAS = [
     { id: 'dock', name: 'Charging dock', note: 'Felt bed with a light ring', p: 0, fixed: true },
     { id: 'brush', name: 'Grooming brush', note: 'Soft bristles, keeps the coat fluffy', p: 19 },
-    { id: 'voice', name: 'Her real voice', note: 'We learn her bark and sighs from your videos', p: 49 },
+    { id: 'voice', name: 'Your pet’s voice', note: 'Barks and sighs from your videos', p: 49 },
     { id: 'coat', name: 'Spare coat', note: 'Same markings, fitted by us', p: 89 },
-    { id: 'tag', name: 'Engraved tag', note: 'Her name and your phone number', p: 24 },
+    { id: 'tag', name: 'Engraved tag', note: 'Your pet’s name and your phone number', p: 24 },
     { id: 'bag', name: 'Travel bag', note: 'Soft carrier with a window', p: 59 }
   ];
-  const PLANS = { basic: { name: 'Basic', p: 'free for a year' }, care: { name: 'Care', p: '$9 a month' }, forever: { name: 'Forever', p: '$19 a month' } };
+  const PLANS = { basic: { name: 'Basic', p: 'free for a year', monthly: 0 }, care: { name: 'Care', p: '$9 a month', monthly: 9 }, forever: { name: 'Forever', p: '$19 a month', monthly: 19 } };
   const BASE = 649;
 
   const st = { step: 0, path: 'photos', name: 'Princess', breed: 'pitbull', coat: 'photo', eye: 'photo', nose: 'photo', size: 'M', ears: 0, energy: 40, chat: 35, cuddle: 70, appetite: 100, plan: 'basic', extras: new Set(['dock']) };
   const cart = [];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth = () => reduceMotion.matches ? 'instant' : 'smooth';
+  const plain = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const originalLook = () => st.path === 'photos' ? 'As in photos' : 'Breed default';
+  const lookLabel = item => item.id === 'photo' ? originalLook() : item.name;
 
   /* menu */
   const nav = $('#nav'), menuBtn = $('#menuBtn');
   const setMenu = open => {
+    for (const el of $$('main, .cta-band, .foot, .skip-link, .top .logo, #cartBtn, #resume')) el.inert = open;
+    if (open) requestAnimationFrame(() => { if (nav.classList.contains('open')) $('a', nav).focus({ preventScroll:true }); });
     nav.classList.toggle('open', open);
     document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', open);
@@ -91,49 +100,90 @@
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   $$('#nav a, #nav button').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-  matchMedia('(min-width:961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  matchMedia('(min-width:961px)').addEventListener('change', e => { if (e.matches && nav.classList.contains('open')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !nav.classList.contains('open')) return;
+    const first = $('a', nav), last = $('button', nav);
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); menuBtn.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); menuBtn.focus(); }
+    else if (document.activeElement === menuBtn) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  });
 
-  /* hero: a slow star sky, the count of points read, a little parallax */
-  (function sky() {
-    const cv = $('#sky');
-    const v = $('#heroVideo');
-    if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) v.remove(); else if (v) { v.src = 'img/princess-hero.mp4'; v.addEventListener('canplay', () => { v.classList.add('ready'); v.play().catch(() => {}); }, { once: true }); v.addEventListener('error', () => v.remove()); }
-    if (!cv) { const n = $('[data-count]'); if (n) { const to = +n.dataset.count; setTimeout(() => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, 900); } return; }
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
-    const make = () => {
-      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(W * H / 5200);
-      stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < .08 ? 1.6 : Math.random() * .9 + .3, a: Math.random() * .6 + .2, t: Math.random() * 6.28, s: Math.random() * .8 + .2, warm: Math.random() < .18 }));
-    };
-    let mx = 0, my = 0;
-    const draw = (time) => {
-      cx.clearRect(0, 0, W, H);
-      for (const st of stars) {
-        const tw = still ? 1 : .65 + .35 * Math.sin(st.t + time / 900 * st.s);
-        const x = (st.x + (still ? 0 : time / 160 * st.s) + mx * st.s * 10) % W, y = st.y + my * st.s * 8;
-        cx.globalAlpha = st.a * tw;
-        cx.fillStyle = st.warm ? '#FFD9A0' : '#EEF1F6';
-        cx.beginPath(); cx.arc(x < 0 ? x + W : x, y, st.r, 0, 6.283); cx.fill();
-      }
-      cx.globalAlpha = 1;
-      if (run && !still) requestAnimationFrame(draw);
-    };
-    make(); requestAnimationFrame(draw);
-    addEventListener('resize', make);
-    new IntersectionObserver(es => { run = es[0].isIntersecting; if (run && !still) requestAnimationFrame(draw); }).observe(cv);
-    const pet = $('#heroPet .pet-body'), hero = $('#home');
-    if (!still) hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-      pet.style.transform = `translate(${mx * -10}px, ${my * -6}px)`;
-    });
-    const n = $('[data-count]');
-    if (n) {
-      const to = +n.dataset.count;
-      if (still) n.textContent = to;
-      else setTimeout(() => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1300); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, 1350);
+  // Keep the builder one click away once the first call to action leaves view.
+  const resume = $('#resume');
+  const chapters = $$('#nav > a').map(link => [link, $(link.hash)]);
+  const updateResume = () => {
+    const hero = $('#home').getBoundingClientRect(), builder = $('.builder').getBoundingClientRect();
+    resume.hidden = hero.bottom > 95 || (builder.top < innerHeight && builder.bottom > 80);
+    const at = Math.min(230, innerHeight * .32);
+    for (const [link, section] of chapters) {
+      const {top, bottom} = section.getBoundingClientRect();
+      if (top <= at && bottom > at) {
+        if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current','location');
+      } else link.removeAttribute('aria-current');
     }
+  };
+  addEventListener('scroll', updateResume, {passive:true});
+  addEventListener('resize', updateResume);
+  updateResume();
+
+  /* Keep the opening still for reduced motion. Otherwise play a brief moment once. */
+  (() => {
+    const film = $('#heroVideo');
+    let visible = false, finished = false;
+    const play = () => {
+      if (finished || !visible || reduceMotion.matches || document.hidden) return film.pause();
+      if (!film.getAttribute('src')) film.src = 'img/princess-hero.mp4';
+      film.play().catch(() => {});
+    };
+    film.addEventListener('playing', () => film.classList.add('ready'));
+    film.addEventListener('error', () => film.classList.remove('ready'));
+    film.addEventListener('timeupdate', () => {
+      if (film.currentTime >= 4.55) { finished = true; film.pause(); }
+    });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }).observe(film);
+    document.addEventListener('visibilitychange', play);
+    reduceMotion.addEventListener('change', play);
+  })();
+
+  function setupFilm(film, toggle, hero = false) {
+    let visible = false, paused = reduceMotion.matches;
+    const sync = () => {
+      if (hero) $('#home').classList.toggle('paused', paused);
+      toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + (hero ? ' film' : ' workshop film'));
+      $('path', toggle).setAttribute('d', paused ? 'M5 3l12 7L5 17z' : 'M5 3h3v14H5zm7 0h3v14h-3z');
+      if (paused || !visible || document.hidden) return film.pause();
+      if (hero && !film.getAttribute('src')) film.src = 'img/princess-hero.mp4';
+      film.play().catch(() => { if (visible && !document.hidden && !paused) { paused = true; sync(); } });
+    };
+    film.addEventListener('playing', () => film.classList.add('ready'));
+    film.addEventListener('error', () => { toggle.hidden = true; film.classList.remove('ready'); });
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    reduceMotion.addEventListener('change', () => { paused = reduceMotion.matches; sync(); });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(film);
+  }
+  setupFilm($('#ctaFilm'), $('#workshopToggle'));
+
+  /* Play the photo match once as the existing comparison enters the viewport. */
+  (() => {
+    const reads = $('.reads'), replay = $('.replay-match');
+    const animate = () => {
+      if (reduceMotion.matches) return;
+      reads.classList.remove('matching');
+      void reads.offsetWidth;
+      reads.classList.add('matching');
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      animate();
+    }, { threshold: 0.32 });
+    observer.observe(reads);
+    replay.hidden = reduceMotion.matches;
+    replay.addEventListener('click', animate);
+    reduceMotion.addEventListener('change', () => { replay.hidden = reduceMotion.matches; });
   })();
 
   /* breed cards and chips */
@@ -152,7 +202,7 @@
     const cs = getComputedStyle(lineup);
     const W = lineup.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 56;
     const units = items.map((b, i) => b.h / 40 / 0.93 * (i === sel ? big : 1));
-    const narrow = W < 700;
+    const narrow = W < Math.max(700, items.length * (minW + gap) - gap);
     let U = narrow ? 175 : Math.min(330, (W - gap * (items.length - 1)) / units.reduce((t, u, i) => t + u * items[i].ar, 0));
     for (let k = 0; k < 4 && !narrow; k++) {
       const total = units.reduce((t, u, i) => t + Math.max(minW, u * U * items[i].ar), 0) + gap * (items.length - 1);
@@ -175,21 +225,21 @@
     picked = id;
     const b = BREEDS.find(x => x.id === id);
     $$('#breedCards .pal').forEach(el => el.setAttribute('aria-pressed', el.dataset.breed === id));
-    $('#pkName').textContent = b.name;
-    { const sz = SIZES.find(x => x.id === fit(b)); $('#pkMeta').textContent = `${b.note}. Closest to life in ${sz.label}, ${money(BASE + sz.d)}`; }
+    $('#pkName').textContent = b.pet;
+    { const sz = SIZES.find(x => x.id === fit(b)); $('#pkMeta').textContent = `${b.name} · ${b.note}. Suggested size ${sz.label} · ${money(BASE + sz.d)}`; }
     $('#pkSay').textContent = b.say;
     $('#pkTraits').innerHTML = [['Energy', b.t[0]], ['Chattiness', b.t[1]], ['Closeness', b.t[2]], ['Appetite', b.t[3]]].map(([l, v]) => `<div><dt>${l}</dt><dd><i style="width:${v}%"></i></dd></div>`).join('');
-    $('#pkBuild').textContent = `Build from ${b.name}`;
+    $('#pkBuild').textContent = `Start with ${b.pet}`;
     const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
     $('.side-arrow.prev').disabled = ids.indexOf(id) <= 0; $('.side-arrow.next').disabled = ids.indexOf(id) >= ids.length - 1;
     layoutLineup();
     requestAnimationFrame(() => {
       if (lineup.classList.contains('fits')) return;
       const el = $(`#breedCards .pal[data-breed="${id}"]`);
-      if (el) lineup.scrollTo({ left: el.offsetLeft - (lineup.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+      if (el) lineup.scrollTo({ left: el.offsetLeft - (lineup.clientWidth - el.offsetWidth) / 2, behavior: smooth() });
     });
   };
-  const drawLineup = () => {
+  const drawLineup = (selection = null) => {
     const ORDER = { cat: ['mainecoon', 'british', 'ginger', 'siamese', 'tabby', 'sphynx'] };
     const list = BREEDS.filter(b => b.kind === kind && !b.soon).sort((x, y) => ORDER[kind] ? ORDER[kind].indexOf(x.id) - ORDER[kind].indexOf(y.id) : y.h - x.h);
     $('#breedCards').innerHTML = list.map(b => `
@@ -199,7 +249,7 @@
     </button>`).join('');
     $$('#breedCards .pal').forEach(el => el.addEventListener('click', () => { showPick(el.dataset.breed); usePick(); }));
     $$('[data-kind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.kind === kind));
-    const first = { dog: 'pitbull', cat: 'ginger' }[kind];
+    const first = selection || { dog: 'pitbull', cat: 'ginger' }[kind];
     showPick(list.some(b => b.id === first) ? first : list[0].id);
   };
   /* a breed chosen here becomes the starting point everywhere: price, builder, summary */
@@ -207,13 +257,15 @@
     const b = BREEDS.find(x => x.id === picked);
     if (st.path === 'breed' && st.breed === b.id) return;
     startFrom(b);
-    bkind = b.kind; drawChips(); setPath('breed', true);
+    bkind = b.kind; drawChips(false); setPath('breed', true);
   };
   $('#pkBuild').addEventListener('click', () => {
     usePick(); go(0);
-    $('#build').scrollIntoView({ behavior: 'smooth' });
   });
-  $$('[data-kind]').forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; drawLineup(); usePick(); $('.lineup').scrollTo({ left: 0 }); }));
+  $$('[data-kind]').forEach(t => t.addEventListener('click', () => {
+    if (kind === t.dataset.kind) return;
+    kind = t.dataset.kind; drawLineup(); usePick();
+  }));
   const stepBreed = d => {
     const ids = $$('#breedCards .pal').map(p => p.dataset.breed);
     const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(picked) + d));
@@ -221,20 +273,28 @@
 
   };
   $$('[data-step-breed]').forEach(t => t.addEventListener('click', () => stepBreed(+t.dataset.stepBreed)));
-  $('.lineup').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepBreed(e.key === 'ArrowRight' ? 1 : -1); } });
+  lineup.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    stepBreed(e.key === 'ArrowRight' ? 1 : -1);
+    $('#breedCards [aria-pressed="true"]').focus({ preventScroll: true });
+  });
   drawLineup();
   let bkind = 'dog';
   const drawChips = (re = true) => {
     $('#breedChips').innerHTML = BREEDS.filter(b => !b.soon && b.kind === bkind).sort((x, y) => y.h - x.h).map(b => `
-      <button type="button" data-chip="${b.id}"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>${b.h} cm. ${b.note}</small></button>`).join('');
+      <button type="button" data-chip="${b.id}"><span class="bimg"><img src="${b.img}" alt="" loading="lazy"></span><b>${b.name}</b><small>Best in ${fit(b)} · ${b.note}</small></button>`).join('');
     $$('[data-chip]').forEach(el => el.addEventListener('click', () => { const x = BREEDS.find(q => q.id === el.dataset.chip); if (x.id !== st.breed) startFrom(x); render(); }));
     $$('[data-bkind]').forEach(t => t.setAttribute('aria-pressed', t.dataset.bkind === bkind));
     if (re) render();
   };
-  $$('[data-bkind]').forEach(t => t.addEventListener('click', () => { bkind = t.dataset.bkind; drawChips(); }));
+  $$('[data-bkind]').forEach(t => t.addEventListener('click', () => { if (bkind === t.dataset.bkind) return;
+    bkind = t.dataset.bkind;
+    startFrom(BREEDS.find(b => b.id === (bkind === 'cat' ? 'ginger' : 'pitbull')));
+    drawChips(); }));
   drawChips(false);
 
-  $$('[data-rev]').forEach(b => b.addEventListener('click', () => { const t = $('.rev-track'); t.scrollBy({ left: Number(b.dataset.rev) * (t.querySelector('.rev').offsetWidth + 16), behavior: 'smooth' }); }));
+  $$('[data-rev]').forEach(b => b.addEventListener('click', () => { const t = $('.rev-track'); t.scrollBy({ left: Number(b.dataset.rev) * (t.querySelector('.rev').offsetWidth + 16), behavior: smooth() }); }));
 
   /* talk to Princess */
   const SAY = {
@@ -244,7 +304,7 @@
     new: ['What\'s new?', 'I learned a new word today: cheese. Want to hear me say it?']
   };
   const chat = $('#chatLog');
-  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); return d; };
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTo({ top: chat.scrollHeight, behavior: smooth() }); return d; };
   const WAVE = $('#chatLog .wave') ? $('#chatLog .wave').outerHTML : '';
   const REPLIES = [
     [/walk|outside|park|leash|прогул/i, 'Walk? Only if we pass the bakery.', 1],
@@ -286,16 +346,56 @@
   $$('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $('#quick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) talk(b.textContent.trim()); });
   setMode('talk');
-  let sent = 0;
+  // Voice buttons read the scripted reply only. The text is always available.
+  let speaking = null;
+  const stopSpeech = () => {
+    if (!speaking) return;
+    const current = speaking;
+    speaking = null;
+    current.button.setAttribute('aria-label', 'Play voice message');
+    current.button.classList.remove('speaking');
+    speechSynthesis.cancel();
+  };
+  if (!('speechSynthesis' in window)) {
+    $('.voice .play').hidden = true;
+  } else {
+    chat.addEventListener('click', e => {
+      const button = e.target.closest('.play');
+      if (!button) return;
+      const same = speaking?.button === button;
+      stopSpeech();
+      if (same) return;
+      const phrase = new SpeechSynthesisUtterance($('.tr', button.parentElement).textContent);
+      phrase.lang = 'en-US';
+      const local = speechSynthesis.getVoices().find(v => v.localService && /^en[-_]/i.test(v.lang));
+      if (local) phrase.voice = local;
+      speaking = { button, phrase };
+      button.classList.add('speaking');
+      button.setAttribute('aria-label', 'Stop voice message');
+      phrase.onend = phrase.onerror = event => {
+        if (speaking?.phrase !== phrase) return;
+        speaking = null;
+        button.classList.remove('speaking');
+        button.setAttribute('aria-label', 'Play voice message');
+        if (event.type === 'error') {
+          button.hidden = true;
+          $('small', button.parentElement).textContent = 'Transcript';
+        }
+      };
+      speechSynthesis.speak(phrase);
+    });
+    addEventListener('pagehide', stopSpeech);
+  }
   function talk(me) {
-    const [, her, voice] = reply(me);
+    const [, her, hasSpeech] = reply(me);
+    const voice = hasSpeech && mode === 'talk' && 'speechSynthesis' in window;
     $('.day-note') && $('.day-note').remove();
-    add('me', me.replace(/</g, '&lt;'));
+    add('me', plain(me));
     const t = add('her typing', '<i></i><i></i><i></i>');
     setTimeout(() => {
       t.className = 'msg her' + (voice ? ' voice' : '');
-      t.innerHTML = voice ? `<button type="button" class="play" aria-label="Play voice message"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 1l9 5-9 5z"/></svg></button>${WAVE}<small>0:0${4 + (sent++ % 4)}</small><span class="tr">${her}</span>` : her;
-      chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+      t.innerHTML = voice ? `<button type="button" class="play" aria-label="Play voice message"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 1l9 5-9 5z"/></svg></button>${WAVE}<small>0:0${Math.min(9, Math.max(1, Math.round(her.split(/\s+/).length / 2.7)))}</small><span class="tr">${her}</span>` : her;
+      chat.scrollTo({ top: chat.scrollHeight, behavior: smooth() });
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
   }
   $('#compose').addEventListener('submit', e => {
@@ -322,7 +422,7 @@
     G.forEach((g, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.innerHTML = `<span><span class="long">${g.when}</span><span class="short" aria-hidden="true">${g.short}</span></span>`;
+      b.innerHTML = `<span><span class="long">${g.when}</span><span class="short">${g.short}<span class="screen-only">, ${g.when}</span></span></span>`;
       b.addEventListener('click', () => show(i));
       ruler.appendChild(b);
       if (i !== 3) new Image().src = `img/grow-${i + 1}.webp`;
@@ -390,17 +490,39 @@
       ['energy', 'chat', 'cuddle', 'appetite'].forEach(k => { $('#' + k).value = st[k]; });
     }
     st.path = p;
-    $$('[data-path]').forEach(b => { const on = b.dataset.path === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    if (!sizeTouched) st.size = p === 'photos' ? 'M' : fit(breed());
+    $$('[data-path]').forEach(b => { const on = b.dataset.path === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     $$('[data-pathpanel]').forEach(x => x.classList.toggle('on', x.dataset.pathpanel === p));
     render();
   }
   $$('[data-path]').forEach(b => b.addEventListener('click', () => setPath(b.dataset.path)));
+
+  /* Keep segmented controls usable with the same keys as native options. */
+  $$('[role="tablist"], [role="radiogroup"]').forEach(group => {
+    const options = $$('button[role="tab"], button[role="radio"]', group);
+    if (!options.length) return;
+    group.addEventListener('keydown', event => {
+      const buttons = options.filter(b => !b.hidden);
+      const i = buttons.indexOf(event.target);
+      if (i < 0) return;
+      const keys = { ArrowLeft: i - 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowDown: i + 1, Home: 0, End: buttons.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const next = buttons[(keys[event.key] + buttons.length) % buttons.length];
+      next.click(); next.focus();
+    });
+  });
 
   /* name and sliders */
   let nameTouched = false;
   $('#nameInput').addEventListener('input', e => { nameTouched = !!e.target.value.trim(); st.name = e.target.value.trim() || 'Your pet'; render(); });
   let lastTrait = null;
   ['ears', 'energy', 'chat', 'cuddle', 'appetite'].forEach(id => $('#' + id).addEventListener('input', e => { st[id] = +e.target.value; if (id !== 'ears') lastTrait = id; render(); if (id === 'ears') flash('ears'); }));
+
+  /* Leave room for a wrapped reply above taller ears at large size. */
+  new ResizeObserver(([entry]) => {
+    $('#stage').style.setProperty('--reply-height', entry.target.offsetHeight + 'px');
+  }).observe($('#previewBubble'));
 
   /* the companion's voice */
   /* The line follows the slider you are moving: five steps per trait, so each move changes what she says.
@@ -434,6 +556,10 @@
       if (lastTrait !== 'chat' && c < 15) return does[lastTrait][lv(st[lastTrait], 3)];
       return says[lastTrait][lv(st[lastTrait], 5)];
     }
+    if (st.path === 'breed') {
+      if (st.breed === 'ginger') return 'Not now. I just got comfortable.';
+      if (st.breed !== 'pitbull') return breed().say;
+    }
     if (c < 15) return cat ? '(blinks slowly and settles back on the dock)' : '(wags once and settles back on the dock)';
     if (a > 80 && e > 70) return 'Is that cheese? I heard cheese.';
     if (a > 80) return 'What are you eating? I need some too.';
@@ -446,15 +572,29 @@
   }
 
   /* steps */
-  function go(n) {
+  function go(n, align = true) {
     st.step = Math.max(0, Math.min(4, n));
+    $('#lens').classList.remove('on');
     $$('[data-panel]').forEach(p => p.classList.toggle('on', +p.dataset.panel === st.step));
-    $$('[data-step]').forEach(b => { const i = +b.dataset.step; b.classList.toggle('on', i === st.step); b.classList.toggle('done', i < st.step); });
+    $$('[data-step]').forEach(b => {
+      const i = +b.dataset.step;
+      b.classList.toggle('on', i === st.step);
+      b.classList.toggle('done', i < st.step);
+      if (i === st.step) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
     $('#prevStep').style.visibility = st.step ? 'visible' : 'hidden';
-    $('#nextStep').style.display = st.step === 4 ? 'none' : '';
+    $('#nextStep').hidden = st.step === 4;
+    $('#addToCart').hidden = st.step !== 4;
     render();
+    if (align) {
+      $('[data-step].on').focus({ preventScroll: true });
+      const target = matchMedia('(max-width:700px) and (max-height:520px)').matches ? '.builder .panel' : '.builder';
+      $(target).scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
   $$('[data-step]').forEach(b => b.addEventListener('click', () => go(+b.dataset.step)));
+  $$('[data-edit]').forEach(b => b.addEventListener('click', () => go(+b.dataset.edit)));
   $('#prevStep').addEventListener('click', () => go(st.step - 1));
   $('#nextStep').addEventListener('click', () => go(st.step + 1));
 
@@ -543,7 +683,8 @@
       if (w > 0) out[y * W + x] = Math.max(out[y * W + x], w * 255 | 0);
     }
   }
-  const P = {};
+  /* Cache only two sets of pixel masks. Each prepared coat uses several large typed arrays. */
+  const previews = new Map();
   function prep(src, im) {
     const W = im.naturalWidth, H = im.naturalHeight, n = W * H;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -679,30 +820,48 @@
   function paint() {
     const src = srcFor();
     const key = [src, st.coat, st.eye, st.nose, st.ears].join('|');
+    $('#addToCart').disabled = key !== painted;
     if (key === painted) return;
     const go = () => {
-      const p = P[src];
       if (srcFor() !== src) return;
+      const p = previews.get(src);
       const coat = src.startsWith('img/coat-princess-') || (src === 'img/princess-cut.webp' && st.coat === 'black') ? COATS[0] : COATS.find(c => c.id === st.coat), eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
-      if (canvas.width !== p.W + 2 * p.mx) { canvas.width = p.W + 2 * p.mx; canvas.height = p.H + p.my; }
+      if (canvas.width !== p.W + 2 * p.mx || canvas.height !== p.H + p.my) { canvas.width = p.W + 2 * p.mx; canvas.height = p.H + p.my; }
       const ck = [st.coat, st.eye, st.nose].join('|');
       if (p.last !== ck) { recolour(p, coat, eye, nose); p.last = ck; }
       compose(p, 1 + st.ears / 100 * 0.33, cctx);
       painted = [src, st.coat, st.eye, st.nose, st.ears].join('|'); canvas.dataset.src = src;
+      $('#addToCart').disabled = false;
     };
-    if (P[src]) return go();
+    if (previews.has(src)) return go();
     if (loading[src]) return;
     loading[src] = 1;
     const im = new Image();
-    im.onload = () => { P[src] = prep(src, im); delete loading[src]; go(); };
-    im.onerror = () => { delete loading[src]; MISSING.add(src); paint(); };
+    im.onload = () => {
+      delete loading[src];
+      if (srcFor() !== src) return;
+      if (previews.size === 2) {
+        const old = [...previews.keys()].find(key => key !== canvas.dataset.src);
+        previews.delete(old);
+      }
+      previews.set(src, prep(src, im));
+      go();
+    };
+    im.onerror = () => {
+      delete loading[src]; MISSING.add(src);
+      if (srcFor() !== src) paint();
+      else {
+        $('#previewLine').textContent = 'Preview unavailable. Choose another pet or try again.';
+        $('#addToCart').disabled = true;
+      }
+    };
     im.src = src;
   }
   /* points at the part that just changed */
   let lensT;
   function flash(what) {
-    const lens = $('#lens'), p = P[canvas.dataset.src], stage = $('#stage');
-    if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches && what === 'size') return;
+    const lens = $('#lens'), p = previews.get(canvas.dataset.src), stage = $('#stage');
+    if (!p || reduceMotion.matches || what === 'size') { lens.classList.remove('on'); return; }
     const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = cr.width / canvas.width, ox = p.mx, oy = p.my;
     let spots = [];
     if (what === 'eye') spots = p.lm.e.map(([x, y, r]) => [x, y, r * 1.9]);
@@ -724,6 +883,11 @@
     const b = breed(), coat = COATS.find(c => c.id === st.coat), size = SIZES.find(s => s.id === st.size);
     const dflt = st.path === 'photos' ? 'Princess' : (b.pet || b.name);
     if (!nameTouched && st.name !== dflt) { st.name = dflt; $('#nameInput').value = dflt; }
+    /* Match the picker and the builder even when the builder is used first. */
+    if (st.path === 'breed' && picked !== b.id) {
+      if (kind !== b.kind) { kind = b.kind; drawLineup(b.id); }
+      else showPick(b.id);
+    }
     /* price section follows the chosen size and pet */
     const base = BASE + size.d, cm = parseInt(size.label.split(', ')[1]);
     if ($('#pPrice')) {
@@ -734,63 +898,135 @@
       if (!$('#pPet').src.endsWith(src)) $('#pPet').src = src;
       $$('[data-psize]').forEach(x => x.setAttribute('aria-checked', x.dataset.psize === st.size));
     }
-    $$('[data-chip]').forEach(x => x.classList.toggle('on', x.dataset.chip === st.breed));
-    $$('[data-coat]').forEach(x => x.classList.toggle('on', x.dataset.coat === st.coat));
-    $$('[data-size]').forEach(x => x.classList.toggle('on', x.dataset.size === st.size));
-    $$('[data-eye]').forEach(x => x.classList.toggle('on', x.dataset.eye === st.eye));
-    $$('[data-nose]').forEach(x => x.classList.toggle('on', x.dataset.nose === st.nose));
+    for (const key of ['chip', 'coat', 'size', 'eye', 'nose', 'plan']) {
+      $$('[data-' + key + ']').forEach(x => {
+        const selected = x.dataset[key] === st[key === 'chip' ? 'breed' : key];
+        x.classList.toggle('on', selected);
+        x.setAttribute('aria-pressed', selected);
+        if (x.dataset[key] === 'photo') {
+          x.title = originalLook();
+          x.setAttribute('aria-label', originalLook());
+        }
+      });
+    }
     const eye = EYES.find(c => c.id === st.eye), nose = NOSES.find(c => c.id === st.nose);
-    $('#coatOut').textContent = coat.name; $('#eyeOut').textContent = eye.name; $('#noseOut').textContent = nose.name;
-    $('#earsOut').textContent = st.ears < 3 ? 'As in photos' : `+${Math.round(st.ears / 100 * 33)}%`;
+    $('#coatOut').textContent = lookLabel(coat);
+    $('#eyeOut').textContent = lookLabel(eye);
+    $('#noseOut').textContent = lookLabel(nose);
+    $('#earsOut').textContent = st.ears < 3 ? originalLook() : '+' + Math.round(st.ears / 100 * 33) + '%';
+    $('#earsStart').textContent = originalLook();
+    $('#coatNote').textContent = st.path === 'photos' || b.id === 'pitbull'
+      ? 'The white chest patch stays in place.'
+      : 'Choose a coat to preview the colour.';
     $('#sizeOut').textContent = size.label;
-    $('#energyOut').textContent = word(st.energy, 'Sofa', 'Playful', 'Zoomies');
+    $('#energyOut').textContent = ['Sofa', 'Easy', 'Playful', 'Lively', 'Zoomies'][Math.min(4, Math.floor(st.energy / 20))];
     $('#chatOut').textContent = word(st.chat, 'Quiet', 'Chatty', 'Talks back');
     const lap = isCat() ? 'Lap cat' : 'Lap dog';
     $('#cuddleOut').textContent = word(st.cuddle, 'Independent', 'Nearby', lap); $('#cuddleEnd').textContent = lap;
-    { const vn = $('#extras [data-extra="voice"] ~ span small'); if (vn) vn.textContent = isCat() ? 'We learn her meow and purr from your videos' : 'We learn her bark and sighs from your videos'; }
+    { const vn = $('#extras [data-extra="voice"] ~ span small'); if (vn) vn.textContent = isCat() ? 'Meows and purrs from your videos' : 'Barks and sighs from your videos'; }
     $('#appetiteOut').textContent = word(st.appetite, 'Polite', 'Peckish', 'Always hungry');
     const sc = st.size === 'S' ? 0.8 : st.size === 'L' ? 1.1 : 0.95;
     $('#petWrap').style.transform = `scale(${sc})`;
     $('#ruler').style.height = `calc(84% * ${sc})`;
     $('#rulerLabel').textContent = size.label.split(', ')[1];
     const stage = $('#stage');
+    // The transparent border around the product is included in the canvas.
+    const aspect = st.path === 'photos' ? .732 : b.ar || .86;
+    stage.style.setProperty('--width-limit', (46 / (aspect * .89 + .012 + st.ears * .00099)).toFixed(2) + 'cqw');
+    stage.style.setProperty('--ear-space', (18 + st.ears * .09) + 'px');
+    stage.style.setProperty('--preview-scale', st.size === 'S' ? '.8' : st.size === 'L' ? '1' : '.955');
     stage.style.setProperty('--breath', (4.6 - st.energy / 100 * 3.4).toFixed(2) + 's');
     stage.style.setProperty('--lift', (st.energy / 100 * 10).toFixed(1) + 'px');
     stage.classList.toggle('hop', st.energy > 70);
     paint();
     { const pl = $('#previewLine'), t = line(); if (pl.textContent !== t) { pl.textContent = t; const bb = $('#previewBubble'); bb.classList.remove('say'); void bb.offsetWidth; bb.classList.add('say'); } }
     $('#pName').textContent = st.name;
-    $('#pBreed').textContent = st.path === 'photos' ? 'From photos' : b.name;
-    $('#pCoat').textContent = coat.name;
+    $('#pBreed').textContent = st.path === 'photos' ? 'Pit bull' : b.name;
+    $('#pCoat').textContent = lookLabel(coat);
     $('#pSize').textContent = size.label;
-    $('#pChar').textContent = [word(st.energy, 'Calm', 'Easygoing', 'Playful'), word(st.chat, 'quiet', 'chatty at times', 'talkative'), word(st.cuddle, 'independent', 'likes company', isCat() ? 'lap cat' : 'lap dog'), word(st.appetite, 'eats politely', 'likes a snack', 'always hungry')].join(', ');
-    $('#adoptName').textContent = st.name;
+    const traits = ['energy', 'chat', 'cuddle', 'appetite'].map(key => {
+      const value = $('#' + key + 'Out').textContent;
+      $('#' + key).setAttribute('aria-valuetext', value + ', ' + st[key] + '%');
+      return value;
+    });
+    $('#pChar').textContent = traits.join(' · ');
+    $('#reviewName').textContent = st.name;
+    $('#speaker').textContent = st.name;
+    $('#petCanvas').setAttribute('aria-label', st.name + ', ' + $('#pBreed').textContent + ', ' + size.label + ', ' + lookLabel(coat));
+    $('#addToCart').setAttribute('aria-label', 'Add to cart, ' + st.name);
+    const monthly = PLANS[st.plan].monthly;
+    $('#livePlan').textContent = monthly ? '+ ' + money(monthly) + '/mo' : '';
     const p = price();
     $('#livePrice').textContent = money(p);
     $('#total').textContent = money(p);
     const rows = [
-      ['Starting point', st.path === 'photos' ? 'Your photos' : b.name],
-      ['Coat', coat.name], ['Eyes', eye.name], ['Nose', nose.name], ['Ear size', $('#earsOut').textContent], ['Size', size.label],
-      ['Character', [$('#energyOut').textContent, $('#chatOut').textContent, $('#cuddleOut').textContent].join(', ')],
+      ['Starting point', st.path === 'photos' ? 'Sample photos' : b.name],
+      ['Coat', lookLabel(coat)], ['Eyes', lookLabel(eye)], ['Nose', lookLabel(nose)], ['Ear size', $('#earsOut').textContent], ['Size', size.label],
+      ['Character', traits.join(' · ')],
       ...EXTRAS.filter(x => st.extras.has(x.id)).map(x => [x.name, x.p ? money(x.p) : 'Included']),
       ['Care plan', `${PLANS[st.plan].name}, ${PLANS[st.plan].p}`]
     ];
-    $$('[data-plan]').forEach(x => x.classList.toggle('on', x.dataset.plan === st.plan));
     $$('input[name="plan"]').forEach(r => { r.checked = r.value === st.plan; r.closest('.plan').classList.toggle('on', r.checked); });
-    if ($('#planNote')) $('#planNote').innerHTML = `${st.name} will come with <b>${PLANS[st.plan].name}</b>, ${PLANS[st.plan].p}. <a href="#build">Back to the builder</a>`;
     $('#summary').innerHTML = rows.map(r => `<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
   }
 
   /* cart */
   const drawer = $('#drawer'), modal = $('#checkout');
-  const openCart = () => { renderCart(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', false); };
-  const closeCart = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', true); };
+  /* Dialogs can stack when the checkout opens a contact request. */
+  const dialogs = [];
+  function showDialog(box, first) {
+    const previous = dialogs.at(-1);
+    if (previous) previous.box.inert = true;
+    dialogs.push({ box, opener: document.activeElement });
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('dialog-open');
+    for (const el of $$('body > header, main, .cta-band, .foot')) el.inert = true;
+    $('[role=dialog]', box).scrollTop = 0;
+    first.focus({ preventScroll: true });
+  }
+  function hideDialog(box) {
+    if (dialogs.at(-1)?.box !== box) return;
+    const { opener } = dialogs.pop();
+    if (dialogs.length) dialogs.at(-1).box.inert = false;
+    else {
+      document.documentElement.classList.remove('dialog-open');
+      for (const el of $$('body > header, main, .cta-band, .foot')) el.inert = false;
+    }
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    const target = opener?.getClientRects().length ? opener : menuBtn;
+    target.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', event => {
+    const top = dialogs.at(-1)?.box;
+    if (!top) return;
+    if (event.key === 'Escape') {
+      if (top === modal) closeCo();
+      else hideDialog(top);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const buttons = $$('button, input, select, textarea, a[href]', top)
+      .filter(b => !b.disabled && b.getClientRects().length && b.tabIndex >= 0);
+    const first = buttons[0], last = buttons.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  const openCart = () => { renderCart(); showDialog(drawer, $('#closeCart')); };
+  const closeCart = () => hideDialog(drawer);
+  const planTotal = () => {
+    const sum = cart.reduce((a, it) => a + it.monthly, 0);
+    return sum ? money(sum) + ' per month' : 'Free for the first year';
+  };
+  const itemDetails = it => '<b>' + plain(it.name) + '</b><small>' + it.desc + '</small>' +
+    (it.extras ? '<small>' + it.extras + '</small>' : '') + '<small>' + it.plan + '</small>';
   function renderCart() {
     $('#cartCount').textContent = cart.length > 9 ? '9+' : cart.length || '';
     $('#cartBtn').classList.toggle('full', cart.length > 0);
     $('#cartBtn').setAttribute('aria-label', `Cart, ${cart.length} item${cart.length === 1 ? '' : 's'}`);
     $('#cartItems').innerHTML = cart.length ? cart.map((it, i) => `
-      <li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small><button type="button" class="rm" data-rm="${i}">Remove</button></div><b>${money(it.price)}</b></li>`).join('')
+      <li><img src="${it.img}" alt=""><div>${itemDetails(it)}<button type="button" class="rm" data-rm="${i}">Remove</button></div><b>${money(it.price)}</b></li>`).join('')
       : `<li class="empty-cart">
           <svg class="dock-ill" viewBox="0 0 240 120" aria-hidden="true">
             <ellipse class="glow" cx="120" cy="82" rx="96" ry="22"/>
@@ -805,21 +1041,28 @@
           <button type="button" class="btn" data-go="photos">Start with photos</button>
           <button type="button" class="btn ghost" data-go="breeds">Pick a breed instead</button>
         </li>`;
-    $$('[data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); renderCart(); }));
+    $$('[data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); renderCart(); ($('[data-rm]') || $('[data-go]')).focus(); }));
     $$('[data-go]').forEach(b => b.addEventListener('click', () => {
       closeCart();
-      if (b.dataset.go === 'photos') { setPath('photos'); go(0); $('#build').scrollIntoView({ behavior: 'smooth' }); }
-      else $('#companions').scrollIntoView({ behavior: 'smooth' });
+      if (b.dataset.go === 'photos') { setPath('photos'); go(0); }
+      else $('#companions').scrollIntoView({ behavior: smooth() });
     }));
     $('#drawer').classList.toggle('is-empty', !cart.length);
     const t = cart.reduce((a, x) => a + x.price, 0);
     $('#cartTotal').textContent = money(t);
+    $('#cartPlan').textContent = cart.length ? (cart.length > 1 ? 'Care plans' : 'Care plan') + ' · ' + planTotal() : '';
     $('#payTotal').textContent = money(t);
     $('#toCheckout').disabled = !cart.length;
   }
   $('#addToCart').addEventListener('click', () => {
     const b = breed(), coat = COATS.find(c => c.id === st.coat);
-    cart.push({ name: st.name, img: canvas.toDataURL('image/webp', 0.8), desc: `${st.path === 'photos' ? 'From your photos' : b.name}, ${coat.name.toLowerCase()}, size ${st.size}`, plan: `${PLANS[st.plan].name}, ${PLANS[st.plan].p}`, price: price() });
+    const plan = PLANS[st.plan];
+    const extras = EXTRAS.filter(x => x.p && st.extras.has(x.id)).map(x => x.name + ' +' + money(x.p));
+    cart.push({
+      name: st.name, img: canvas.toDataURL('image/webp', 0.82),
+      desc: [st.path === 'photos' ? 'Sample photos' : b.name, lookLabel(coat), 'size ' + st.size].join(' · '),
+      extras: extras.join(' · '), plan: plan.name + ' · ' + plan.p, monthly: plan.monthly, price: price()
+    });
     openCart();
   });
   $('#cartBtn').addEventListener('click', openCart);
@@ -827,22 +1070,28 @@
   drawer.addEventListener('click', e => { if (e.target === drawer) closeCart(); });
 
   /* checkout */
-  const co = n => { $$('[data-co]').forEach(x => x.classList.toggle('on', +x.dataset.co === n)); $('.co').classList.toggle('is-paid', n === 1); $('#coWhen').textContent = n === 1 ? 'Paid today' : 'Pay today'; };
+  const co = n => { $$('[data-co]').forEach(x => x.classList.toggle('on', +x.dataset.co === n)); $('.co').classList.toggle('is-paid', n === 1); $('#coWhen').textContent = n === 1 ? 'Simulated payment' : 'Due today'; };
   function fillCheckout() {
     const t = cart.reduce((a, x) => a + x.price, 0);
-    $('#coItems').innerHTML = cart.map(it => `<li><img src="${it.img}" alt=""><div><b>${it.name}</b><small>${it.desc}</small></div><span>${money(it.price)}</span></li>`).join('');
+    $('#coItems').innerHTML = cart.map(it => `<li><img src="${it.img}" alt=""><div>${itemDetails(it)}</div><span>${money(it.price)}</span></li>`).join('');
     ['#coBig', '#coSub', '#coTotal', '#payTotal'].forEach(id => { $(id).textContent = money(t); });
     $('#splitAmt').textContent = '$' + (t / 4).toFixed(2);
-    $('#coPlan').textContent = (cart[0] && cart[0].plan) || 'Basic, free for a year';
+    $('#coPlan').textContent = planTotal();
   }
   $('#toCheckout').addEventListener('click', () => {
     if (!cart.length) return;
     closeCart(); fillCheckout(); co(0); $('input[name="when"][value="full"]').checked = true; payLabel();
     $('#coErr').textContent = '';
-    modal.classList.add('open'); modal.setAttribute('aria-hidden', false);
-    setTimeout(() => $('#coEmail').focus(), 50);
+    showDialog(modal, $('#closeCheckout'));
   });
-  const closeCo = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', true); };
+  let paymentTimer;
+  const closeCo = () => {
+    clearTimeout(paymentTimer);
+    const btn = $('#coForm .pay');
+    btn.disabled = false; btn.classList.remove('busy');
+    $('#coForm fieldset:last-of-type').disabled = false;
+    hideDialog(modal);
+  };
   $('#closeCheckout').addEventListener('click', closeCo);
   modal.addEventListener('click', e => { if (e.target === modal) closeCo(); });
   /* checkout: phone, address suggestions, card formatting, inline errors. Demo only: nothing is sent anywhere. */
@@ -907,11 +1156,11 @@
   $('#ccTest').addEventListener('click', fillCard);
   $('#useSaved').addEventListener('click', () => {
     $$('#coForm .ferr').forEach(x => { x.textContent = ''; }); $('#coErr').textContent = '';
-    openMore(); setCountry('United States');
-    Object.entries(SAVED).forEach(([id, v], i) => setTimeout(() => flashFill(id, v), i * 70));
-    setTimeout(fillCard, 520);
+    openMore(); codeTouched = false; setCountry('United States');
+    Object.entries(SAVED).forEach(([id, v]) => flashFill(id, v));
+    fillCard();
     $('#saved').classList.add('used');
-    $('#saved').innerHTML = '<div><b>Filled from this device</b><span>Check the address, then pay.</span></div>';
+    $('#saved b').textContent = 'Sample details filled';
   });
   const payKind = () => $('input[name="pay"]:checked').value;
   const DEP = 150;
@@ -924,7 +1173,7 @@
     if (dep && payKind() === 'split') { $('input[name="pay"][value="card"]').checked = true; $$('[data-pay]').forEach(x => x.classList.toggle('on', x.dataset.pay === 'card')); }
     $('#whenFull').textContent = `${money(sum)} today`;
     $('#whenDep').textContent = `${money(Math.min(DEP * cart.length, sum))} today, the rest when you approve the preview`;
-    $('#payLabel').textContent = dep ? 'Pay deposit,' : payKind() === 'split' ? 'Pay first of 4,' : payKind() === 'wallet' ? 'Confirm on phone,' : 'Pay';
+    $('#payLabel').textContent = dep ? 'Simulate deposit' : payKind() === 'split' ? 'Simulate first payment' : 'Simulate payment';
     $('#payTotal').textContent = money(now);
     $('#coBig').textContent = money(now); $('#coTotal').textContent = money(now);
     $('#coRestRow').hidden = !(dep || payKind() === 'split'); $('#coRest').textContent = money(sum - now);
@@ -961,37 +1210,41 @@
       return;
     }
     $('#coErr').textContent = '';
-    const btn = $('#coForm .pay'); btn.disabled = true; btn.classList.add('busy'); $('#payLabel').textContent = 'Processing';
-    setTimeout(() => {
+    const btn = $('#coForm .pay');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.classList.add('busy'); $('#payLabel').textContent = 'Previewing';
+    $('#coForm fieldset:last-of-type').disabled = true;
+    paymentTimer = setTimeout(() => {
       btn.disabled = false; btn.classList.remove('busy');
-      $('#doneName').textContent = cart[0] ? cart[0].name : st.name;
-      $('#doneEmail').textContent = $('#coEmail').value;
+      $('#coForm fieldset:last-of-type').disabled = false;
+      $('#doneName').textContent = cart.map(it => it.name).join(' & ');
       const sum = cartSum(), now = dueNow(), dep = whenKind() === 'dep', split = !dep && payKind() === 'split';
       const day = n => new Date(Date.now() + n * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      $('#donePaid').textContent = dep ? `Deposit of ${money(now)} paid.` : split ? `First of four payments, ${money(now)}, paid.` : `${money(now)} paid in full.`;
+      $('#donePaid').textContent = (dep ? 'Example deposit of ' : split ? 'First of four example payments of ' : 'Example one-time payment of ') + money(now) + '.';
       $('#doneSteps').innerHTML = [
-        ['Today', 'Order received', 'We check your photos and ask if we need another angle.'],
+        ['Today', 'Order received', 'The workshop checks the details you chose.'],
         [day(5), '3D preview', dep ? `You approve it or ask for changes. The remaining ${money(sum - now)} is taken only after your yes.` : 'You approve it or ask for changes. Nothing is made before your yes.'],
         [day(12), 'In the workshop', 'Frame, body, senses, coat. We send a photo at each stage.'],
-        [day(42), 'At your door', `Tracked courier to ${$('#coCity').value.trim() || 'your address'}, on her dock, charged.`]
+        [day(42), 'At your door', `Tracked courier to ${plain($('#coCity').value.trim()) || 'your address'}, on her dock, charged.`]
       ].map(([d, t, s], i) => `<li class="${i === 0 ? 'now' : ''}"><time>${d}</time><div><b>${t}</b><span>${s}</span></div></li>`).join('');
       cart.length = 0; renderCart(); co(1);
+      $('#doneTitle').focus({ preventScroll: true }); $('.co').scrollTop = 0;
     }, 1100);
   });
   /* talk to a person before ordering: call back, or the build by email. Demo only. */
   (() => {
-    const box = $('#ask'); let opener = null;
+    const box = $('#ask');
     const step = n => $$('[data-ask-step]').forEach(x => x.classList.toggle('on', +x.dataset.askStep === n));
     const kind = () => $('input[name="askKind"]:checked').value;
     const sync = () => { $$('[data-askpanel]').forEach(x => x.classList.toggle('on', x.dataset.askpanel === kind())); $('#askSubmit').textContent = kind() === 'call' ? 'Request a call' : 'Send'; };
-    const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', true); if (opener) opener.focus(); };
+    const close = () => hideDialog(box);
     $$('.ask-open').forEach(b => b.addEventListener('click', () => {
-      opener = b; closeCart();
+      if (b.closest('#nav')) menuBtn.focus();
       $(`input[name="askKind"][value="${b.dataset.ask}"]`).checked = true; sync(); step(0);
       $$('#askForm .ferr').forEach(x => { x.textContent = ''; }); $$('#askForm [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
       if (!$('#askPhone').value && $('#coPhone').value) { $('#askPhone').value = $('#coPhone').value; $('#askCode').value = $('#coCode').value; }
       if (!$('#askEmail').value && $('#coEmail').value) $('#askEmail').value = $('#coEmail').value;
-      const mine = `${st.name}, size ${st.size}, ${money(price())}`;
+      const mine = `${plain(st.name)}, size ${st.size}, ${money(price())}`;
       const grp = (label, kind) => `<optgroup label="${label}">${BREEDS.filter(x => x.kind === kind && !x.soon).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</optgroup>`;
       $('#askAbout').innerHTML = `<option value="mine">My build: ${mine}</option><option value="none">Nothing specific, just a question</option>${grp('A dog breed', 'dog')}${grp('A cat breed', 'cat')}`;
       about();
@@ -1000,19 +1253,17 @@
       $('#askHours span').textContent = open ? 'Workshop is open, 9:00 to 20:00' : 'Workshop opens at 9:00, leave a request now';
       const w = $$('.ask-when button'); w[0].hidden = !open; w[1].hidden = hr >= 20;
       if (!open) { w.forEach((x, i) => x.setAttribute('aria-checked', i === (hr >= 20 ? 2 : 1))); }
-      box.classList.add('open'); box.setAttribute('aria-hidden', false);
-      setTimeout(() => $(kind() === 'call' ? '#askName' : '#askEmail').focus(), 50);
+      showDialog(box, $('#closeAsk'));
     }));
-    const aboutText = () => { const s = $('#askAbout'), v = s.value; return v === 'none' ? '' : v === 'mine' ? s.options[0].textContent.replace('My build: ', '') : `a ${s.options[s.selectedIndex].textContent} companion`; };
     function about() {
       const v = $('#askAbout').value, b = BREEDS.find(x => x.id === v);
       $('#askCard').classList.toggle('none', v === 'none');
-      $('#askImg').src = v === 'mine' ? (st.path === 'photos' ? 'img/princess-cut.webp' : breed().img) : b ? b.img : 'img/princess-cut.webp';
-      $('#askAboutNote').textContent = v === 'none' ? 'Nothing is attached to your request' : v === 'mine' ? 'Sent along, so we see what you see' : 'We will have this breed in front of us';
+      $('#askImg').src = v === 'mine' ? canvas.toDataURL('image/webp', 0.8) : b ? b.img : 'img/princess-cut.webp';
+      $('#askAboutNote').textContent = v === 'none' ? 'Nothing is attached to your request' : v === 'mine' ? 'Your current preview' : 'Selected breed';
     }
     $('#askAbout').addEventListener('change', about);
     $('#askFill').addEventListener('click', () => {
-      [['askName', 'Olivia Reed'], ['askPhone', '555 010 0199'], ['askEmail', 'olivia.reed@example.com'], ['askNote', 'Are three phone photos enough, or do you need a video too?'], ['askMsg', 'Are three phone photos enough, or do you need a video too?']].forEach(([id, v], i) => setTimeout(() => { const f = $('#' + id); f.value = v; f.classList.remove('filled'); void f.offsetWidth; f.classList.add('filled'); if (f.hasAttribute('aria-invalid')) err(id, ''); }, i * 70));
+      [['askName', 'Olivia Reed'], ['askPhone', '555 010 0199'], ['askEmail', 'olivia.reed@example.com'], ['askNote', 'Are three phone photos enough, or do you need a video too?'], ['askMsg', 'Are three phone photos enough, or do you need a video too?']].forEach(([id, v]) => flashFill(id, v));
       $('#askCode').value = '+1';
     });
     $$('input[name="askKind"]').forEach(r => r.addEventListener('change', sync));
@@ -1030,23 +1281,16 @@
         need('askPhone', v('askPhone').replace(/\D/g, '').length >= 7, 'Enter the number we should call');
       } else need('askEmail', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('askEmail')), 'Enter an email like you@example.com');
       if (bad.length) return $('#' + bad[0]).focus();
-      if (kind() === 'call') {
-        $('#askDoneTitle').textContent = `We'll call you, ${v('askName').split(/\s+/)[0]}`;
-        $('#askDoneText').textContent = `Expect a call on ${$('#askCode').value} ${v('askPhone')} ${$('.ask-when [aria-checked="true"]').dataset.when}${aboutText() ? ', about ' + aboutText() : ''}. Your build is saved, so you can pick it up where you left it.`;
-      } else {
-        $('#askDoneTitle').textContent = 'Message sent';
-        $('#askDoneText').textContent = `We'll reply to ${v('askEmail')} within a day${aboutText() ? '. Attached: ' + aboutText() : ''}.`;
-      }
+      $('#askDoneTitle').textContent = kind() === 'call' ? 'Call request preview' : 'Message preview';
+      $('#askDoneText').textContent = 'Demo complete. No request was sent. Your build is still here.';
       step(1); $('#askDone').focus();
     });
     $('#closeAsk').addEventListener('click', close); $('#askDone').addEventListener('click', close);
     box.addEventListener('click', e => { if (e.target === box) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
   })();
   $('#doneBtn').addEventListener('click', closeCo);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeCo(); } });
 
-  setPath('photos'); go(0); renderCart();
+  setPath('photos'); go(0, false); renderCart();
 })();
 
 /* inside view: layers */
@@ -1088,7 +1332,7 @@
     if (n === cur) return;
     cur = n; stage.dataset.layer = n;
     layers.forEach((l, i) => { l.classList.toggle('on', i <= n); l.classList.toggle('under', i < n); l.classList.toggle('cur', i === n); });
-    steps.forEach((x, i) => x.classList.toggle('on', i === n));
+    steps.forEach((x, i) => { x.classList.toggle('on', i === n); layers[i].setAttribute('aria-hidden', i !== n); });
     $('#mkRead').textContent = `LAYER 0${n + 1} / ${names[n]}`;
     $$('[data-goto]').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
     const sc = $('.mk-scan'); sc.classList.remove('run'); void sc.offsetWidth; sc.classList.add('run');
@@ -1123,12 +1367,12 @@
   };
   addEventListener('resize', place); new ResizeObserver(place).observe(stage); setTimeout(place, 50);
   set(0);
-  const narrow = matchMedia('(max-width:900px)').matches;
+  const narrow = matchMedia('(max-width:900px)');
   const tabs = $$('[data-goto]');
   let ticking = false;
   const track = () => {
     ticking = false;
-    const line = innerHeight * (matchMedia('(max-width:900px)').matches ? 0.72 : 0.55);
+    const line = narrow.matches ? Math.min(innerHeight - 45, stage.getBoundingClientRect().bottom + 92) : innerHeight * .56;
     const tops = steps.map(x => x.getBoundingClientRect().top);
     let n = 0; tops.forEach((t, i) => { if (t <= line) n = i; });
     const next = n < steps.length - 1 ? tops[n + 1] : tops[n] + steps[n].offsetHeight * 0.6;
@@ -1138,13 +1382,28 @@
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
   addEventListener('resize', track); track();
-  $$('[data-goto]').forEach(b => b.addEventListener('click', () => steps[+b.dataset.goto].scrollIntoView({ behavior: 'smooth', block: narrow ? 'end' : 'center' })));
+  tabs.forEach((b,i) => {
+    b.addEventListener('click', () => {
+      stage.classList.remove('xray');
+      const top = steps[i].getBoundingClientRect().top + scrollY;
+      const offset = narrow.matches ? 86 + stage.offsetHeight : Math.max(90, (innerHeight - steps[i].offsetHeight)/2);
+      window.scrollTo({top:top-offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    b.addEventListener('keydown', e => {
+      const dest = {ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
+      if (dest === undefined) return;
+      e.preventDefault();tabs[dest].focus({preventScroll:true}); tabs[dest].click();
+    });
+  });
   const move = e => {
-    if (cur < 1) return;
+    if (cur < 1 || e.target.closest('button')) return;
     const r = box.getBoundingClientRect();
     stage.style.setProperty('--x', (e.clientX - r.left) + 'px'); stage.style.setProperty('--y', (e.clientY - r.top) + 'px');
     stage.classList.add('xray');
   };
+  ['pointercancel','pointerup'].forEach(type => stage.addEventListener(type, e => {
+    if (e.pointerType !== 'mouse') stage.classList.remove('xray');
+  }));
   stage.addEventListener('pointermove', move);
   stage.addEventListener('pointerdown', move);
   stage.addEventListener('pointerleave', e => { const r = stage.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) stage.classList.remove('xray'); });
@@ -1159,27 +1418,23 @@
   b.addEventListener('click', () => { v.currentTime = 0; v.play().catch(() => {}); });
 })();
 
-/* closing film: plays only while in view, poster for reduced motion */
-(function(){
-  const v = document.getElementById('ctaFilm'); if (!v) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v);
-})();
-
 /* in-page links: scroll without writing the hash into the address, so a reload or a reopened link starts at the top */
 (function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, 0);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target = id => id === 'build' ? document.querySelector('.builder') : document.getElementById(id);
+  if (location.hash) {
+    const initial = target(location.hash.slice(1));
+    if (initial) addEventListener('load', () => requestAnimationFrame(() => initial.scrollIntoView({ behavior: 'instant' })), { once: true });
+  } else window.scrollTo(0, 0);
   document.addEventListener('click', e => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
     const id = a.getAttribute('href').slice(1);
-    const el = id === 'home' || id === '' ? document.body : document.getElementById(id); if (!el) return;
+    const el = id === 'home' || id === '' ? document.body : target(id); if (!el) return;
     e.preventDefault();
     if (el === document.body) window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     else el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    const f = el === document.body ? document.querySelector('main, h1') : el;
-    if (f) { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+    const f = el === document.body ? document.querySelector('main, h1') : id === 'build' ? document.querySelector('[data-step].on') : el;
+    if (f) { if (f.tabIndex === -1 && !f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
   });
 })();
